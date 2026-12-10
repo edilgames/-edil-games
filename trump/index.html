@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ቅጠል ቢት • Rump & Halloween</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-outer: #050609;
+            --slot-panel: #101522;
+            --slot-cell: #171e30;
+            --gold: #f5b82e;
+            --turbo-green: #22a038;
+            --danger: #e53935;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            background: var(--bg-outer);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .rh-shell {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(124, 58, 237, 0.25), transparent 55%),
+                linear-gradient(180deg, #0d1322 0%, #162338 55%, #1f332b 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: 0 0 44px rgba(0, 0, 0, 0.95);
+        }
+
+        /* Top Mini Header */
+        .mini-header {
+            background: #060708;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 40;
+        }
+
+        .back-pill {
+            background: #1b1d1e;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .avatar-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #1c2024;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bal-pill {
+            background: #15181b;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: 4px 10px 4px 6px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .br-badge {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #1976d2;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dep-pill-btn {
+            background: #f5b82e;
+            color: #111;
+            border: none;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast-alert {
+            position: fixed;
+            top: 56px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 396px;
+            background: var(--danger);
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 120;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+        }
+
+        .toast-alert.win {
+            background: #0f7644;
+            border: 1px solid #4ade80;
+        }
+
+        .toast-alert.hidden {
+            display: none;
+        }
+
+        /* Top Jackpot & Vampire Character Header */
+        .halloween-top-banner {
+            position: relative;
+            padding: 8px 10px 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .title-and-character-row {
+            display: grid;
+            grid-template-columns: 96px 1fr 96px;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rump-logo-badge {
+            background: linear-gradient(180deg, #4c1d95 0%, #2e1065 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 4px 6px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .rump-logo-main {
+            font-size: 15px;
+            font-weight: 950;
+            color: #4ade80;
+            letter-spacing: 0.5px;
+            line-height: 1;
+        }
+
+        .rump-logo-sub {
+            margin-top: 2px;
+            background: #ea580c;
+            color: #fff;
+            font-size: 8.5px;
+            font-weight: 950;
+            border-radius: 4px;
+            padding: 1px 4px;
+            display: inline-block;
+        }
+
+        .vampire-throne-box {
+            display: flex;
+            justify-content: center;
+        }
+
+        .jackpot-side-col {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .jp-tier-box {
+            border-radius: 8px;
+            padding: 4px 6px;
+            text-align: center;
+            border: 2px solid #f59e0b;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .jp-grand { background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%); }
+        .jp-major { background: linear-gradient(180deg, #7e22ce 0%, #4c1d95 100%); }
+        .jp-minor { background: linear-gradient(180deg, #d97706 0%, #92400e 100%); }
+        .jp-mini  { background: linear-gradient(180deg, #15803d 0%, #14532d 100%); }
+
+        .jp-label {
+            font-size: 10px;
+            font-weight: 950;
+            color: #fde047;
+            letter-spacing: 0.6px;
+        }
+
+        .jp-amount {
+            font-size: 11px;
+            font-weight: 950;
+            color: #ffffff;
+        }
+
+        /* Slot Reels Matrix */
+        .slot-frame-outer {
+            margin: 2px 10px 0;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border: 3px solid #475569;
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
+        }
+
+        .slot-reels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: var(--slot-panel);
+            border-radius: 8px;
+            padding: 6px;
+        }
+
+        .slot-reel-col {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .slot-cell-tile {
+            height: 64px;
+            background: var(--slot-cell);
+            border: 1.5px solid rgba(148, 163, 184, 0.28);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.12s ease, border-color 0.15s ease;
+        }
+
+        .slot-cell-tile.spinning-cell {
+            filter: blur(0.6px);
+            border-color: #facc15;
+        }
+
+        .slot-cell-tile.winning-cell {
+            border-color: #4ade80;
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.55);
+        }
+
+        .coin-mult-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fde047 0%, #eab308 62%, #a16207 100%);
+            border: 2.5px solid #fef08a;
+            color: #7c2d12;
+            font-size: 16px;
+            font-weight: 950;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .major-coin-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #c084fc 0%, #7e22ce 70%, #3b0764 100%);
+            border: 2.5px solid #f59e0b;
+            color: #fde047;
+            font-size: 10.5px;
+            font-weight: 950;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+        }
+
+        .wild-eye-card {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #312e81 0%, #1e1b4b 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #facc15;
+            font-size: 11px;
+            font-weight: 950;
+            gap: 2px;
+        }
+
+        .bar-stone-card {
+            width: 88%;
+            height: 42px;
+            background: linear-gradient(180deg, #9ca3af 0%, #4b5563 100%);
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            color: #991b1b;
+            font-size: 13px;
+            font-weight: 950;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .char-portrait-card {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1e293b;
+        }
+
+        /* BUY BONUS & EXTRA CHANCE Bar */
+        .bonus-chance-row {
+            margin: 8px 10px 4px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .buy-bonus-cta {
+            background: linear-gradient(180deg, #ea580c 0%, #b91c1c 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            height: 38px;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 950;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+        }
+
+        .extra-chance-box {
+            background: linear-gradient(180deg, #312e81 0%, #1e1b4b 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 8px;
+            height: 38px;
+            padding: 0 8px;
+            color: #fde047;
+            font-size: 10.5px;
+            font-weight: 950;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .chance-switch-pill {
+            width: 34px;
+            height: 18px;
+            border-radius: 999px;
+            background: #334155;
+            border: 1px solid #94a3b8;
+            position: relative;
+            transition: background 0.2s ease;
+        }
+
+        .chance-switch-pill.enabled {
+            background: #22c55e;
+        }
+
+        .chance-switch-knob {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffffff;
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            transition: left 0.2s ease;
+        }
+
+        .chance-switch-pill.enabled .chance-switch-knob {
+            left: 17px;
+        }
+
+        .place-bet-caption {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            color: #e2e8f0;
+            margin-top: 2px;
+        }
+
+        /* Bottom Spin Dock & Balance/Bet Footer */
+        .spin-dock-row {
+            margin: 4px 12px 6px;
+            display: grid;
+            grid-template-columns: 44px 44px 1fr 44px 44px;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dock-icon-btn {
+            height: 44px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hold-turbo-btn {
+            height: 68px;
+            background: radial-gradient(circle at 50% 35%, #2ecc40 0%, var(--turbo-green) 75%, #166534 100%);
+            border: 3px solid #86efac;
+            border-radius: 16px;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 950;
+            line-height: 1.15;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+        }
+
+        .hold-turbo-btn.turbo-lit {
+            border-color: #fde047;
+            box-shadow: 0 0 18px rgba(250, 204, 21, 0.75);
+        }
+
+        .balance-bet-footer {
+            margin-top: auto;
+            background: rgba(8, 12, 22, 0.94);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 8px 16px 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            text-align: center;
+        }
+
+        .footer-stat-lbl {
+            font-size: 10px;
+            font-weight: 800;
+            color: #94a3b8;
+            letter-spacing: 0.6px;
+        }
+
+        .footer-stat-val {
+            font-size: 13px;
+            font-weight: 950;
+            color: #facc15;
+        }
+    </style>
+</head>
+<body>
+    <div class="rh-shell">
+        <!-- Top System Bar -->
+        <div class="mini-header">
+            <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="back-pill" onclick="window.location.href='../index.html'">
+                    <i class="fa-solid fa-chevron-left"></i> Back
+                </button>
+                <div class="avatar-circle" id="headerAvatar">L</div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:6px;">
+                <div class="bal-pill">
+                    <span class="br-badge">Br</span>
+                    <span id="topBarBal">0.75</span>
+                    <i class="fa-regular fa-eye" style="font-size:11px;color:#aaa;"></i>
+                </div>
+                <button type="button" class="dep-pill-btn" onclick="window.location.href='../index.html#deposit'">Deposit</button>
+            </div>
+        </div>
+
+        <!-- Toast Alert -->
+        <div class="toast-alert hidden" id="toastAlert">
+            <span id="toastMsg">Insufficient balance</span>
+            <button type="button" onclick="hideToast()" style="background:none;border:none;color:#fff;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+
+        <!-- Top Jackpots & Vampire Throne Character -->
+        <div class="halloween-top-banner">
+            <div class="title-and-character-row">
+                <div class="jackpot-side-col">
+                    <div class="jp-tier-box jp-grand">
+                        <div class="jp-label">GRAND</div>
+                        <div class="jp-amount">50 000.00</div>
+                    </div>
+                    <div class="jp-tier-box jp-minor">
+                        <div class="jp-label">MINOR</div>
+                        <div class="jp-amount">2 500.00</div>
+                    </div>
+                </div>
+
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+                    <div class="rump-logo-badge">
+                        <div class="rump-logo-main">RUMP</div>
+                        <div class="rump-logo-sub">HALLOWEEN</div>
+                    </div>
+
+                    <!-- Vampire Character on Throne with Sunglasses & Goblet -->
+                    <div class="vampire-throne-box">
+                        <svg viewBox="0 0 130 92" width="118" height="84">
+                            <rect x="26" y="14" width="78" height="68" rx="12" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                            <path d="M22 76 L34 26 L48 56 L65 18 L82 56 L96 26 L108 76 Z" fill="#334155"/>
+                            <!-- Blonde Hair & Dark Glasses -->
+                            <circle cx="65" cy="34" r="15" fill="#facc15"/>
+                            <rect x="49" y="28" width="14" height="8" rx="2" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+                            <rect x="67" y="28" width="14" height="8" rx="2" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+                            <line x1="63" y1="32" x2="67" y2="32" stroke="#f59e0b" stroke-width="1.5"/>
+                            <!-- Fangs & Vampire Suit -->
+                            <polygon points="61,42 63,46 65,42" fill="#ffffff"/>
+                            <polygon points="65,42 67,46 69,42" fill="#ffffff"/>
+                            <path d="M40 84 L46 50 L84 50 L90 84 Z" fill="#1e1b4b" stroke="#f8fafc" stroke-width="1.5"/>
+                            <!-- Wine Goblet in Left Hand -->
+                            <path d="M90 54 L102 54 L99 64 L93 64 Z" fill="#dc2626"/>
+                            <line x1="96" y1="64" x2="96" y2="72" stroke="#e2e8f0" stroke-width="2"/>
+                            <line x1="91" y1="72" x2="101" y2="72" stroke="#e2e8f0" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="jackpot-side-col">
+                    <div class="jp-tier-box jp-major">
+                        <div class="jp-label">MAJOR</div>
+                        <div class="jp-amount">7 500.00</div>
+                    </div>
+                    <div class="jp-tier-box jp-mini">
+                        <div class="jp-label">MINI</div>
+                        <div class="jp-amount">1 250.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3-Column Halloween Slot Reels -->
+        <div class="slot-frame-outer">
+            <div class="slot-reels-grid" id="slotReelsGrid"></div>
+        </div>
+
+        <!-- BUY BONUS & EXTRA CHANCE -->
+        <div class="bonus-chance-row">
+            <button type="button" class="buy-bonus-cta" onclick="buyBonusRound()">
+                <i class="fa-solid fa-basket-shopping"></i> BUY BONUS
+            </button>
+
+            <div class="extra-chance-box" onclick="toggleExtraChance()">
+                <span>EXTRA CHANCE</span>
+                <div class="chance-switch-pill" id="chanceSwitchPill">
+                    <div class="chance-switch-knob"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="place-bet-caption" id="placeBetCaption">PLACE YOUR BET</div>
+
+        <!-- Spin Dock Controls -->
+        <div class="spin-dock-row">
+            <button type="button" class="dock-icon-btn" onclick="openBetMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <button type="button" class="dock-icon-btn" onclick="adjustBet(-10)">
+                <i class="fa-solid fa-angles-right"></i>
+            </button>
+
+            <button
+                type="button"
+                class="hold-turbo-btn"
+                id="holdTurboSpinBtn"
+                onmousedown="startTurboHold()"
+                onmouseup="endTurboHold()"
+                ontouchstart="startTurboHold()"
+                ontouchend="endTurboHold()"
+                onclick="triggerSpin()"
+            >
+                <i class="fa-solid fa-rotate-right" style="font-size:15px;"></i>
+                <span>HOLD FOR<br>TURBO</span>
+            </button>
+
+            <button type="button" class="dock-icon-btn" onclick="adjustBet(10)">
+                <i class="fa-solid fa-coins"></i>
+            </button>
+            <button type="button" class="dock-icon-btn" id="autoSpinToggleBtn" onclick="toggleAutoSpin()">
+                <i class="fa-solid fa-arrows-rotate"></i>
+            </button>
+        </div>
+
+        <!-- Balance & Bet Footer -->
+        <div class="balance-bet-footer">
+            <div>
+                <div class="footer-stat-lbl">BALANCE</div>
+                <div class="footer-stat-val" id="footerBalText">ETB 0.74</div>
+            </div>
+            <div>
+                <div class="footer-stat-lbl">BET</div>
+                <div class="footer-stat-val" id="footerBetText">ETB 50</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SYMBOLS = ["15x", "10x", "7x", "5x", "MAJOR", "WILD", "BAR", "TOMB", "CLOWN", "PUNK", "MONSTER", "TYCOON"];
+
+        // Initial layout matching the reference screenshot
+        let reelMatrix = [
+            ["PUNK", "10x", "7x", "TOMB"],
+            ["CLOWN", "TYCOON", "WILD", "BAR"],
+            ["15x", "MONSTER", "MAJOR", "5x"]
+        ];
+
+        let betStake = 50;
+        let isSpinning = false;
+        let turboMode = false;
+        let extraChance = false;
+        let autoSpinActive = false;
+        let autoSpinTimer = null;
+        let holdTimeout = null;
+        let toastTimer = null;
+
+        let appState = JSON.parse(localStorage.getItem("ketel_bit_full_state")) || {
+            loggedIn: false,
+            phone: "",
+            balance: 0.75,
+            credit: 0,
+            activeStreakIndex: 0,
+            registeredUsers: []
+        };
+
+        function saveState() {
+            localStorage.setItem("ketel_bit_full_state", JSON.stringify(appState));
+            syncUI();
+        }
+
+        function renderSymbolHTML(sym) {
+            if (sym === "15x" || sym === "10x" || sym === "7x" || sym === "5x") {
+                return `<div class="coin-mult-badge">${sym}</div>`;
+            }
+            if (sym === "MAJOR") {
+                return `<div class="major-coin-badge">MAJOR</div>`;
+            }
+            if (sym === "WILD") {
+                return `
+                    <div class="wild-eye-card">
+                        <i class="fa-solid fa-eye" style="font-size:16px;color:#38bdf8;"></i>
+                        <span>WILD</span>
+                    </div>
+                `;
+            }
+            if (sym === "BAR") {
+                return `<div class="bar-stone-card">BAR</div>`;
+            }
+            if (sym === "TOMB") {
+                return `<i class="fa-solid fa-monument" style="font-size:26px;color:#94a3b8;"></i>`;
+            }
+            const badgeColor = sym === "MONSTER" ? "#4ade80" : sym === "CLOWN" ? "#f87171" : sym === "PUNK" ? "#fb923c" : "#e2e8f0";
+            return `
+                <div class="char-portrait-card">
+                    <i class="fa-solid fa-user-ninja" style="font-size:24px;color:${badgeColor};"></i>
+                </div>
+            `;
+        }
+
+        function renderReels() {
+            const grid = document.getElementById("slotReelsGrid");
+            grid.innerHTML = "";
+
+            for (let col = 0; col < 3; col++) {
+                const colEl = document.createElement("div");
+                colEl.className = "slot-reel-col";
+
+                for (let row = 0; row < 4; row++) {
+                    const sym = reelMatrix[col][row];
+                    const cell = document.createElement("div");
+                    cell.className = `slot-cell-tile ${isSpinning ? "spinning-cell" : ""}`;
+                    cell.innerHTML = renderSymbolHTML(sym);
+                    colEl.appendChild(cell);
+                }
+
+                grid.appendChild(colEl);
+            }
+        }
+
+        function syncUI() {
+            const bal = Number(appState.balance || 0);
+            document.getElementById("topBarBal").textContent = bal.toFixed(2);
+            document.getElementById("footerBalText").textContent = `ETB ${bal.toFixed(2)}`;
+            document.getElementById("footerBetText").textContent = `ETB ${betStake}`;
+
+            const char = (appState.phone && appState.phone.trim())
+                ? appState.phone.trim().charAt(0).toUpperCase()
+                : "L";
+            document.getElementById("headerAvatar").textContent = char;
+
+            const pill = document.getElementById("chanceSwitchPill");
+            pill.classList.toggle("enabled", extraChance);
+
+            const turboBtn = document.getElementById("holdTurboSpinBtn");
+            turboBtn.classList.toggle("turbo-lit", turboMode);
+
+            document.getElementById("placeBetCaption").textContent = turboMode
+                ? "TURBO SPIN ACTIVE"
+                : "PLACE YOUR BET";
+
+            renderReels();
+        }
+
+        function showToast(msg, isWin = false) {
+            const el = document.getElementById("toastAlert");
+            document.getElementById("toastMsg").textContent = msg;
+            el.classList.toggle("win", isWin);
+            el.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+        }
+
+        function hideToast() {
+            document.getElementById("toastAlert").classList.add("hidden");
+        }
+
+        function adjustBet(delta) {
+            if (isSpinning) return;
+            betStake = Math.max(10, Math.min(1000, betStake + delta));
+            syncUI();
+        }
+
+        function openBetMenu() {
+            showToast(`Current Bet: ETB ${betStake} • Turbo: ${turboMode ? "ON" : "OFF"}`, true);
+        }
+
+        function toggleExtraChance() {
+            extraChance = !extraChance;
+            syncUI();
+            showToast(`EXTRA CHANCE ${extraChance ? "ENABLED" : "OFF"}`, extraChance);
+        }
+
+        function startTurboHold() {
+            clearTimeout(holdTimeout);
+            holdTimeout = setTimeout(() => {
+                turboMode = !turboMode;
+                syncUI();
+                showToast(`TURBO MODE ${turboMode ? "ON" : "OFF"}`, turboMode);
+            }, 450);
+        }
+
+        function endTurboHold() {
+            clearTimeout(holdTimeout);
+        }
+
+        function toggleAutoSpin() {
+            autoSpinActive = !autoSpinActive;
+            document.getElementById("autoSpinToggleBtn").style.borderColor = autoSpinActive ? "#4ade80" : "";
+            if (autoSpinActive) {
+                showToast("AUTO SPIN ON", true);
+                triggerSpin();
+                autoSpinTimer = setInterval(() => {
+                    if (!isSpinning) triggerSpin();
+                }, 1400);
+            } else {
+                clearInterval(autoSpinTimer);
+                showToast("AUTO SPIN STOPPED");
+            }
+        }
+
+        function buyBonusRound() {
+            if (isSpinning) return;
+            const bonusCost = Math.max(1, Number((betStake * 0.1).toFixed(2)));
+            const bal = Number(appState.balance || 0);
+            if (bal < bonusCost) {
+                showToast("Insufficient balance");
+                return;
+            }
+            appState.balance = Number((bal - bonusCost).toFixed(2));
+            saveState();
+            triggerSpin(true);
+        }
+
+        function triggerSpin(isBonus = false) {
+            if (isSpinning) return;
+            const bal = Number(appState.balance || 0);
+            const cost = isBonus ? 0 : Math.min(betStake, bal);
+            if (!isBonus && (bal < betStake || betStake <= 0)) {
+                showToast("Insufficient balance");
+                return;
+            }
+
+            if (!isBonus) {
+                appState.balance = Number((bal - cost).toFixed(2));
+                saveState();
+            }
+
+            isSpinning = true;
+            syncUI();
+
+            const intervalMs = turboMode ? 65 : 120;
+            const ticks = turboMode ? 5 : 9;
+            let count = 0;
+
+            const spinLoop = setInterval(() => {
+                count += 1;
+                reelMatrix = reelMatrix.map(() =>
+                    Array.from({ length: 4 }, () => SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)])
+                );
+                renderReels();
+
+                if (count >= ticks) {
+                    clearInterval(spinLoop);
+                    isSpinning = false;
+
+                    // Check multiplier coins & wilds for win calculation
+                    let multTotal = 0;
+                    for (let c = 0; c < 3; c++) {
+                        for (let r = 0; r < 4; r++) {
+                            const s = reelMatrix[c][r];
+                            if (s === "15x") multTotal += 0.15;
+                            else if (s === "10x") multTotal += 0.10;
+                            else if (s === "7x") multTotal += 0.07;
+                            else if (s === "5x") multTotal += 0.05;
+                            else if (s === "WILD") multTotal += 0.20;
+                        }
+                    }
+
+                    if (isBonus || extraChance) multTotal += 0.25;
+
+                    if (multTotal > 0) {
+                        const winAmt = Number((cost * multTotal + 0.25).toFixed(2));
+                        appState.balance = Number((Number(appState.balance || 0) + winAmt).toFixed(2));
+                        saveState();
+                        showToast(`HALLOWEEN WIN! +${winAmt.toFixed(2)} ETB`, true);
+                    } else {
+                        syncUI();
+                    }
+                }
+            }, intervalMs);
+        }
+
+        syncUI();
+    </script>
+</body>
+</html>
+```[cite: 15]
