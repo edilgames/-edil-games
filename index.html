@@ -7,23 +7,6 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
-    <style>
-        /* Ensure full-visible, non-zoomed images across banners & game cards */
-        .banner-slider .slides-wrapper .slide canvas,
-        .banner-slider .slides-wrapper .slide img,
-        .games-grid img,
-        .quick-games-bar img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain !important;
-            transform: none !important;
-        }
-        .telebirr-img {
-            max-width: 100%;
-            max-height: 70px;
-            object-fit: contain !important;
-        }
-    </style>
 </head>
 <body>
 
@@ -31,7 +14,7 @@
     <header class="top-header">
         <div class="pro-logo-container" onclick="switchTab('games')">
             <div class="pro-logo-icon">
-                <svg viewBox="0 0 80 80" width="44" height="44" aria-label="ዕድል ቢት Logo">
+                <svg viewBox="0 0 80 80" width="44" height="44">
                     <defs>
                         <linearGradient id="shieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#0b2568"/>
@@ -110,14 +93,12 @@
 
             <div class="filter-row">
                 <div class="provider-select-wrapper">
-                    <label for="providerSelect" class="sr-only">Provider</label>
                     <select id="providerSelect" onchange="filterGames()">
                         <option value="ALL">All Providers</option>
                     </select>
                     <i class="fa-solid fa-chevron-down select-arrow"></i>
                 </div>
                 <div class="search-box">
-                    <label for="gameSearchInput" class="sr-only">Search games</label>
                     <input type="text" id="gameSearchInput" placeholder="Search games" oninput="filterGames()">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </div>
@@ -145,7 +126,7 @@
         <!-- ==================== INVITE VIEW ==================== -->
         <section id="view-invite" class="page-view">
             <div class="subpage-header">
-                <button type="button" class="back-btn" onclick="switchTab('games')" aria-label="Back to games"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="back-btn" onclick="switchTab('games')"><i class="fa-solid fa-chevron-left"></i></button>
                 <h2>Invite Friends</h2>
             </div>
             <div class="invite-card">
@@ -175,7 +156,7 @@
         <!-- ==================== TOURNEYS VIEW ==================== -->
         <section id="view-tourneys" class="page-view">
             <div class="subpage-header">
-                <button type="button" class="back-btn" onclick="switchTab('games')" aria-label="Back to games"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="back-btn" onclick="switchTab('games')"><i class="fa-solid fa-chevron-left"></i></button>
                 <h2>Tournament</h2>
             </div>
             <div class="empty-tourney-box">
@@ -193,7 +174,7 @@
             <div class="promo-modal-style">
                 <div class="promo-top-bar">
                     <h2>Promotions</h2>
-                    <button type="button" class="close-circle-btn" onclick="switchTab('games')" aria-label="Close promotions"><i class="fa-solid fa-xmark"></i></button>
+                    <button type="button" class="close-circle-btn" onclick="switchTab('games')"><i class="fa-solid fa-xmark"></i></button>
                 </div>
 
                 <div class="gift-hero">
@@ -222,14 +203,14 @@
                         <span class="reg-pill">REGISTRATION BONUS</span>
                         <h2>NEW HERE?</h2>
                         <p class="enjoy-txt">ENJOY</p>
-                        <div class="etb-glow">25 ETB</div>
+                        <div class="etb-glow">50 ETB</div>
                         <p class="on-us-txt">ON US!</p>
                         <small>Your ዕድል ቢት adventure starts here.</small>
                     </div>
                     <div class="reg-bonus-footer">
                         <div>
                             <h4>Registration Bonus</h4>
-                            <p>New Here? Enjoy 25 ETB on us!</p>
+                            <p>New Here? Enjoy 50 ETB on us!</p>
                         </div>
                         <i class="fa-solid fa-chevron-right"></i>
                     </div>
@@ -240,7 +221,7 @@
         <!-- ==================== PROFILE VIEW ==================== -->
         <section id="view-profile" class="page-view">
             <div class="subpage-header">
-                <button type="button" class="back-btn" onclick="switchTab('games')" aria-label="Back to games"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="back-btn" onclick="switchTab('games')"><i class="fa-solid fa-chevron-left"></i></button>
                 <h2>Profile</h2>
             </div>
 
@@ -318,7 +299,7 @@
     <div class="modal-overlay hidden" id="authModal">
         <div class="bottom-sheet auth-sheet">
             <div class="sheet-handle"></div>
-            <button type="button" class="close-circle-btn top-right" onclick="closeAuthModal()" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" class="close-circle-btn top-right" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
 
             <div class="auth-logo">
                 <div class="pro-logo-words" style="text-align:center;">
@@ -337,7 +318,7 @@
                 <p class="auth-subtitle">ቁጥርዎን ለማረጋገጥ በቴሌግራም ኮድ እንልክልዎታለን::</p>
 
                 <div class="input-group">
-                    <label for="regName">ሙሉ ስም</label>
+                    <label>ሙሉ ስም</label>
                     <div class="input-field">
                         <input type="text" id="regName" placeholder="ስምዎን ያስገቡ" required>
                         <i class="fa-regular fa-user"></i>
@@ -345,7 +326,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label for="regPhone">ስልክ ቁጥር</label>
+                    <label>ስልክ ቁጥር</label>
                     <div class="input-field">
                         <input type="tel" id="regPhone" placeholder="09XXXXXXXX" pattern="[0-9]{10}" required>
                         <i class="fa-solid fa-phone"></i>
@@ -353,7 +334,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label for="regPass">የይለፍ ቃል</label>
+                    <label>የይለፍ ቃል</label>
                     <div class="input-field">
                         <input type="password" id="regPass" placeholder="ቢያንስ 4 ፊደላት" minlength="4" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('regPass')"></i>
@@ -361,7 +342,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label for="regPassConfirm">የይለፍ ቃል ያረጋግጡ</label>
+                    <label>የይለፍ ቃል ያረጋግጡ</label>
                     <div class="input-field">
                         <input type="password" id="regPassConfirm" placeholder="የይለፍ ቃልዎን ይድገሙ" minlength="4" required>
                     </div>
@@ -377,7 +358,7 @@
                 <p class="auth-subtitle">ወደ ዕድል ቢት አካውንትዎ ይግቡ</p>
 
                 <div class="input-group">
-                    <label for="loginPhone">ስልክ ቁጥር</label>
+                    <label>ስልክ ቁጥር</label>
                     <div class="input-field">
                         <input type="tel" id="loginPhone" placeholder="09XXXXXXXX" required>
                         <i class="fa-solid fa-phone"></i>
@@ -385,7 +366,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label for="loginPass">የይለፍ ቃል</label>
+                    <label>የይለፍ ቃል</label>
                     <div class="input-field">
                         <input type="password" id="loginPass" placeholder="የይለፍ ቃል ያስገቡ" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('loginPass')"></i>
@@ -409,7 +390,7 @@
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
                         <h2 id="depModalTitle">Deposit</h2>
-                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()" aria-label="Close deposit modal"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="tab-switcher">
@@ -465,6 +446,7 @@
                             </div>
                         </div>
 
+                        <p class="helper-note">Please make a deposit first before withdrawing.</p>
                         <button type="button" class="primary-emerald-btn" onclick="submitWithdraw()">Withdraw</button>
                     </div>
                 </div>
@@ -475,7 +457,7 @@
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
                         <h2>Complete Transfer</h2>
-                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()" aria-label="Close transfer modal"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="transfer-amount-banner">
@@ -514,7 +496,7 @@
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
                         <h2>Transaction Pending</h2>
-                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()" aria-label="Close pending modal"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="pending-box">
