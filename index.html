@@ -561,8 +561,23 @@
             function setCurrentUser(user) {
                 if (user) {
                     localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(user));
+                    // Sync common global session keys that external script.js might inspect
+                    window.isLoggedIn = true;
+                    window.currentUser = user;
+                    window.loggedInUser = user;
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('loggedIn', 'true');
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    localStorage.setItem('user', JSON.stringify(user));
                 } else {
                     localStorage.removeItem(STORAGE_SESSION_KEY);
+                    window.isLoggedIn = false;
+                    window.currentUser = null;
+                    window.loggedInUser = null;
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('loggedIn');
+                    localStorage.removeItem('currentUser');
+                    localStorage.removeItem('user');
                 }
             }
 
@@ -586,13 +601,11 @@
                 const cleaned = (rawInput || '').trim().replace(/\s+/g, ' ');
                 if (!cleaned) return '';
 
-                // Extract explicit transaction ID / reference if present, otherwise normalize full SMS
                 const refMatch = cleaned.match(/(?:tx(?:n)?\s*(?:id|no|num)?[:\s#-]*|ref(?:erence)?[:\s#-]*|id[:\s#-]*)\s*([A-Za-z0-9_-]{5,30})/i);
                 if (refMatch && refMatch[1]) {
                     return 'TX:' + refMatch[1].toUpperCase();
                 }
 
-                // If user pasted a standalone code/ID without spaces
                 if (/^[A-Za-z0-9_-]{5,30}$/.test(cleaned)) {
                     return 'TX:' + cleaned.toUpperCase();
                 }
@@ -652,6 +665,66 @@
                 }
             }
 
+            // Once registered or logged in (until logout), never prompt for Login when clicking games
+            function preventLoginPromptWhenAuthenticated() {
+                const authModal = document.getElementById('authModal');
+                const activeUser = getCurrentUser();
+                if (activeUser && authModal && !authModal.classList.contains('hidden')) {
+                    authModal.classList.add('hidden');
+                }
+            }
+
+            // Intercept game clicks / launch calls when user is already registered & logged in
+            const origOpenAuthModal = window.openAuthModal;
+            window.openAuthModal = function (mode) {
+                if (getCurrentUser()) {
+                    openGamesFolderDirectly();
+                    return;
+                }
+                if (typeof origOpenAuthModal === 'function') {
+                    origOpenAuthModal(mode);
+                } else {
+                    const authModal = document.getElementById('authModal');
+                    if (authModal) authModal.classList.remove('hidden');
+                }
+            };
+
+            // Watch for any script.js attempt to show authModal while user is logged in
+            const authModalEl = document.getElementById('authModal');
+            if (authModalEl && typeof MutationObserver !== 'undefined') {
+                const observer = new MutationObserver(() => {
+                    if (getCurrentUser() && !authModalEl.classList.contains('hidden')) {
+                        authModalEl.classList.add('hidden');
+                    }
+                });
+                observer.observe(authModalEl, { attributes: true, attributeFilter: ['class'] });
+            }
+
+            // Capture clicks inside game grids so logged-in users proceed directly without login prompts
+            document.addEventListener('click', function (e) {
+                const activeUser = getCurrentUser();
+                if (!activeUser) return;
+
+                const gameCard = e.target.closest('#activeGamesGrid > *, #comingSoonGrid > *, #quickGamesBar > *, .game-card, [data-game]');
+                if (gameCard) {
+                    preventLoginPromptWhenAuthenticated();
+                    setTimeout(preventLoginPromptWhenAuthenticated, 0);
+                    setTimeout(preventLoginPromptWhenAuthenticated, 50);
+                }
+            }, true);
+
+            // Wrap logoutUser if defined in script.js so logging out clears session cleanly
+            const origLogoutUser = window.logoutUser;
+            window.logoutUser = function () {
+                setCurrentUser(null);
+                updateUserUI(null);
+                if (typeof origLogoutUser === 'function') {
+                    origLogoutUser();
+                } else {
+                    notifyUser('Logged out.');
+                }
+            };
+
             // Restrict phone inputs to digits only while typing
             ['regPhone', 'loginPhone', 'withdrawPhoneInput'].forEach(id => {
                 const el = document.getElementById(id);
@@ -686,7 +759,6 @@
                     return false;
                 }
 
-                // Password: any 8 characters (letters, numbers, symbols), must be exact length 8
                 if (pass.length !== 8) {
                     notifyUser('የይለፍ ቃል (Password) በትክክል 8 ቁምፊ (ፊደልም ቁጥርም) መሆን አለበት።');
                     return false;
@@ -721,9 +793,8 @@
 
                 if (typeof closeAuthModal === 'function') {
                     closeAuthModal();
-                } else {
-                    const authModal = document.getElementById('authModal');
-                    if (authModal) authModal.classList.add('hidden');
+                } else if (authModalEl) {
+                    authModalEl.classList.add('hidden');
                 }
 
                 if (event && event.target && typeof event.target.reset === 'function') {
@@ -763,9 +834,8 @@
 
                 if (typeof closeAuthModal === 'function') {
                     closeAuthModal();
-                } else {
-                    const authModal = document.getElementById('authModal');
-                    if (authModal) authModal.classList.add('hidden');
+                } else if (authModalEl) {
+                    authModalEl.classList.add('hidden');
                 }
 
                 openGamesFolderDirectly();
@@ -851,7 +921,6 @@
                     return;
                 }
 
-                // Mark as used immediately so a second attempt fails
                 markTransactionUsed(txKey);
 
                 let user = getCurrentUser();
@@ -880,6 +949,7 @@
             // Initialize UI state on page load
             const existingSession = getCurrentUser();
             if (existingSession) {
+                setCurrentUser(existingSession);
                 updateUserUI(existingSession);
             }
         })();
