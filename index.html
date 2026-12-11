@@ -7,6 +7,135 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Ensure all buttons, cards, and interactive elements are clickable and unblocked */
+        * {
+            pointer-events: auto;
+        }
+        button,
+        [role="button"],
+        .nav-item,
+        .game-card,
+        .quick-game-item,
+        .promo-code-card,
+        .reg-bonus-card,
+        .profile-menu-item,
+        .wallet-box,
+        .dot,
+        .amt-btn,
+        .stake-chip,
+        .tab-btn,
+        .copy-btn,
+        .close-circle-btn,
+        .back-btn {
+            cursor: pointer !important;
+            touch-action: manipulation;
+            position: relative;
+            z-index: 2;
+        }
+        .modal-overlay {
+            z-index: 9500 !important;
+        }
+        .game-modal-overlay {
+            z-index: 9999 !important;
+        }
+        .bottom-nav {
+            z-index: 5000 !important;
+        }
+        .top-header {
+            z-index: 5000 !important;
+        }
+        /* Ensure full-visible, non-zoomed images across banners & game cards */
+        .banner-slider .slides-wrapper .slide canvas,
+        .banner-slider .slides-wrapper .slide img,
+        .games-grid img,
+        .quick-games-bar img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain !important;
+            transform: none !important;
+            pointer-events: none;
+        }
+        .telebirr-img {
+            max-width: 100%;
+            max-height: 70px;
+            object-fit: contain !important;
+            pointer-events: none;
+        }
+        .game-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 12, 28, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .game-modal-overlay.hidden {
+            display: none !important;
+        }
+        .modal-overlay.hidden {
+            display: none !important;
+        }
+        .game-arena-card {
+            width: 100%;
+            max-width: 480px;
+            background: #0d1b38;
+            border: 1px solid rgba(100, 181, 246, 0.35);
+            border-radius: 18px;
+            padding: 18px;
+            color: #ffffff;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+        }
+        .game-arena-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .game-arena-bal {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #6ee7b7;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 13px;
+        }
+        .game-stake-row {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+        .stake-chip {
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #142850;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .stake-chip.active {
+            background: #059669;
+            border-color: #34d399;
+        }
+        .game-status-box {
+            background: #081226;
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 76px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .error-inline-text {
+            color: #fca5a5;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+    </style>
 </head>
 <body>
 
@@ -14,7 +143,7 @@
     <header class="top-header">
         <div class="pro-logo-container" onclick="switchTab('games')">
             <div class="pro-logo-icon">
-                <svg viewBox="0 0 80 80" width="44" height="44">
+                <svg viewBox="0 0 80 80" width="44" height="44" aria-label="ዕድል ቢት Logo">
                     <defs>
                         <linearGradient id="shieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#0b2568"/>
@@ -93,12 +222,14 @@
 
             <div class="filter-row">
                 <div class="provider-select-wrapper">
+                    <label for="providerSelect" class="sr-only">Provider</label>
                     <select id="providerSelect" onchange="filterGames()">
                         <option value="ALL">All Providers</option>
                     </select>
                     <i class="fa-solid fa-chevron-down select-arrow"></i>
                 </div>
                 <div class="search-box">
+                    <label for="gameSearchInput" class="sr-only">Search games</label>
                     <input type="text" id="gameSearchInput" placeholder="Search games" oninput="filterGames()">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </div>
@@ -126,7 +257,7 @@
         <!-- ==================== INVITE VIEW ==================== -->
         <section id="view-invite" class="page-view">
             <div class="subpage-header">
-                <button type="button" class="back-btn" onclick="switchTab('games')"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="back-btn" onclick="switchTab('games')" aria-label="Back to games"><i class="fa-solid fa-chevron-left"></i></button>
                 <h2>Invite Friends</h2>
             </div>
             <div class="invite-card">
@@ -156,7 +287,7 @@
         <!-- ==================== TOURNEYS VIEW ==================== -->
         <section id="view-tourneys" class="page-view">
             <div class="subpage-header">
-                <button type="button" class="back-btn" onclick="switchTab('games')"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="back-btn" onclick="switchTab('games')" aria-label="Back to games"><i class="fa-solid fa-chevron-left"></i></button>
                 <h2>Tournament</h2>
             </div>
             <div class="empty-tourney-box">
@@ -174,7 +305,7 @@
             <div class="promo-modal-style">
                 <div class="promo-top-bar">
                     <h2>Promotions</h2>
-                    <button type="button" class="close-circle-btn" onclick="switchTab('games')"><i class="fa-solid fa-xmark"></i></button>
+                    <button type="button" class="close-circle-btn" onclick="switchTab('games')" aria-label="Close promotions"><i class="fa-solid fa-xmark"></i></button>
                 </div>
 
                 <div class="gift-hero">
@@ -194,7 +325,7 @@
                 </div>
 
                 <div id="promoInputArea" class="promo-input-box hidden">
-                    <input type="text" id="promoCodeField" placeholder="Enter promo code (e.g. EDIL25)">
+                    <input type="text" id="promoCodeField" placeholder="Enter promo code (e.g. EDIL50)">
                     <button type="button" onclick="redeemPromoCode()">Apply</button>
                 </div>
 
@@ -203,14 +334,14 @@
                         <span class="reg-pill">REGISTRATION BONUS</span>
                         <h2>NEW HERE?</h2>
                         <p class="enjoy-txt">ENJOY</p>
-                        <div class="etb-glow">25 ETB</div>
+                        <div class="etb-glow">50 ETB</div>
                         <p class="on-us-txt">ON US!</p>
                         <small>Your ዕድል ቢት adventure starts here.</small>
                     </div>
                     <div class="reg-bonus-footer">
                         <div>
                             <h4>Registration Bonus</h4>
-                            <p>New Here? Enjoy 25 ETB on us!</p>
+                            <p>New Here? Enjoy 50 ETB on us!</p>
                         </div>
                         <i class="fa-solid fa-chevron-right"></i>
                     </div>
@@ -221,7 +352,7 @@
         <!-- ==================== PROFILE VIEW ==================== -->
         <section id="view-profile" class="page-view">
             <div class="subpage-header">
-                <button type="button" class="back-btn" onclick="switchTab('games')"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="back-btn" onclick="switchTab('games')" aria-label="Back to games"><i class="fa-solid fa-chevron-left"></i></button>
                 <h2>Profile</h2>
             </div>
 
@@ -299,7 +430,7 @@
     <div class="modal-overlay hidden" id="authModal">
         <div class="bottom-sheet auth-sheet">
             <div class="sheet-handle"></div>
-            <button type="button" class="close-circle-btn top-right" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" class="close-circle-btn top-right" onclick="closeAuthModal()" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
 
             <div class="auth-logo">
                 <div class="pro-logo-words" style="text-align:center;">
@@ -315,10 +446,10 @@
                     <span class="step-txt">ደረጃ 1 ከ 2</span>
                 </div>
                 <h2 class="auth-title">Create an account</h2>
-                <p class="auth-subtitle">ቁጥርዎን ለማረጋገጥ በቴሌግራም ኮድ እንልክልዎታለን::</p>
+                <p class="auth-subtitle">ሲመዘገቡ ወዲያውኑ 50 ብር (50 ETB) ቦነስ ይሰጥዎታል::</p>
 
                 <div class="input-group">
-                    <label>ሙሉ ስም</label>
+                    <label for="regName">ሙሉ ስም</label>
                     <div class="input-field">
                         <input type="text" id="regName" placeholder="ስምዎን ያስገቡ" required>
                         <i class="fa-regular fa-user"></i>
@@ -326,29 +457,31 @@
                 </div>
 
                 <div class="input-group">
-                    <label>ስልክ ቁጥር</label>
+                    <label for="regPhone">ስልክ ቁጥር</label>
                     <div class="input-field">
-                        <input type="tel" id="regPhone" placeholder="09XXXXXXXX" pattern="[0-9]{10}" required>
+                        <input type="tel" id="regPhone" placeholder="09XXXXXXXX" pattern="^(09|07)[0-9]{8}$" title="ስልክ ቁጥር 09 ወይም 07 በማስጀመር 10 ቁጥሮች መሆን አለበት" required>
                         <i class="fa-solid fa-phone"></i>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል</label>
+                    <label for="regPass">የይለፍ ቃል (8 ቁምፊዎች - ፊደል ወይም ቁጥር)</label>
                     <div class="input-field">
-                        <input type="password" id="regPass" placeholder="ቢያንስ 4 ፊደላት" minlength="4" required>
+                        <input type="password" id="regPass" placeholder="8 ቁምፊዎች (ፊደል እና/ወይም ቁጥር)" minlength="8" maxlength="8" pattern=".{8,8}" title="የይለፍ ቃል በትክክል 8 ቁምፊዎች መሆን አለበት (ፊደልም ቁጥርም ይቻላል)" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('regPass')"></i>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል ያረጋግጡ</label>
+                    <label for="regPassConfirm">የይለፍ ቃል ያረጋግጡ (8 ቁምፊዎች)</label>
                     <div class="input-field">
-                        <input type="password" id="regPassConfirm" placeholder="የይለፍ ቃልዎን ይድገሙ" minlength="4" required>
+                        <input type="password" id="regPassConfirm" placeholder="8 ቁምፊዎችዎን ይድገሙ" minlength="8" maxlength="8" pattern=".{8,8}" title="የይለፍ ቃልዎን በትክክል ይድገሙ" required>
                     </div>
                 </div>
 
-                <button type="submit" class="primary-emerald-btn">Register</button>
+                <p id="regErrorMsg" class="error-inline-text hidden"></p>
+
+                <button type="submit" class="primary-emerald-btn">Register (50 ETB Bonus)</button>
 
                 <p class="auth-switch">አካውንት አለዎት? <span onclick="switchAuthMode('login')">Login</span></p>
             </form>
@@ -358,20 +491,22 @@
                 <p class="auth-subtitle">ወደ ዕድል ቢት አካውንትዎ ይግቡ</p>
 
                 <div class="input-group">
-                    <label>ስልክ ቁጥር</label>
+                    <label for="loginPhone">ስልክ ቁጥር</label>
                     <div class="input-field">
-                        <input type="tel" id="loginPhone" placeholder="09XXXXXXXX" required>
+                        <input type="tel" id="loginPhone" placeholder="09XXXXXXXX" pattern="^(09|07)[0-9]{8}$" required>
                         <i class="fa-solid fa-phone"></i>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል</label>
+                    <label for="loginPass">የይለፍ ቃል (8 ቁምፊዎች)</label>
                     <div class="input-field">
-                        <input type="password" id="loginPass" placeholder="የይለፍ ቃል ያስገቡ" required>
+                        <input type="password" id="loginPass" placeholder="የ8 ቁምፊ የይለፍ ቃል ያስገቡ" minlength="8" maxlength="8" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('loginPass')"></i>
                     </div>
                 </div>
+
+                <p id="loginErrorMsg" class="error-inline-text hidden"></p>
 
                 <button type="submit" class="primary-emerald-btn">Login</button>
 
@@ -390,7 +525,7 @@
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
                         <h2 id="depModalTitle">Deposit</h2>
-                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()" aria-label="Close deposit modal"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="tab-switcher">
@@ -446,6 +581,8 @@
                             </div>
                         </div>
 
+                        <p id="withdrawDepositNotice" class="helper-note">Please make a deposit first before withdrawing registration bonus.</p>
+                        <p id="withdrawErrorMsg" class="error-inline-text hidden"></p>
                         <button type="button" class="primary-emerald-btn" onclick="submitWithdraw()">Withdraw</button>
                     </div>
                 </div>
@@ -456,7 +593,7 @@
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
                         <h2>Complete Transfer</h2>
-                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()" aria-label="Close transfer modal"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="transfer-amount-banner">
@@ -476,15 +613,16 @@
                     </div>
 
                     <div class="warning-box">
-                        አስፈላጊ: በትክክል <span id="warnAmountDisplay">500</span> ብር ማስተላለፍዎን ያረጋግጡ:: የማይመሳሰሉ መጠኖች ሊረጋገጡ አይችሉም::
+                        አስፈላጊ: በትክክል <span id="warnAmountDisplay">500</span> ብር ማስተላለፍዎን ያረጋግጡ:: ትክክለኛ የ Telebirr Transaction ID እና ኤስኤምኤስ (SMS) ያስገቡ:: አንዴ ጥቅም ላይ የዋለ ትራንዛክሽን ዳግመኛ ቢሞከር ፌል (Fail) ያደርጋል::
                     </div>
 
                     <div class="form-group">
                         <label class="field-label" for="transactionRefInput">የ መለያ ቁጥር ወይም የላኩበትን የማረጋገጫ ሜሴጅ</label>
-                        <textarea id="transactionRefInput" class="sms-textarea" rows="5" placeholder="የግብይት ማጣቀሻውን ወይም ሙሉ መልእክቱን ይለጥፉ"></textarea>
+                        <textarea id="transactionRefInput" class="sms-textarea" rows="5" placeholder="ለምሳሌ: You have transferred ETB 500.00 to ሙሀመድ አብዱልከሪም (0997791266). Transaction ID: CG84K92P1L"></textarea>
+                        <p id="txErrorMsg" class="error-inline-text hidden"></p>
                     </div>
 
-                    <p class="helper-note">ማጣቀሻውን ብቻ ወይም ሙሉ ማረጋገጫ ጽሑፉን ይለጥፉ:: ለማረጋገጫ የሚላከው የተገኘው ማጣቀሻ ብቻ ነው::</p>
+                    <p class="helper-note">ትክክለኛ የ Telebirr SMS ወይም Transaction ID ያስገቡ:: የተሳሳተ ወይም አስቀድሞ የተጠቀሙበት ኮድ/ኤስኤምኤስ ፌል (Fail) ያደርጋል::</p>
 
                     <button type="button" class="primary-emerald-btn confirm-deposit-btn" onclick="confirmFinalDeposit()">ገንዘብ ማስገባትን ያረጋግጡ</button>
                 </div>
@@ -495,7 +633,7 @@
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
                         <h2>Transaction Pending</h2>
-                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()" aria-label="Close pending modal"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="pending-box">
@@ -514,6 +652,10 @@
                                 <strong id="pendingAmountVal">500 ETB</strong>
                             </div>
                             <div>
+                                <span>Transaction ID:</span>
+                                <strong id="pendingRefVal">-</strong>
+                            </div>
+                            <div>
                                 <span>Status:</span>
                                 <strong class="status-pending-badge">Waiting Agent Confirm</strong>
                             </div>
@@ -526,10 +668,723 @@
         </div>
     </div>
 
+    <!-- ==================== PLAYABLE GAME ARENA MODAL ==================== -->
+    <div class="game-modal-overlay hidden" id="gamePlayModal">
+        <div class="game-arena-card">
+            <div class="game-arena-top">
+                <h3 id="activeGameTitle">Game</h3>
+                <span class="game-arena-bal"><span id="arenaBalanceVal">50.00</span> ETB</span>
+            </div>
+            <p id="activeGameProvider" style="font-size:12px; opacity:0.8; margin-bottom:8px;">Provider</p>
+
+            <div class="game-stake-row" id="gameStakeRow">
+                <button type="button" class="stake-chip active" onclick="selectGameStake(5, this)">5 ETB</button>
+                <button type="button" class="stake-chip" onclick="selectGameStake(10, this)">10 ETB</button>
+                <button type="button" class="stake-chip" onclick="selectGameStake(20, this)">20 ETB</button>
+                <button type="button" class="stake-chip" onclick="selectGameStake(50, this)">50 ETB</button>
+            </div>
+
+            <div class="game-status-box" id="gameArenaStatus">
+                በ50 ብር የሪጅስተር ቦነስዎ ወይም ባለዎት ባላንስ ሙሉ ጌም መጫወት ይችላሉ:: ውርርድ ይምረጡ እና Play ይጫኑ::
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button type="button" class="primary-emerald-btn" onclick="runGameRound()">Play Round</button>
+                <button type="button" class="btn-login" style="padding:12px 16px;" onclick="closeGameArena()">Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="toast hidden"></div>
 
     <script src="script.js"></script>
+    <script src="games/game-folder.js"></script>
+    <script>
+        (function () {
+            const STORAGE_KEY_USERS = "edilbit_users_v4";
+            const STORAGE_KEY_SESSION = "edilbit_session_phone_v4";
+            const STORAGE_KEY_USED_TX = "edilbit_used_tx_ids_v4";
+
+            let currentGameStake = 5;
+            let currentGameName = "Featured Game";
+            let currentGameProvider = "EDIL BIT";
+
+            function loadUsers() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || "{}");
+                } catch (_) {
+                    return {};
+                }
+            }
+
+            function saveUsers(users) {
+                localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+            }
+
+            function getSessionPhone() {
+                return localStorage.getItem(STORAGE_KEY_SESSION) || "";
+            }
+
+            function setSessionPhone(phone) {
+                if (phone) {
+                    localStorage.setItem(STORAGE_KEY_SESSION, phone);
+                } else {
+                    localStorage.removeItem(STORAGE_KEY_SESSION);
+                }
+            }
+
+            function getUsedTxList() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY_USED_TX) || "[]");
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            function saveUsedTxList(list) {
+                localStorage.setItem(STORAGE_KEY_USED_TX, JSON.stringify(list));
+            }
+
+            function getActiveUser() {
+                const phone = getSessionPhone();
+                if (!phone) return null;
+                const users = loadUsers();
+                return users[phone] || null;
+            }
+
+            function syncUI() {
+                const user = getActiveUser();
+                const loggedOutHeader = document.getElementById("loggedOutHeader");
+                const loggedInHeader = document.getElementById("loggedInHeader");
+                const headerBalance = document.getElementById("headerBalance");
+                const profileBalance = document.getElementById("profileBalance");
+                const profileUserName = document.getElementById("profileUserName");
+                const profileUserPhone = document.getElementById("profileUserPhone");
+                const navProfileText = document.getElementById("navProfileText");
+                const navProfileIcon = document.getElementById("navProfileIcon");
+                const arenaBalanceVal = document.getElementById("arenaBalanceVal");
+
+                if (user) {
+                    const balNum = Number(user.balance || 0);
+                    if (loggedOutHeader) loggedOutHeader.classList.add("hidden");
+                    if (loggedInHeader) loggedInHeader.classList.remove("hidden");
+                    if (headerBalance) headerBalance.textContent = balNum.toFixed(0);
+                    if (profileBalance) profileBalance.textContent = balNum.toFixed(2);
+                    if (profileUserName) profileUserName.textContent = user.name || "Member";
+                    if (profileUserPhone) profileUserPhone.textContent = user.phone;
+                    if (navProfileText) navProfileText.textContent = "Profile";
+                    if (navProfileIcon) navProfileIcon.className = "fa-solid fa-user";
+                    if (arenaBalanceVal) arenaBalanceVal.textContent = balNum.toFixed(2);
+                } else {
+                    if (loggedOutHeader) loggedOutHeader.classList.remove("hidden");
+                    if (loggedInHeader) loggedInHeader.classList.add("hidden");
+                    if (headerBalance) headerBalance.textContent = "0";
+                    if (profileBalance) profileBalance.textContent = "0.00";
+                    if (profileUserName) profileUserName.textContent = "Guest User";
+                    if (profileUserPhone) profileUserPhone.textContent = "+251 9XXXXXXXX";
+                    if (navProfileText) navProfileText.textContent = "Login";
+                    if (navProfileIcon) navProfileIcon.className = "fa-solid fa-right-to-bracket";
+                    if (arenaBalanceVal) arenaBalanceVal.textContent = "0.00";
+                }
+            }
+
+            function notify(msg) {
+                if (typeof window.showToast === "function") {
+                    window.showToast(msg);
+                } else {
+                    const toast = document.getElementById("toast");
+                    if (toast) {
+                        toast.textContent = msg;
+                        toast.classList.remove("hidden");
+                        clearTimeout(window.__ebToastTimer);
+                        window.__ebToastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
+                    }
+                }
+            }
+
+            if (typeof window.switchTab !== "function") {
+                window.switchTab = function (tabName) {
+                    document.querySelectorAll(".page-view").forEach((v) => v.classList.remove("active"));
+                    document.querySelectorAll(".bottom-nav .nav-item").forEach((n) => n.classList.remove("active"));
+                    const targetView = document.getElementById("view-" + tabName);
+                    const targetNav = document.getElementById("nav-" + tabName);
+                    if (targetView) targetView.classList.add("active");
+                    if (targetNav) targetNav.classList.add("active");
+                };
+            }
+
+            if (typeof window.openAuthModal !== "function") {
+                window.openAuthModal = function (mode) {
+                    const modal = document.getElementById("authModal");
+                    if (modal) modal.classList.remove("hidden");
+                    window.switchAuthMode(mode || "register");
+                };
+            }
+
+            if (typeof window.closeAuthModal !== "function") {
+                window.closeAuthModal = function () {
+                    const modal = document.getElementById("authModal");
+                    if (modal) modal.classList.add("hidden");
+                };
+            }
+
+            if (typeof window.switchAuthMode !== "function") {
+                window.switchAuthMode = function (mode) {
+                    const regForm = document.getElementById("registerForm");
+                    const logForm = document.getElementById("loginForm");
+                    if (mode === "login") {
+                        if (regForm) regForm.classList.add("hidden");
+                        if (logForm) logForm.classList.remove("hidden");
+                    } else {
+                        if (logForm) logForm.classList.add("hidden");
+                        if (regForm) regForm.classList.remove("hidden");
+                    }
+                };
+            }
+
+            if (typeof window.handleProfileNav !== "function") {
+                window.handleProfileNav = function () {
+                    const user = getActiveUser();
+                    if (user) {
+                        window.switchTab("profile");
+                    } else {
+                        window.openAuthModal("login");
+                    }
+                };
+            }
+
+            if (typeof window.openDepositModal !== "function") {
+                window.openDepositModal = function (tab) {
+                    const modal = document.getElementById("depositModal");
+                    if (modal) modal.classList.remove("hidden");
+                    const s1 = document.getElementById("depositStep1");
+                    const s2 = document.getElementById("depositStep2");
+                    const s3 = document.getElementById("pendingConfirmationStep");
+                    if (s1) s1.classList.remove("hidden");
+                    if (s2) s2.classList.add("hidden");
+                    if (s3) s3.classList.add("hidden");
+                    const errEl = document.getElementById("txErrorMsg");
+                    if (errEl) {
+                        errEl.classList.add("hidden");
+                        errEl.textContent = "";
+                    }
+                    const wErr = document.getElementById("withdrawErrorMsg");
+                    if (wErr) {
+                        wErr.classList.add("hidden");
+                        wErr.textContent = "";
+                    }
+                    window.setDwTab(tab || "deposit");
+                };
+            }
+
+            if (typeof window.closeDepositModal !== "function") {
+                window.closeDepositModal = function () {
+                    const modal = document.getElementById("depositModal");
+                    if (modal) modal.classList.add("hidden");
+                };
+            }
+
+            if (typeof window.setDwTab !== "function") {
+                window.setDwTab = function (tab) {
+                    const depBtn = document.getElementById("tabDepositBtn");
+                    const wBtn = document.getElementById("tabWithdrawBtn");
+                    const depPanel = document.getElementById("depositPanel");
+                    const wPanel = document.getElementById("withdrawPanel");
+                    const titleEl = document.getElementById("depModalTitle");
+                    if (tab === "withdraw") {
+                        if (depBtn) depBtn.classList.remove("active");
+                        if (wBtn) wBtn.classList.add("active");
+                        if (depPanel) depPanel.classList.add("hidden");
+                        if (wPanel) wPanel.classList.remove("hidden");
+                        if (titleEl) titleEl.textContent = "Withdraw";
+                    } else {
+                        if (wBtn) wBtn.classList.remove("active");
+                        if (depBtn) depBtn.classList.add("active");
+                        if (wPanel) wPanel.classList.add("hidden");
+                        if (depPanel) depPanel.classList.remove("hidden");
+                        if (titleEl) titleEl.textContent = "Deposit";
+                    }
+                };
+            }
+
+            if (typeof window.selectAmount !== "function") {
+                window.selectAmount = function (amt, btn) {
+                    document.querySelectorAll(".preset-amounts-grid .amt-btn").forEach((b) => b.classList.remove("active"));
+                    if (btn) btn.classList.add("active");
+                    const inp = document.getElementById("depositAmountInput");
+                    if (inp) inp.value = amt;
+                };
+            }
+
+            if (typeof window.proceedToTransfer !== "function") {
+                window.proceedToTransfer = function () {
+                    const amtInput = document.getElementById("depositAmountInput");
+                    const amt = Math.max(500, Number(amtInput && amtInput.value || 500));
+                    const cAmt = document.getElementById("confirmAmountDisplay");
+                    const wAmt = document.getElementById("warnAmountDisplay");
+                    if (cAmt) cAmt.textContent = amt;
+                    if (wAmt) wAmt.textContent = amt;
+                    const s1 = document.getElementById("depositStep1");
+                    const s2 = document.getElementById("depositStep2");
+                    if (s1) s1.classList.add("hidden");
+                    if (s2) s2.classList.remove("hidden");
+                };
+            }
+
+            window.handleRegister = function (event) {
+                if (event) event.preventDefault();
+                const nameEl = document.getElementById("regName");
+                const phoneEl = document.getElementById("regPhone");
+                const passEl = document.getElementById("regPass");
+                const confirmEl = document.getElementById("regPassConfirm");
+                const errEl = document.getElementById("regErrorMsg");
+
+                if (errEl) {
+                    errEl.classList.add("hidden");
+                    errEl.textContent = "";
+                }
+
+                const name = (nameEl && nameEl.value || "").trim();
+                const phone = (phoneEl && phoneEl.value || "").trim();
+                const pass = (passEl && passEl.value || "");
+                const passConfirm = (confirmEl && confirmEl.value || "");
+
+                if (!name) {
+                    const msg = "እባክዎ ሙሉ ስምዎን ያስገቡ::";
+                    if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+                    notify(msg);
+                    return;
+                }
+
+                // Full 10-digit Ethiopian mobile number starting with 09 or 07
+                if (!/^(09|07)[0-9]{8}$/.test(phone)) {
+                    const msg = "ስልክ ቁጥር ሙሉ መሆን አለበት (09 ወይም 07 በማስጀመር 10 ቁጥሮች)::";
+                    if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+                    notify(msg);
+                    return;
+                }
+
+                // Password: any characters (letters and/or numbers), strictly 8 characters
+                if (pass.length !== 8) {
+                    const msg = "የይለፍ ቃል በትክክል 8 ቁምፊዎች መሆን አለበት (ፊደልም ቁጥርም ማስገባት ይችላሉ)::";
+                    if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+                    notify(msg);
+                    return;
+                }
+
+                if (pass !== passConfirm) {
+                    const msg = "የይለፍ ቃል አልተመሳሰለም! እባክዎ ሁለቱም 8 ቁምፊ የይለፍ ቃሎች እንዲመሳሰሉ ያድርጉ::";
+                    if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+                    notify(msg);
+                    return;
+                }
+
+                const users = loadUsers();
+                if (users[phone]) {
+                    const msg = "ይህ ስልክ ቁጥር (" + phone + ") ቀድሞ ተመዝግቧል! ድጋሚ መመዝገብ አይቻልም — እባክዎ Login ይበሉ::";
+                    if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+                    notify(msg);
+                    return;
+                }
+
+                users[phone] = {
+                    name: name,
+                    phone: phone,
+                    password: pass,
+                    balance: 50,
+                    bonusGranted: 50,
+                    hasDeposited: false,
+                    playedGames: []
+                };
+                saveUsers(users);
+                setSessionPhone(phone);
+                syncUI();
+
+                window.closeAuthModal();
+                window.switchTab("games");
+                notify("እንኳን ደህና መጡ! 50 ብር (50 ETB) ቦነስ ተሰጥቶታል — ጌም ይጫወቱ::");
+            };
+
+            window.handleLogin = function (event) {
+                if (event) event.preventDefault();
+                const phoneEl = document.getElementById("loginPhone");
+                const passEl = document.getElementById("loginPass");
+                const errEl = document.getElementById("loginErrorMsg");
+
+                if (errEl) {
+                    errEl.classList.add("hidden");
+                    errEl.textContent = "";
+                }
+
+                const phone = (phoneEl && phoneEl.value || "").trim();
+                const pass = (passEl && passEl.value || "");
+
+                if (!/^(09|07)[0-9]{8}$/.test(phone)) {
+                    const msg = "እባክዎ ሙሉ 10 ቁጥር ያለው ስልክ ቁጥር ያስገቡ::";
+                    if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+                    notify(msg);
+                    return;
+                }
+
+                if (pass.length !== 8) {
+                    const msg = "የይለፍ ቃል በትክክል 8 ቁምፊዎች መሆን አለበት::";
+                    if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+                    notify(msg);
+                    return;
+                }
+
+                const users = loadUsers();
+                const user = users[phone];
+
+                if (!user) {
+                    const msg = "ይህ ስልክ ቁጥር አልተመዘገበም:: እባክዎ መጀመሪያ Register ያድርጉ::";
+                    if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+                    notify(msg);
+                    return;
+                }
+
+                if (user.password !== pass) {
+                    const msg = "የተሳሳተ የይለፍ ቃል ነው! የ8 ቁምፊ የይለፍ ቃልዎን በትክክል ያስገቡ::";
+                    if (errEl) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+                    notify(msg);
+                    return;
+                }
+
+                if (typeof user.balance !== "number") {
+                    user.balance = 50;
+                }
+                if (!Array.isArray(user.playedGames)) {
+                    user.playedGames = [];
+                }
+                users[phone] = user;
+                saveUsers(users);
+                setSessionPhone(phone);
+                syncUI();
+
+                window.closeAuthModal();
+                window.switchTab("games");
+
+                const unplayed = user.playedGames.length === 0 && Number(user.balance) >= 5;
+                if (unplayed) {
+                    notify("በተሳካ ሁኔታ ገብተዋል! የ50 ብር ቦነስዎ ዝግጁ ነው — ጌም ይጀምሩ::");
+                } else {
+                    notify("በተሳካ ሁኔታ ወደ አካውንትዎ ገብተዋል:: ባላንስዎ እንደተጠበቀ አለ::");
+                }
+            };
+
+            window.logoutUser = function () {
+                setSessionPhone("");
+                syncUI();
+                window.switchTab("games");
+                notify("ከአካውንትዎ ወጥተዋል:: እንደገና ሲገቡ ባላንስዎ ይጠበቃል::");
+            };
+
+            window.submitWithdraw = function () {
+                const user = getActiveUser();
+                const wErr = document.getElementById("withdrawErrorMsg");
+                if (wErr) {
+                    wErr.classList.add("hidden");
+                    wErr.textContent = "";
+                }
+
+                if (!user) {
+                    window.openAuthModal("login");
+                    return;
+                }
+
+                const amtInput = document.getElementById("withdrawAmountInput");
+                const phoneInput = document.getElementById("withdrawPhoneInput");
+                const amount = Number(amtInput && amtInput.value || 0);
+                const wPhone = (phoneInput && phoneInput.value || "").trim();
+
+                if (!user.hasDeposited) {
+                    const msg = "Please make a deposit first before withdrawing registration bonus.";
+                    if (wErr) {
+                        wErr.textContent = msg;
+                        wErr.classList.remove("hidden");
+                    }
+                    notify(msg);
+                    return;
+                }
+
+                if (amount < 500 || !/^(09|07)[0-9]{8}$/.test(wPhone)) {
+                    const msg = "እባክዎ የሚወጣ መጠን (ቢያንስ 500 ብር) እና ሙሉ Telebirr ስልክ ቁጥር ያስገቡ::";
+                    if (wErr) {
+                        wErr.textContent = msg;
+                        wErr.classList.remove("hidden");
+                    }
+                    notify(msg);
+                    return;
+                }
+                if (Number(user.balance) < amount) {
+                    const msg = "በቂ ባላንስ የለዎትም::";
+                    if (wErr) {
+                        wErr.textContent = msg;
+                        wErr.classList.remove("hidden");
+                    }
+                    notify(msg);
+                    return;
+                }
+
+                const users = loadUsers();
+                users[user.phone].balance = Number((Number(user.balance) - amount).toFixed(2));
+                saveUsers(users);
+                syncUI();
+
+                const step1 = document.getElementById("depositStep1");
+                const step2 = document.getElementById("depositStep2");
+                const step3 = document.getElementById("pendingConfirmationStep");
+                if (step1) step1.classList.add("hidden");
+                if (step2) step2.classList.add("hidden");
+                if (step3) step3.classList.remove("hidden");
+
+                const pType = document.getElementById("pendingTypeVal");
+                const pAmt = document.getElementById("pendingAmountVal");
+                const pRef = document.getElementById("pendingRefVal");
+                if (pType) pType.textContent = "Withdraw";
+                if (pAmt) pAmt.textContent = amount + " ETB";
+                if (pRef) pRef.textContent = wPhone;
+            };
+
+            // Strictly validate real Telebirr Transaction ID + authentic Telebirr SMS structure & expected amount
+            function validateAuthenticTelebirrTx(rawText, expectedAmount) {
+                const text = (rawText || "").trim();
+                if (!text || text.length < 18) {
+                    return { ok: false, reason: "የተሳሳተ ትራንዛክሽን ነው! ትክክለኛ የ Telebirr SMS እና Transaction ID ያስገቡ (Fail)::" };
+                }
+
+                // Extract Transaction ID (e.g., Transaction ID: CG84K92P1L or standalone alphanumeric ID with both letters and digits)
+                const explicitIdMatch = text.match(/(?:transaction\s*(?:id|no\.?|number)|tx\s*id|ማጣቀሻ\s*ቁጥር)[:#\s-]*([A-Z0-9]{7,16})/i);
+                const tokenMatches = text.match(/ [A-Z0-9]{8,16} /g) || [];
+                const mixedToken = tokenMatches.find((t) => /[A-Z]/i.test(t) && /\d/.test(t));
+                const txId = explicitIdMatch ? explicitIdMatch[1].toUpperCase() : (mixedToken ? mixedToken.toUpperCase() : null);
+
+                if (!txId) {
+                    return { ok: false, reason: "ትክክለኛ የ Telebirr Transaction ID አልተገኘም! ኤስኤምኤሱን ሙሉውን ያስገቡ (Fail)::" };
+                }
+
+                // Verify Telebirr transfer SMS wording & recipient/agent details
+                const hasTelebirrSmsContext = /(telebirr|ቴሌብር|transferred|ተላልፏል|paid\s+to|sent\s+to|ደርሰዋል)/i.test(text);
+                const hasAgentReference = /(0997791266|ሙሀመድ|አብዱልከሪም|muhammed|mohammed|abdulkerim)/i.test(text);
+
+                if (!hasTelebirrSmsContext || !hasAgentReference) {
+                    return { ok: false, reason: "የተላከው ኤስኤምኤስ ትክክለኛ የ Telebirr ማረጋገጫ ኤስኤምኤስ አይደለም (Fail)::" };
+                }
+
+                // Verify amount in SMS matches expected deposit amount
+                const amountPattern = new RegExp("(?:etb|birr|ብር)\s*" + expectedAmount + "(?:\.00)?\b|\b" + expectedAmount + "(?:\.00)?\s*(?:etb|birr|ብር)", "i");
+                if (!amountPattern.test(text)) {
+                    return { ok: false, reason: "በኤስኤምኤሱ ውስጥ ያለው መጠን ከተመረጠው (" + expectedAmount + " ETB) ጋር አይመሳሰልም (Fail)::" };
+                }
+
+                const normalizedSms = text.replace(/\s+/g, " ").trim().toUpperCase();
+                return { ok: true, txId: txId, normalizedSms: normalizedSms };
+            }
+
+            window.confirmFinalDeposit = function () {
+                const user = getActiveUser();
+                const refInput = document.getElementById("transactionRefInput");
+                const errEl = document.getElementById("txErrorMsg");
+                const depAmtInput = document.getElementById("depositAmountInput");
+                const depAmount = Math.max(500, Number(depAmtInput && depAmtInput.value || 500));
+                const rawVal = (refInput && refInput.value || "").trim();
+
+                if (errEl) {
+                    errEl.classList.add("hidden");
+                    errEl.textContent = "";
+                }
+
+                const check = validateAuthenticTelebirrTx(rawVal, depAmount);
+                if (!check.ok) {
+                    if (errEl) {
+                        errEl.textContent = check.reason;
+                        errEl.classList.remove("hidden");
+                    }
+                    notify(check.reason);
+                    return;
+                }
+
+                const usedList = getUsedTxList();
+                const alreadyUsed = usedList.some((item) => item.txId === check.txId || item.sms === check.normalizedSms);
+                if (alreadyUsed) {
+                    const dupMsg = "ይህ Transaction ID (" + check.txId + ") ወይም ኤስኤምኤስ ቀደም ሲል ተጠቅመውበታል! አንዴ ብቻ ያገለግላል — ለሁለተኛ ጊዜ ፌል (Fail) አድርጓል::";
+                    if (errEl) {
+                        errEl.textContent = dupMsg;
+                        errEl.classList.remove("hidden");
+                    }
+                    notify(dupMsg);
+                    return;
+                }
+
+                usedList.push({
+                    txId: check.txId,
+                    sms: check.normalizedSms,
+                    amount: depAmount,
+                    usedAt: new Date().toISOString()
+                });
+                saveUsedTxList(usedList);
+
+                if (user) {
+                    const users = loadUsers();
+                    users[user.phone].hasDeposited = true;
+                    users[user.phone].balance = Number((Number(users[user.phone].balance || 0) + depAmount).toFixed(2));
+                    saveUsers(users);
+                    syncUI();
+                }
+
+                const step1 = document.getElementById("depositStep1");
+                const step2 = document.getElementById("depositStep2");
+                const step3 = document.getElementById("pendingConfirmationStep");
+                if (step1) step1.classList.add("hidden");
+                if (step2) step2.classList.add("hidden");
+                if (step3) step3.classList.remove("hidden");
+
+                const pType = document.getElementById("pendingTypeVal");
+                const pAmt = document.getElementById("pendingAmountVal");
+                const pRef = document.getElementById("pendingRefVal");
+                if (pType) pType.textContent = "Deposit";
+                if (pAmt) pAmt.textContent = depAmount + " ETB";
+                if (pRef) pRef.textContent = check.txId;
+                if (refInput) refInput.value = "";
+            };
+
+            window.openPlayableGame = function (gameTitle, providerName) {
+                window.switchTab("games");
+                const user = getActiveUser();
+                if (!user) {
+                    notify("መጀመሪያ ይመዝገቡ (50 ETB ቦነስ ያገኛሉ) ወይም Login ይበሉ::");
+                    window.openAuthModal("register");
+                    return;
+                }
+
+                currentGameName = gameTitle || "Featured Game";
+                currentGameProvider = providerName || "games/game-folder";
+
+                if (window.EdilBitGameFolder && typeof window.EdilBitGameFolder.launchGame === "function") {
+                    window.EdilBitGameFolder.launchGame(currentGameName, currentGameProvider, {
+                        getBalance: () => Number(getActiveUser()?.balance || 0),
+                        applyRound: (stake, gameLabel) => {
+                            const active = getActiveUser();
+                            if (!active) return { ok: false, message: "Login required" };
+                            const bal = Number(active.balance || 0);
+                            if (bal < stake) {
+                                return {
+                                    ok: false,
+                                    message: "የመረጡት ውርርድ (" + stake + " ETB) ከባላንስዎ (" + bal.toFixed(2) + " ETB) ይበልጣል::"
+                                };
+                            }
+                            const users = loadUsers();
+                            const u = users[active.phone];
+                            u.balance = Number((Number(u.balance) - stake).toFixed(2));
+                            if (!Array.isArray(u.playedGames)) u.playedGames = [];
+                            if (!u.playedGames.includes(gameLabel)) {
+                                u.playedGames.push(gameLabel);
+                            }
+                            const won = Math.random() >= 0.46;
+                            let msg = "";
+                            if (won) {
+                                const payout = Number((stake * 1.8).toFixed(2));
+                                u.balance = Number((Number(u.balance) + payout).toFixed(2));
+                                msg = "አሸንፈዋል! +" + payout.toFixed(2) + " ETB ተጨምሯል::";
+                            } else {
+                                msg = "በዚህ ዙር -" + stake.toFixed(2) + " ETB ተቀንሷል:: እንደገና ይሞክሩ!";
+                            }
+                            users[active.phone] = u;
+                            saveUsers(users);
+                            syncUI();
+                            return { ok: true, message: msg, newBalance: Number(u.balance) };
+                        }
+                    });
+                    return;
+                }
+
+                const titleEl = document.getElementById("activeGameTitle");
+                const provEl = document.getElementById("activeGameProvider");
+                const statusEl = document.getElementById("gameArenaStatus");
+                const modalEl = document.getElementById("gamePlayModal");
+
+                if (titleEl) titleEl.textContent = currentGameName;
+                if (provEl) provEl.textContent = "games/" + currentGameProvider + " • 50 ETB Bonus Ready";
+                if (statusEl) {
+                    statusEl.textContent = currentGameName + " ቀጥታ ተከፍቷል:: በባላንስዎ (" + Number(user.balance).toFixed(2) + " ETB) ሙሉ ጌም መጫወት ይችላሉ::";
+                }
+                if (modalEl) modalEl.classList.remove("hidden");
+                syncUI();
+            };
+
+            window.closeGameArena = function () {
+                const modalEl = document.getElementById("gamePlayModal");
+                if (modalEl) modalEl.classList.add("hidden");
+            };
+
+            window.selectGameStake = function (amt, btnEl) {
+                currentGameStake = Number(amt);
+                document.querySelectorAll(".stake-chip").forEach((b) => b.classList.remove("active"));
+                if (btnEl) btnEl.classList.add("active");
+            };
+
+            window.runGameRound = function () {
+                const user = getActiveUser();
+                if (!user) {
+                    window.openAuthModal("login");
+                    return;
+                }
+
+                const bal = Number(user.balance || 0);
+                if (bal < currentGameStake) {
+                    notify("የመረጡት ውርርድ (" + currentGameStake + " ETB) ከባላንስዎ (" + bal.toFixed(2) + " ETB) ይበልጣል::");
+                    return;
+                }
+
+                const users = loadUsers();
+                const u = users[user.phone];
+                u.balance = Number((Number(u.balance) - currentGameStake).toFixed(2));
+                if (!Array.isArray(u.playedGames)) u.playedGames = [];
+                if (!u.playedGames.includes(currentGameName)) {
+                    u.playedGames.push(currentGameName);
+                }
+
+                const won = Math.random() >= 0.46;
+                let deltaText = "";
+                if (won) {
+                    const payout = Number((currentGameStake * 1.8).toFixed(2));
+                    u.balance = Number((Number(u.balance) + payout).toFixed(2));
+                    deltaText = "አሸንፈዋል! +" + payout.toFixed(2) + " ETB ተጨምሯል::";
+                } else {
+                    deltaText = "በዚህ ዙር -" + currentGameStake.toFixed(2) + " ETB ተቀንሷል:: እንደገና ይሞክሩ!";
+                }
+
+                users[user.phone] = u;
+                saveUsers(users);
+                syncUI();
+
+                const statusEl = document.getElementById("gameArenaStatus");
+                if (statusEl) {
+                    statusEl.textContent = currentGameName + " (" + currentGameStake + " ETB): " + deltaText + " አዲስ ባላንስ: " + Number(u.balance).toFixed(2) + " ETB";
+                }
+            };
+
+            function attachDirectClickHandlers() {
+                const grids = document.querySelectorAll("#activeGamesGrid, #comingSoonGrid, #quickGamesBar");
+                grids.forEach((container) => {
+                    container.addEventListener("click", function (e) {
+                        const card = e.target.closest(".game-card, .quick-game-item, [data-game-name]") || e.target.closest("div, button, a");
+                        if (!card || card === container) return;
+                        const gName = card.getAttribute("data-game-name") || (card.querySelector("h4, .game-title, span")?.textContent || card.textContent || "Featured Game").trim().slice(0, 40);
+                        const gProv = card.getAttribute("data-provider") || "game-folder";
+                        window.openPlayableGame(gName, gProv);
+                    }, false);
+                });
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                syncUI();
+                attachDirectClickHandlers();
+                const observer = new MutationObserver(() => syncUI());
+                observer.observe(document.body, { childList: true, subtree: true });
+            });
+        })();
+    </script>
 </body>
 </html>
-```[cite: 20]
