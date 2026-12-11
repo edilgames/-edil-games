@@ -72,8 +72,8 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="main-container">
 
-        <!-- ==================== GAMES VIEW (HOME) ==================== -->
-        <section id="view-games" class="page-view active">
+        <!-- ==================== GAMES VIEW (HOME / GAMES FOLDER) ==================== -->
+        <section id="view-games" class="page-view active" data-folder="games">
             <div class="banner-slider">
                 <div class="slides-wrapper" id="bannerSlides">
                     <div class="slide"><canvas id="bannerCanvas0" width="800" height="310"></canvas></div>
@@ -194,7 +194,7 @@
                 </div>
 
                 <div id="promoInputArea" class="promo-input-box hidden">
-                    <input type="text" id="promoCodeField" placeholder="Enter promo code (e.g. EDIL25)">
+                    <input type="text" id="promoCodeField" placeholder="Enter promo code (e.g. EDIL50)">
                     <button type="button" onclick="redeemPromoCode()">Apply</button>
                 </div>
 
@@ -203,14 +203,14 @@
                         <span class="reg-pill">REGISTRATION BONUS</span>
                         <h2>NEW HERE?</h2>
                         <p class="enjoy-txt">ENJOY</p>
-                        <div class="etb-glow">25 ETB</div>
+                        <div class="etb-glow">50 ETB</div>
                         <p class="on-us-txt">ON US!</p>
                         <small>Your ዕድል ቢት adventure starts here.</small>
                     </div>
                     <div class="reg-bonus-footer">
                         <div>
                             <h4>Registration Bonus</h4>
-                            <p>New Here? Enjoy 25 ETB on us!</p>
+                            <p>New Here? Enjoy 50 ETB on us!</p>
                         </div>
                         <i class="fa-solid fa-chevron-right"></i>
                     </div>
@@ -312,10 +312,10 @@
             <form id="registerForm" onsubmit="handleRegister(event)">
                 <div class="step-row">
                     <div class="step-bar"><div class="step-fill"></div></div>
-                    <span class="step-txt">ደረጃ 1 ከ 2</span>
+                    <span class="step-txt">50 ETB ቦነስ</span>
                 </div>
                 <h2 class="auth-title">Create an account</h2>
-                <p class="auth-subtitle">ቁጥርዎን ለማረጋገጥ በቴሌግራም ኮድ እንልክልዎታለን::</p>
+                <p class="auth-subtitle">ሲመዘገቡ 50 ብር ቦነስ ያገኛሉ፤ በቀጥታ ወደ ጌም ይገባሉ።</p>
 
                 <div class="input-group">
                     <label>ሙሉ ስም</label>
@@ -328,27 +328,28 @@
                 <div class="input-group">
                     <label>ስልክ ቁጥር</label>
                     <div class="input-field">
-                        <input type="tel" id="regPhone" placeholder="09XXXXXXXX" pattern="[0-9]{10}" required>
+                        <input type="tel" id="regPhone" placeholder="09XXXXXXXX" inputmode="numeric" maxlength="10" pattern="09[0-9]{8}" required>
                         <i class="fa-solid fa-phone"></i>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል</label>
+                    <label>የይለፍ ቃል (8 ቁምፊ - ፊደል ወይም ቁጥር)</label>
                     <div class="input-field">
-                        <input type="password" id="regPass" placeholder="ቢያንስ 4 ፊደላት" minlength="4" required>
+                        <input type="password" id="regPass" placeholder="8 characters (letters or numbers)" minlength="8" maxlength="8" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('regPass')"></i>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል ያረጋግጡ</label>
+                    <label>የይለፍ ቃል ያረጋግጡ (8 ቁምፊ)</label>
                     <div class="input-field">
-                        <input type="password" id="regPassConfirm" placeholder="የይለፍ ቃልዎን ይድገሙ" minlength="4" required>
+                        <input type="password" id="regPassConfirm" placeholder="Re-enter 8-character password" minlength="8" maxlength="8" required>
+                        <i class="fa-regular fa-eye" onclick="togglePass('regPassConfirm')"></i>
                     </div>
                 </div>
 
-                <button type="submit" class="primary-emerald-btn">Register</button>
+                <button type="submit" class="primary-emerald-btn">Register (50 ETB Bonus)</button>
 
                 <p class="auth-switch">አካውንት አለዎት? <span onclick="switchAuthMode('login')">Login</span></p>
             </form>
@@ -360,15 +361,15 @@
                 <div class="input-group">
                     <label>ስልክ ቁጥር</label>
                     <div class="input-field">
-                        <input type="tel" id="loginPhone" placeholder="09XXXXXXXX" required>
+                        <input type="tel" id="loginPhone" placeholder="09XXXXXXXX" inputmode="numeric" maxlength="10" required>
                         <i class="fa-solid fa-phone"></i>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል</label>
+                    <label>የይለፍ ቃል (8 ቁምፊ)</label>
                     <div class="input-field">
-                        <input type="password" id="loginPass" placeholder="የይለፍ ቃል ያስገቡ" required>
+                        <input type="password" id="loginPass" placeholder="8-character password" minlength="8" maxlength="8" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('loginPass')"></i>
                     </div>
                 </div>
@@ -432,17 +433,17 @@
                     <!-- WITHDRAW PANEL -->
                     <div id="withdrawPanel" class="tx-step-stack hidden">
                         <div class="form-group">
-                            <label class="field-label" for="withdrawAmountInput">የሚወጣ መጠን (ብር) - Minimum 500 ETB</label>
+                            <label class="field-label" for="withdrawAmountInput">የሚወጣ መጠን (ብር)</label>
                             <div class="amount-input-box">
                                 <span class="etb-prefix">ETB</span>
-                                <input type="number" id="withdrawAmountInput" placeholder="500.00" min="500">
+                                <input type="number" id="withdrawAmountInput" placeholder="50.00" min="50">
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label class="field-label" for="withdrawPhoneInput">የእርስዎ Telebirr ስልክ ቁጥር</label>
                             <div class="input-field">
-                                <input type="tel" id="withdrawPhoneInput" placeholder="09XXXXXXXX">
+                                <input type="tel" id="withdrawPhoneInput" placeholder="09XXXXXXXX" maxlength="10">
                             </div>
                         </div>
 
@@ -484,23 +485,23 @@
                         <textarea id="transactionRefInput" class="sms-textarea" rows="5" placeholder="የግብይት ማጣቀሻውን ወይም ሙሉ መልእክቱን ይለጥፉ"></textarea>
                     </div>
 
-                    <p class="helper-note">ማጣቀሻውን ብቻ ወይም ሙሉ ማረጋገጫ ጽሑፉን ይለጥፉ:: ለማረጋገጫ የሚላከው የተገኘው ማጣቀሻ ብቻ ነው::</p>
+                    <p class="helper-note">ማጣቀሻውን ብቻ ወይም ሙሉ ማረጋገጫ ጽሑፉን ይለጥፉ:: እያንዳንዱ Transaction ID / SMS አንዴ ብቻ ነው የሚሰራው::</p>
 
                     <button type="button" class="primary-emerald-btn confirm-deposit-btn" onclick="confirmFinalDeposit()">ገንዘብ ማስገባትን ያረጋግጡ</button>
                 </div>
             </div>
 
-            <!-- STEP 3: PENDING AGENT CONFIRMATION -->
+            <!-- STEP 3: PENDING / STATUS CONFIRMATION -->
             <div id="pendingConfirmationStep" class="hidden">
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
-                        <h2>Transaction Pending</h2>
+                        <h2 id="statusHeaderTitle">Transaction Pending</h2>
                         <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="pending-box">
                         <div class="spinner-ring">
-                            <i class="fa-solid fa-hourglass-half"></i>
+                            <i class="fa-solid fa-hourglass-half" id="statusIcon"></i>
                         </div>
                         <h3 id="pendingTitle">Please wait until the agent confirms your transaction.</h3>
                         <p id="pendingSubtext">Your request has been received and is waiting for agent verification. Your balance will be updated once confirmed.</p>
@@ -515,7 +516,7 @@
                             </div>
                             <div>
                                 <span>Status:</span>
-                                <strong class="status-pending-badge">Waiting Agent Confirm</strong>
+                                <strong class="status-pending-badge" id="pendingStatusBadge">Waiting Agent Confirm</strong>
                             </div>
                         </div>
                         <button type="button" class="primary-emerald-btn" onclick="closeDepositModal()">OK</button>
@@ -530,6 +531,358 @@
     <div id="toast" class="toast hidden"></div>
 
     <script src="script.js"></script>
+    <script>
+        (function () {
+            const BONUS_AMOUNT = 50;
+            const STORAGE_USERS_KEY = 'edilbit_users_v1';
+            const STORAGE_SESSION_KEY = 'edilbit_current_user_v1';
+            const STORAGE_USED_TX_KEY = 'edilbit_used_tx_ids_v1';
+
+            function getUsers() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveUsers(users) {
+                localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+            }
+
+            function getCurrentUser() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY)) || null;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function setCurrentUser(user) {
+                if (user) {
+                    localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(user));
+                } else {
+                    localStorage.removeItem(STORAGE_SESSION_KEY);
+                }
+            }
+
+            function getUsedTransactions() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_USED_TX_KEY)) || [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function markTransactionUsed(txKey) {
+                const used = getUsedTransactions();
+                if (!used.includes(txKey)) {
+                    used.push(txKey);
+                    localStorage.setItem(STORAGE_USED_TX_KEY, JSON.stringify(used));
+                }
+            }
+
+            function normalizeTransactionKey(rawInput) {
+                const cleaned = (rawInput || '').trim().replace(/\s+/g, ' ');
+                if (!cleaned) return '';
+
+                // Extract explicit transaction ID / reference if present, otherwise normalize full SMS
+                const refMatch = cleaned.match(/(?:tx(?:n)?\s*(?:id|no|num)?[:\s#-]*|ref(?:erence)?[:\s#-]*|id[:\s#-]*)\s*([A-Za-z0-9_-]{5,30})/i);
+                if (refMatch && refMatch[1]) {
+                    return 'TX:' + refMatch[1].toUpperCase();
+                }
+
+                // If user pasted a standalone code/ID without spaces
+                if (/^[A-Za-z0-9_-]{5,30}$/.test(cleaned)) {
+                    return 'TX:' + cleaned.toUpperCase();
+                }
+
+                return 'MSG:' + cleaned.toUpperCase();
+            }
+
+            function openGamesFolderDirectly() {
+                const gamesSection = document.getElementById('view-games');
+                if (gamesSection) {
+                    gamesSection.setAttribute('data-folder-open', 'true');
+                }
+                if (typeof switchTab === 'function') {
+                    switchTab('games');
+                } else {
+                    document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+                    if (gamesSection) gamesSection.classList.add('active');
+                    document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
+                    const navGames = document.getElementById('nav-games');
+                    if (navGames) navGames.classList.add('active');
+                }
+            }
+
+            function updateUserUI(user) {
+                const loggedOutHeader = document.getElementById('loggedOutHeader');
+                const loggedInHeader = document.getElementById('loggedInHeader');
+                const headerBalance = document.getElementById('headerBalance');
+                const profileUserName = document.getElementById('profileUserName');
+                const profileUserPhone = document.getElementById('profileUserPhone');
+                const profileBalance = document.getElementById('profileBalance');
+                const navProfileText = document.getElementById('navProfileText');
+                const navProfileIcon = document.getElementById('navProfileIcon');
+
+                if (user) {
+                    const bal = Number(user.balance || 0);
+                    if (loggedOutHeader) loggedOutHeader.classList.add('hidden');
+                    if (loggedInHeader) loggedInHeader.classList.remove('hidden');
+                    if (headerBalance) headerBalance.textContent = bal.toFixed(2);
+                    if (profileUserName) profileUserName.textContent = user.name || 'User';
+                    if (profileUserPhone) profileUserPhone.textContent = user.phone || '';
+                    if (profileBalance) profileBalance.textContent = bal.toFixed(2);
+                    if (navProfileText) navProfileText.textContent = 'Profile';
+                    if (navProfileIcon) navProfileIcon.className = 'fa-solid fa-user';
+                } else {
+                    if (loggedOutHeader) loggedOutHeader.classList.remove('hidden');
+                    if (loggedInHeader) loggedInHeader.classList.add('hidden');
+                    if (navProfileText) navProfileText.textContent = 'Login';
+                    if (navProfileIcon) navProfileIcon.className = 'fa-solid fa-right-to-bracket';
+                }
+            }
+
+            function notifyUser(msg) {
+                if (typeof showToast === 'function') {
+                    showToast(msg);
+                } else {
+                    alert(msg);
+                }
+            }
+
+            // Restrict phone inputs to digits only while typing
+            ['regPhone', 'loginPhone', 'withdrawPhoneInput'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', function () {
+                        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+                    });
+                }
+            });
+
+            // Registration handler: 50 ETB bonus, unique phone, full 10-digit phone, 8-char alphanumeric/any password, direct open to Games folder
+            window.handleRegister = function (event) {
+                if (event) event.preventDefault();
+
+                const nameEl = document.getElementById('regName');
+                const phoneEl = document.getElementById('regPhone');
+                const passEl = document.getElementById('regPass');
+                const passConfirmEl = document.getElementById('regPassConfirm');
+
+                const name = (nameEl ? nameEl.value : '').trim();
+                const phone = (phoneEl ? phoneEl.value : '').trim();
+                const pass = passEl ? passEl.value : '';
+                const passConfirm = passConfirmEl ? passConfirmEl.value : '';
+
+                if (!name) {
+                    notifyUser('እባክዎ ሙሉ ስምዎን ያስገቡ።');
+                    return false;
+                }
+
+                if (!/^09[0-9]{8}$/.test(phone)) {
+                    notifyUser('ስልክ ቁጥር ሙሉ (10 አሃዝ፣ 09...) መሆን አለበት።');
+                    return false;
+                }
+
+                // Password: any 8 characters (letters, numbers, symbols), must be exact length 8
+                if (pass.length !== 8) {
+                    notifyUser('የይለፍ ቃል (Password) በትክክል 8 ቁምፊ (ፊደልም ቁጥርም) መሆን አለበት።');
+                    return false;
+                }
+
+                if (pass !== passConfirm) {
+                    notifyUser('የይለፍ ቃል አልተመሳሰለም (Password mismatch)። እባክዎ በትክክል ያስገቡ።');
+                    return false;
+                }
+
+                const users = getUsers();
+                const alreadyRegistered = users.some(u => u.phone === phone);
+                if (alreadyRegistered) {
+                    notifyUser('ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል። ድጋሚ መመዝገብ አይቻልም፤ እባክዎ Login ይበሉ።');
+                    return false;
+                }
+
+                const newUser = {
+                    name: name,
+                    phone: phone,
+                    password: pass,
+                    balance: BONUS_AMOUNT,
+                    bonusBalance: BONUS_AMOUNT,
+                    hasDeposited: false,
+                    createdAt: new Date().toISOString()
+                };
+
+                users.push(newUser);
+                saveUsers(users);
+                setCurrentUser(newUser);
+                updateUserUI(newUser);
+
+                if (typeof closeAuthModal === 'function') {
+                    closeAuthModal();
+                } else {
+                    const authModal = document.getElementById('authModal');
+                    if (authModal) authModal.classList.add('hidden');
+                }
+
+                if (event && event.target && typeof event.target.reset === 'function') {
+                    event.target.reset();
+                }
+
+                openGamesFolderDirectly();
+                notifyUser('እንኳን ደስ አሉ! የ50 ብር ቦነስ ተሰጥቶዎታል፤ ወደ ጌም ተከፍቷል።');
+                return false;
+            };
+
+            window.handleLogin = function (event) {
+                if (event) event.preventDefault();
+
+                const phone = (document.getElementById('loginPhone')?.value || '').trim();
+                const pass = document.getElementById('loginPass')?.value || '';
+
+                if (!/^09[0-9]{8}$/.test(phone)) {
+                    notifyUser('እባክዎ ሙሉ 10 አሃዝ ስልክ ቁጥር ያስገቡ።');
+                    return false;
+                }
+
+                if (pass.length !== 8) {
+                    notifyUser('የይለፍ ቃል 8 ቁምፊ መሆን አለበት።');
+                    return false;
+                }
+
+                const users = getUsers();
+                const matched = users.find(u => u.phone === phone && u.password === pass);
+                if (!matched) {
+                    notifyUser('ስልክ ቁጥር ወይም የይለፍ ቃል ትክክል አይደለም።');
+                    return false;
+                }
+
+                setCurrentUser(matched);
+                updateUserUI(matched);
+
+                if (typeof closeAuthModal === 'function') {
+                    closeAuthModal();
+                } else {
+                    const authModal = document.getElementById('authModal');
+                    if (authModal) authModal.classList.add('hidden');
+                }
+
+                openGamesFolderDirectly();
+                notifyUser('በተሳካ ሁኔታ ገብተዋል።');
+                return false;
+            };
+
+            // Withdraw handler: shows required English message if user has registration bonus and hasn't deposited
+            window.submitWithdraw = function () {
+                const user = getCurrentUser();
+                const amountVal = Number(document.getElementById('withdrawAmountInput')?.value || 0);
+                const phoneVal = (document.getElementById('withdrawPhoneInput')?.value || '').trim();
+
+                if (!user) {
+                    notifyUser('Please login first.');
+                    return;
+                }
+
+                if (!user.hasDeposited) {
+                    notifyUser('Please deposit first before withdrawing your registration bonus.');
+                    return;
+                }
+
+                if (!amountVal || amountVal <= 0) {
+                    notifyUser('Please enter a valid withdrawal amount.');
+                    return;
+                }
+
+                if (!/^09[0-9]{8}$/.test(phoneVal)) {
+                    notifyUser('Please enter a valid 10-digit Telebirr phone number.');
+                    return;
+                }
+
+                if (amountVal > Number(user.balance || 0)) {
+                    notifyUser('Insufficient balance for this withdrawal.');
+                    return;
+                }
+
+                user.balance = Number(user.balance || 0) - amountVal;
+                setCurrentUser(user);
+
+                const users = getUsers().map(u => (u.phone === user.phone ? user : u));
+                saveUsers(users);
+                updateUserUI(user);
+
+                document.getElementById('depositStep1')?.classList.add('hidden');
+                document.getElementById('depositStep2')?.classList.add('hidden');
+                document.getElementById('pendingConfirmationStep')?.classList.remove('hidden');
+
+                document.getElementById('statusHeaderTitle').textContent = 'Withdraw Submitted';
+                document.getElementById('pendingTypeVal').textContent = 'Withdraw';
+                document.getElementById('pendingAmountVal').textContent = amountVal + ' ETB';
+                document.getElementById('pendingStatusBadge').textContent = 'Waiting Agent Confirm';
+                document.getElementById('pendingTitle').textContent = 'Please wait until the agent confirms your transaction.';
+                document.getElementById('pendingSubtext').textContent = 'Your withdrawal request has been received.';
+            };
+
+            // Deposit confirmation: single-use Transaction ID / SMS; second use fails
+            window.confirmFinalDeposit = function () {
+                const rawRef = (document.getElementById('transactionRefInput')?.value || '').trim();
+                const txKey = normalizeTransactionKey(rawRef);
+
+                if (!txKey || txKey.length < 7) {
+                    notifyUser('እባክዎ ትክክለኛ Transaction ID ወይም ሜሴጅ ያስገቡ።');
+                    return;
+                }
+
+                const usedList = getUsedTransactions();
+                const amountVal = Number(document.getElementById('depositAmountInput')?.value || 500);
+
+                document.getElementById('depositStep1')?.classList.add('hidden');
+                document.getElementById('depositStep2')?.classList.add('hidden');
+                document.getElementById('pendingConfirmationStep')?.classList.remove('hidden');
+
+                if (usedList.includes(txKey)) {
+                    document.getElementById('statusHeaderTitle').textContent = 'Transaction Failed';
+                    document.getElementById('pendingTypeVal').textContent = 'Deposit';
+                    document.getElementById('pendingAmountVal').textContent = amountVal + ' ETB';
+                    document.getElementById('pendingStatusBadge').textContent = 'Failed (Already Used)';
+                    document.getElementById('pendingTitle').textContent = 'Failed: This Transaction ID / SMS has already been used.';
+                    document.getElementById('pendingSubtext').textContent = 'Each Transaction ID or SMS can only be used once. Duplicate submissions fail.';
+                    notifyUser('Failed: Transaction ID / SMS ቀድሞ ጥቅም ላይ ውሏል (አንዴ ብቻ ነው የሚሰራው)።');
+                    return;
+                }
+
+                // Mark as used immediately so a second attempt fails
+                markTransactionUsed(txKey);
+
+                let user = getCurrentUser();
+                if (user) {
+                    user.balance = Number(user.balance || 0) + amountVal;
+                    user.hasDeposited = true;
+                    setCurrentUser(user);
+
+                    const users = getUsers().map(u => (u.phone === user.phone ? user : u));
+                    saveUsers(users);
+                    updateUserUI(user);
+                }
+
+                document.getElementById('statusHeaderTitle').textContent = 'Transaction Pending';
+                document.getElementById('pendingTypeVal').textContent = 'Deposit';
+                document.getElementById('pendingAmountVal').textContent = amountVal + ' ETB';
+                document.getElementById('pendingStatusBadge').textContent = 'Waiting Agent Confirm';
+                document.getElementById('pendingTitle').textContent = 'Please wait until the agent confirms your transaction.';
+                document.getElementById('pendingSubtext').textContent = 'Your Transaction ID has been recorded for single-use verification.';
+
+                if (document.getElementById('transactionRefInput')) {
+                    document.getElementById('transactionRefInput').value = '';
+                }
+            };
+
+            // Initialize UI state on page load
+            const existingSession = getCurrentUser();
+            if (existingSession) {
+                updateUserUI(existingSession);
+            }
+        })();
+    </script>
 </body>
 </html>
-```[cite: 20]
