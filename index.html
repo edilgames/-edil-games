@@ -4,11 +4,836 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ዕድል ቢት (EDIL BIT) - Official Betting Platform</title>
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #061026;
+            --bg-card: #0c1d42;
+            --bg-card-2: #12285a;
+            --accent-blue: #2979ff;
+            --accent-cyan: #00e5ff;
+            --accent-gold: #ffb703;
+            --accent-emerald: #00c853;
+            --text-main: #ffffff;
+            --text-sub: #a9bde0;
+            --border-blue: rgba(100, 181, 246, 0.25);
+            --danger: #ff3d57;
+            --success: #00e676;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #030814;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            height: 66px;
+            background: rgba(6, 17, 43, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-blue);
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 200;
+        }
+
+        .pro-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .pro-logo-words {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .word-row {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            font-size: 18px;
+            font-weight: 900;
+            line-height: 1.05;
+        }
+
+        .l-lucky { color: #fff3b0; }
+        .l-bit { color: #00e5ff; }
+
+        .logo-tagline {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            color: #90caf9;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-login, .btn-register, .btn-deposit {
+            border: none;
+            border-radius: 10px;
+            padding: 8px 11px;
+            font-size: 11.5px;
+            font-weight: 900;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .btn-login {
+            background: var(--bg-card-2);
+            border: 1px solid var(--border-blue);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #2979ff, #00b0ff);
+        }
+
+        .btn-deposit {
+            background: linear-gradient(135deg, #00c853, #00897b);
+        }
+
+        .wallet-box {
+            background: var(--bg-card-2);
+            border: 1px solid var(--border-blue);
+            border-radius: 10px;
+            padding: 7px 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 900;
+            color: #00e676;
+            cursor: pointer;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 440px;
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 0%, #102a63 0%, var(--bg-dark) 55%);
+            padding: 74px 12px 92px;
+        }
+
+        .page-view {
+            display: none;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .page-view.active {
+            display: flex;
+        }
+
+        .banner-slider {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-blue);
+            background: var(--bg-card);
+        }
+
+        .slides-wrapper {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        .slides-wrapper::-webkit-scrollbar { display: none; }
+        .slide { min-width: 100%; scroll-snap-align: start; }
+        .slide canvas { width: 100%; height: 145px; display: block; }
+
+        .banner-dots {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+        }
+
+        .dot.active {
+            width: 20px;
+            border-radius: 999px;
+            background: #00e5ff;
+        }
+
+        .quick-games-bar {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+
+        .quick-games-bar::-webkit-scrollbar { display: none; }
+
+        .quick-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-blue);
+            color: #fff;
+            border-radius: 999px;
+            padding: 7px 12px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 8px;
+        }
+
+        .provider-select-wrapper { position: relative; }
+
+        .provider-select-wrapper select {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-blue);
+            color: #fff;
+            border-radius: 10px;
+            padding: 9px 28px 9px 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+            appearance: none;
+            outline: none;
+        }
+
+        .select-arrow {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #90caf9;
+            font-size: 11px;
+            pointer-events: none;
+        }
+
+        .search-box { position: relative; }
+
+        .search-box input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-blue);
+            color: #fff;
+            border-radius: 10px;
+            padding: 9px 30px 9px 11px;
+            font-size: 11.5px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #90caf9;
+            font-size: 12px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-header h3 {
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+        }
+
+        .badge-count {
+            background: rgba(41, 121, 255, 0.2);
+            border: 1px solid rgba(41, 121, 255, 0.5);
+            color: #82b1ff;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 4px 8px;
+            border-radius: 999px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+        }
+
+        .game-tile {
+            background: var(--bg-card);
+            border: 1px solid var(--border-blue);
+            border-radius: 12px;
+            padding: 8px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .game-tile:hover {
+            transform: translateY(-2px);
+            border-color: #00e5ff;
+        }
+
+        .game-art-box {
+            width: 100%;
+            height: 76px;
+            border-radius: 9px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #081533;
+        }
+
+        .game-art-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .game-tile-name {
+            font-size: 11px;
+            font-weight: 800;
+            color: #fff;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .game-tile-cat {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #00e5ff;
+        }
+
+        .subpage-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn, .close-circle-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--bg-card-2);
+            border: 1px solid var(--border-blue);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .invite-card, .empty-tourney-box, .profile-card, .balance-overview-card, .profile-menu-list, .promo-modal-style {
+            background: var(--bg-card);
+            border: 1px solid var(--border-blue);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .invite-icon, .laurel-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(41, 121, 255, 0.2);
+            color: #00e5ff;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .referral-box { display: flex; gap: 8px; }
+
+        .referral-box input {
+            flex: 1;
+            background: #07122b;
+            border: 1px solid var(--border-blue);
+            border-radius: 10px;
+            padding: 9px 10px;
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .copy-btn {
+            background: #2979ff;
+            border: none;
+            color: #fff;
+            border-radius: 8px;
+            padding: 6px 11px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .invite-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .stat-item {
+            background: #07122b;
+            border: 1px solid var(--border-blue);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-val {
+            display: block;
+            font-size: 15px;
+            font-weight: 900;
+            color: #00e676;
+        }
+
+        .stat-lbl {
+            font-size: 10.5px;
+            color: var(--text-sub);
+        }
+
+        .primary-emerald-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #00c853, #00897b);
+            border: none;
+            border-radius: 11px;
+            padding: 12px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .promo-top-bar, .gift-hero, .promo-code-card, .reg-bonus-footer, .profile-menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .ticket-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 183, 3, 0.18);
+            color: #ffb703;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .promo-input-box { display: flex; gap: 8px; }
+
+        .promo-input-box input {
+            flex: 1;
+            background: #07122b;
+            border: 1px solid var(--border-blue);
+            border-radius: 9px;
+            padding: 9px 10px;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        .promo-input-box button {
+            background: #2979ff;
+            border: none;
+            color: #fff;
+            border-radius: 9px;
+            padding: 0 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .reg-bonus-card {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-blue);
+            cursor: pointer;
+        }
+
+        .reg-bonus-banner {
+            background: linear-gradient(135deg, #0d47a1, #1976d2);
+            padding: 14px;
+            text-align: center;
+        }
+
+        .reg-pill {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .etb-glow {
+            font-size: 26px;
+            font-weight: 900;
+            color: #fff3b0;
+            margin: 4px 0;
+        }
+
+        .reg-bonus-footer {
+            background: #081636;
+            padding: 10px 12px;
+        }
+
+        .profile-card { flex-direction: row; align-items: center; }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #2979ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .verified-badge {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 11px;
+            color: #00e676;
+            font-weight: 800;
+        }
+
+        .bal-label { font-size: 11px; color: var(--text-sub); }
+        .bal-amount { font-size: 24px; font-weight: 900; color: #00e676; }
+
+        .profile-menu-item {
+            padding: 10px 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .profile-menu-item:last-child { border-bottom: none; }
+        .logout-item { color: #ff8a80; }
+
+        .profile-bottom-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-prof-deposit, .btn-prof-withdraw {
+            border: none;
+            border-radius: 11px;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 900;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .btn-prof-deposit { background: linear-gradient(135deg, #00c853, #00897b); }
+        .btn-prof-withdraw { background: linear-gradient(135deg, #2979ff, #1565c0); }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            background: rgba(6, 17, 43, 0.97);
+            border-top: 1px solid var(--border-blue);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            padding: 8px 4px 10px;
+            z-index: 210;
+        }
+
+        .nav-item {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 10.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .nav-item.active { color: #00e5ff; }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 500;
+        }
+
+        .bottom-sheet {
+            width: 100%;
+            max-width: 440px;
+            max-height: 92vh;
+            overflow-y: auto;
+            background: linear-gradient(180deg, #0e2454 0%, #07132c 100%);
+            border-top: 1px solid var(--border-blue);
+            border-radius: 20px 20px 0 0;
+            padding: 14px 14px 24px;
+            position: relative;
+        }
+
+        .sheet-handle {
+            width: 42px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.25);
+            margin: 0 auto 10px;
+        }
+
+        .top-right { position: absolute; top: 14px; right: 14px; }
+        .tx-step-stack { display: flex; flex-direction: column; gap: 12px; }
+        .modal-header-row { display: flex; align-items: center; justify-content: space-between; }
+
+        .tab-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+        .tab-btn {
+            background: #07132c;
+            border: 1px solid var(--border-blue);
+            color: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 12.5px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .tab-btn.active { background: #2979ff; border-color: #2979ff; }
+
+        .telebirr-card {
+            background: #081736;
+            border: 1.5px solid #00e5ff;
+            border-radius: 12px;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 54px;
+        }
+
+        .telebirr-img { max-height: 40px; width: auto; object-fit: contain; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .field-label { font-size: 11.5px; font-weight: 800; color: #cfe0ff; }
+
+        .amount-input-box, .input-field {
+            display: flex;
+            align-items: center;
+            background: #061026;
+            border: 1px solid var(--border-blue);
+            border-radius: 10px;
+            padding: 0 10px;
+        }
+
+        .etb-prefix {
+            font-size: 12px;
+            font-weight: 900;
+            color: #00e5ff;
+            margin-right: 8px;
+        }
+
+        .amount-input-box input, .input-field input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 10px 4px;
+            font-size: 13px;
+            font-weight: 800;
+            outline: none;
+        }
+
+        .preset-amounts-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+
+        .amt-btn {
+            background: #07132c;
+            border: 1px solid var(--border-blue);
+            color: #fff;
+            border-radius: 8px;
+            padding: 8px 4px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .amt-btn.active { background: #2979ff; border-color: #00e5ff; }
+
+        .transfer-amount-banner {
+            background: #071635;
+            border: 1px solid var(--border-blue);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: #00e676;
+        }
+
+        .agent-details-card {
+            background: #071635;
+            border: 1px solid var(--border-blue);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .agent-phone-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 900;
+            color: #00e5ff;
+        }
+
+        .agent-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.08);
+            margin: 4px 0;
+        }
+
+        .agent-name-lbl { font-size: 10.5px; color: var(--text-sub); }
+        .agent-name-val { font-size: 13px; font-weight: 900; }
+
+        .warning-box {
+            background: rgba(255, 183, 3, 0.12);
+            border: 1px solid rgba(255, 183, 3, 0.45);
+            color: #ffe082;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+
+        .sms-textarea {
+            width: 100%;
+            background: #061026;
+            border: 1px solid var(--border-blue);
+            border-radius: 10px;
+            padding: 10px;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            resize: vertical;
+            outline: none;
+        }
+
+        .helper-note { font-size: 11px; color: var(--text-sub); }
+        .pending-box { text-align: center; display: flex; flex-direction: column; gap: 10px; }
+        .spinner-ring { font-size: 28px; color: #00e5ff; }
+
+        .pending-summary {
+            background: #07132c;
+            border: 1px solid var(--border-blue);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 12px;
+        }
+
+        .pending-summary > div { display: flex; justify-content: space-between; }
+        .status-pending-badge { color: #ffb703; }
+        .auth-title { font-size: 18px; font-weight: 900; }
+        .auth-subtitle { font-size: 11.5px; color: var(--text-sub); }
+        .auth-switch { text-align: center; font-size: 12px; color: var(--text-sub); }
+        .auth-switch span { color: #00e5ff; font-weight: 900; cursor: pointer; }
+        .step-row { display: flex; align-items: center; gap: 8px; }
+
+        .step-bar {
+            flex: 1;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .step-fill { width: 50%; height: 100%; background: #00e5ff; }
+        .step-txt { font-size: 11px; font-weight: 800; color: #00e5ff; }
+
+        .toast {
+            position: fixed;
+            top: 74px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 400px;
+            width: calc(100% - 24px);
+            background: #102554;
+            border: 1px solid #00e5ff;
+            color: #fff;
+            padding: 11px 14px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+            z-index: 999;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+        }
+    </style>
 </head>
 <body>
+
 
     <!-- TOP HEADER WITH ROYAL BLUE 3D LOGO -->
     <header class="top-header">
@@ -203,14 +1028,14 @@
                         <span class="reg-pill">REGISTRATION BONUS</span>
                         <h2>NEW HERE?</h2>
                         <p class="enjoy-txt">ENJOY</p>
-                        <div class="etb-glow">25 ETB</div>
+                        <div class="etb-glow">50 ETB</div>
                         <p class="on-us-txt">ON US!</p>
                         <small>Your ዕድል ቢት adventure starts here.</small>
                     </div>
                     <div class="reg-bonus-footer">
                         <div>
                             <h4>Registration Bonus</h4>
-                            <p>New Here? Enjoy 25 ETB on us!</p>
+                            <p>New Here? Enjoy 50 ETB on us!</p>
                         </div>
                         <i class="fa-solid fa-chevron-right"></i>
                     </div>
@@ -529,6 +1354,790 @@
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="toast hidden"></div>
 
-    <script src="script.js"></script>
+    
+
+
+    <script>
+        /* =========================================================================
+           1. ALL 36 GAMES CATALOG (12 Featured + 24 All Games = 36 Playable Games)
+           ========================================================================= */
+        const ALL_36_GAMES = [
+            // 12 Featured Games
+            { id: "g1", title: "Aviator", folder: "aviator", img: "game1.jpg", provider: "Spribe", cat: "Crash", featured: true, c1: "#b71c1c", c2: "#ff6d00" },
+            { id: "g2", title: "Keno", folder: "keno", img: "game2.jpg", provider: "Edil Originals", cat: "Casual", featured: true, c1: "#0d47a1", c2: "#00e5ff" },
+            { id: "g3", title: "Bingo", folder: "bingo", img: "game3.jpg", provider: "Edil Originals", cat: "Casual", featured: true, c1: "#00695c", c2: "#00e676" },
+            { id: "g4", title: "Roulette 1", folder: "roulette 1", img: "game4.jpg", provider: "Evolution", cat: "Card", featured: true, c1: "#880e4f", c2: "#ffb703" },
+            { id: "g5", title: "MegaBlock", folder: "megablock", img: "game5.jpg", provider: "Turbo", cat: "Casual", featured: true, c1: "#4a148c", c2: "#e040fb" },
+            { id: "g6", title: "Aviamasters", folder: "aviamaster", img: "game6.jpg", provider: "BGaming", cat: "Crash", featured: true, c1: "#01579b", c2: "#00b0ff" },
+            { id: "g7", title: "Aviator Crash", folder: "aviatorcrach", img: "game7.jpg", provider: "Spribe", cat: "Crash", featured: true, c1: "#bf360c", c2: "#ff9100" },
+            { id: "g8", title: "Hamster", folder: "hamster", img: "game8.jpg", provider: "Turbo", cat: "Casual", featured: true, c1: "#f57f17", c2: "#ffea00" },
+            { id: "g9", title: "Mines JS", folder: "mines js", img: "game9.jpg", provider: "Spribe", cat: "Casual", featured: true, c1: "#004d40", c2: "#1de9b6" },
+            { id: "g10", title: "Pengu", folder: "pengu", img: "game10.jpg", provider: "BGaming", cat: "Casual", featured: true, c1: "#1565c0", c2: "#80d8ff" },
+            { id: "g11", title: "Twist", folder: "twist", img: "game11.jpg", provider: "Turbo", cat: "Casual", featured: true, c1: "#ad1457", c2: "#ff80ab" },
+            { id: "g12", title: "Wheel", folder: "wheel", img: "game12.jpg", provider: "Evolution", cat: "Casual", featured: true, c1: "#6a1b9a", c2: "#ffd740" },
+
+            // 24 All Games
+            { id: "g13", title: "Cards", folder: "cards", img: "game13.jpg", provider: "Evolution", cat: "Card", featured: false, c1: "#1b5e20", c2: "#69f0ae" },
+            { id: "g14", title: "Fish Road", folder: "fishroad", img: "game14.jpg", provider: "Turbo", cat: "Casual", featured: false, c1: "#006064", c2: "#18ffff" },
+            { id: "g15", title: "Mines", folder: "mines", img: "game15.jpg", provider: "Spribe", cat: "Casual", featured: false, c1: "#283593", c2: "#8c9eff" },
+            { id: "g16", title: "Penalty", folder: "penalty", img: "game16.jpg", provider: "Turbo", cat: "Casual", featured: false, c1: "#2e7d32", c2: "#b9f6ca" },
+            { id: "g17", title: "Chicken Road", folder: "chickenroad", img: "game17.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#e65100", c2: "#ffd180" },
+            { id: "g18", title: "Bingo 1", folder: "bingo 1", img: "game18.jpg", provider: "Edil Originals", cat: "Casual", featured: false, c1: "#00796b", c2: "#a7ffeb" },
+            { id: "g19", title: "Cards 2", folder: "cards2", img: "game19.jpg", provider: "Evolution", cat: "Card", featured: false, c1: "#7b1fa2", c2: "#ea80fc" },
+            { id: "g20", title: "Car Game", folder: "cargame", img: "game20.jpg", provider: "BGaming", cat: "Crash", featured: false, c1: "#c62828", c2: "#ff8a80" },
+            { id: "g21", title: "Chicken 2", folder: "chicken2", img: "game21.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#d84315", c2: "#ffcc80" },
+            { id: "g22", title: "Chicken 3", folder: "chicken3", img: "game22.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#f9a825", c2: "#ffff8d" },
+            { id: "g23", title: "Chicken 4", folder: "chicken4", img: "game23.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#00838f", c2: "#84ffff" },
+            { id: "g24", title: "Chicken 5", folder: "chicken5", img: "game24.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#1976d2", c2: "#82b1ff" },
+            { id: "g25", title: "Chicken 6", folder: "chicken6", img: "game25.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#8e24aa", c2: "#f8bbd0" },
+            { id: "g26", title: "Chicken 7", folder: "chicken7", img: "game26.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#ad1457", c2: "#ff8a80" },
+            { id: "g27", title: "Chicken 8", folder: "chicken8", img: "game27.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#558b2f", c2: "#ccff90" },
+            { id: "g28", title: "Double", folder: "double", img: "game28.jpg", provider: "Spribe", cat: "Crash", featured: false, c1: "#b71c1c", c2: "#ff5252" },
+            { id: "g29", title: "Helo", folder: "helo", img: "game29.jpg", provider: "BGaming", cat: "Crash", featured: false, c1: "#0277bd", c2: "#40c4ff" },
+            { id: "g30", title: "Hit Slot", folder: "hitslot", img: "game30.jpg", provider: "BGaming", cat: "Casual", featured: false, c1: "#ff8f00", c2: "#ffe57f" },
+            { id: "g31", title: "Jumper", folder: "jumper", img: "game31.jpg", provider: "Turbo", cat: "Crash", featured: false, c1: "#3949ab", c2: "#8c9eff" },
+            { id: "g32", title: "Mine Slot", folder: "mineslot", img: "game32.jpg", provider: "Turbo", cat: "Casual", featured: false, c1: "#0097a7", c2: "#84ffff" },
+            { id: "g33", title: "Multi Hot", folder: "multihot", img: "game33.jpg", provider: "BGaming", cat: "Casual", featured: false, c1: "#c2185b", c2: "#ff80ab" },
+            { id: "g34", title: "Multiplier", folder: "multiplier", img: "game34.jpg", provider: "Spribe", cat: "Crash", featured: false, c1: "#5e35b1", c2: "#b388ff" },
+            { id: "g35", title: "Plinko", folder: "plinko", img: "game35.jpg", provider: "Spribe", cat: "Casual", featured: false, c1: "#2e7d32", c2: "#69f0ae" },
+            { id: "g36", title: "Roulette 2", folder: "roulette2", img: "game36.jpg", provider: "Evolution", cat: "Card", featured: false, c1: "#880e4f", c2: "#ffd740" }
+        ];
+
+        const REGISTRATION_BONUS_ETB = 50;
+        const MIN_TRANSACTION_ETB = 500;
+        const MIN_WITHDRAW_MULTIPLIER = 10;  // 10x
+        const MAX_WITHDRAW_MULTIPLIER = 100; // 100x
+        const AGENT_RECEIVER_PHONE = "0997791266";
+
+        const GLOBAL_USED_TX_KEY = "edil_bit_global_used_tx_v1";
+        const GLOBAL_USED_SMS_KEY = "edil_bit_global_used_sms_v1";
+
+        function readJsonStorage(key, fallback) {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(key));
+                return parsed ?? fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function getGlobalUsedTx() {
+            const list = readJsonStorage(GLOBAL_USED_TX_KEY, []);
+            return Array.isArray(list) ? list : [];
+        }
+
+        function getGlobalUsedSms() {
+            const list = readJsonStorage(GLOBAL_USED_SMS_KEY, []);
+            return Array.isArray(list) ? list : [];
+        }
+
+        function lockTxAndSmsPermanently(txIds, normalizedSms) {
+            const txSet = new Set([...getGlobalUsedTx(), ...(appState.usedTransactions || [])]);
+            const smsSet = new Set([...getGlobalUsedSms(), ...(appState.usedSmsList || [])]);
+
+            (txIds || []).forEach(id => {
+                if (id) txSet.add(String(id).toUpperCase());
+            });
+            if (normalizedSms) {
+                smsSet.add(normalizedSms);
+            }
+
+            const finalTx = Array.from(txSet);
+            const finalSms = Array.from(smsSet);
+
+            try {
+                localStorage.setItem(GLOBAL_USED_TX_KEY, JSON.stringify(finalTx));
+                localStorage.setItem(GLOBAL_USED_SMS_KEY, JSON.stringify(finalSms));
+            } catch (e) {}
+
+            appState.usedTransactions = finalTx;
+            appState.usedSmsList = finalSms;
+        }
+
+        let appState = readJsonStorage("edil_bit_full_state_v1", {
+            loggedIn: false,
+            user: null,
+            balance: 0,
+            totalPlayedVolume: 0,
+            registeredUsers: [],
+            usedTransactions: [],
+            usedSmsList: [],
+            invitedCount: 0,
+            inviteEarnings: 0
+        });
+
+        if (!Array.isArray(appState.registeredUsers)) appState.registeredUsers = [];
+        if (!Array.isArray(appState.usedTransactions)) appState.usedTransactions = [];
+        if (!Array.isArray(appState.usedSmsList)) appState.usedSmsList = [];
+        appState.usedTransactions = Array.from(new Set([...appState.usedTransactions, ...getGlobalUsedTx()]));
+        appState.usedSmsList = Array.from(new Set([...appState.usedSmsList, ...getGlobalUsedSms()]));
+
+        let currentSlide = 0;
+        let selectedDepositAmount = 500;
+        let currentDwMode = "deposit";
+        let isConfirmingDeposit = false;
+        let toastTimer = null;
+
+        function buildGameThumbFallback(game, index) {
+            const title = String(game.title || "Game").replace(/[<>&"]/g, "");
+            const prov = String(game.provider || "Edil Bit").replace(/[<>&"]/g, "");
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 240 150"><defs><linearGradient id="gt${index}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${game.c1}"/><stop offset="100%" stop-color="#07132c"/></linearGradient></defs><rect width="240" height="150" rx="12" fill="url(#gt${index})"/><circle cx="192" cy="44" r="24" fill="${game.c2}" opacity="0.25"/><polygon points="185,34 203,44 185,54" fill="${game.c2}"/><text x="14" y="76" fill="#ffffff" font-family="Arial,sans-serif" font-size="20" font-weight="bold">${title}</text><text x="14" y="104" fill="${game.c2}" font-family="Arial,sans-serif" font-size="12" font-weight="bold">${prov}</text></svg>`;
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+        }
+
+        function syncBalanceToGameStorage(bal) {
+            const formatted = Number(bal || 0).toFixed(2);
+            const numeric = Number(formatted);
+            try {
+                localStorage.setItem("balance", formatted);
+                localStorage.setItem("userBalance", formatted);
+                localStorage.setItem("walletBalance", formatted);
+                localStorage.setItem("edil_balance", formatted);
+                localStorage.setItem("aviator_balance", formatted);
+                localStorage.setItem("game_balance", formatted);
+                ALL_36_GAMES.forEach(g => {
+                    localStorage.setItem("balance_" + g.folder, formatted);
+                });
+            } catch (e) {}
+            window.EDIL_BIT_BALANCE = numeric;
+        }
+
+        /* Shared Wallet API for all 36 games */
+        window.EdilBitWallet = {
+            getBalance: function () {
+                return Number(appState.balance || 0);
+            },
+            recordBetOrPlay: function (etbAmount, gameName) {
+                const amt = Math.max(0, Number(etbAmount || 0));
+                if (amt <= 0) return { ok: false };
+                appState.totalPlayedVolume = Number((Number(appState.totalPlayedVolume || 0) + amt).toFixed(2));
+                saveState();
+                return { ok: true, totalPlayedVolume: appState.totalPlayedVolume, game: gameName || "Game" };
+            },
+            placeBet: function (etbAmount, gameName) {
+                const bet = Number(etbAmount || 0);
+                if (bet <= 0) return { ok: false, reason: "Invalid bet" };
+                if (Number(appState.balance || 0) < bet) {
+                    return { ok: false, reason: "Insufficient balance" };
+                }
+                appState.balance = Number((Number(appState.balance || 0) - bet).toFixed(2));
+                appState.totalPlayedVolume = Number((Number(appState.totalPlayedVolume || 0) + bet).toFixed(2));
+                saveState();
+                return { ok: true, balance: appState.balance, totalPlayedVolume: appState.totalPlayedVolume };
+            },
+            addWin: function (winAmount, gameName) {
+                const win = Number(winAmount || 0);
+                if (win <= 0) return { ok: false, balance: appState.balance };
+                appState.balance = Number((Number(appState.balance || 0) + win).toFixed(2));
+                saveState();
+                showToast(`+${win.toFixed(2)} ETB from ${gameName || "Game"}!`);
+                return { ok: true, balance: appState.balance };
+            }
+        };
+
+        function persistUserRecord() {
+            if (appState.loggedIn && appState.user && appState.user.phone) {
+                const idx = appState.registeredUsers.findIndex(u => u.phone === appState.user.phone);
+                if (idx !== -1) {
+                    appState.registeredUsers[idx] = {
+                        ...appState.registeredUsers[idx],
+                        name: appState.user.name,
+                        balance: Number(appState.balance || 0),
+                        totalPlayedVolume: Number(appState.totalPlayedVolume || 0)
+                    };
+                }
+            }
+        }
+
+        function saveState() {
+            persistUserRecord();
+            localStorage.setItem("edil_bit_full_state_v1", JSON.stringify(appState));
+            updateUI();
+        }
+
+        function updateUI() {
+            const isLogged = Boolean(appState.loggedIn && appState.user && appState.user.phone);
+            const balNum = Number(appState.balance || 0);
+
+            document.getElementById("loggedOutHeader").classList.toggle("hidden", isLogged);
+            document.getElementById("loggedInHeader").classList.toggle("hidden", !isLogged);
+
+            document.getElementById("headerBalance").textContent = `${balNum.toFixed(2)} ETB`;
+            document.getElementById("profileBalance").textContent = balNum.toFixed(2);
+
+            if (isLogged) {
+                document.getElementById("profileUserName").textContent = appState.user.name || "Member";
+                document.getElementById("profileUserPhone").textContent = appState.user.phone;
+                document.getElementById("navProfileIcon").className = "fa-solid fa-user";
+                document.getElementById("navProfileText").textContent = "Profile";
+            } else {
+                document.getElementById("profileUserName").textContent = "Guest User";
+                document.getElementById("profileUserPhone").textContent = "+251 9XXXXXXXX";
+                document.getElementById("navProfileIcon").className = "fa-solid fa-right-to-bracket";
+                document.getElementById("navProfileText").textContent = "Login";
+            }
+
+            document.getElementById("invitedCount").textContent = String(appState.invitedCount || 0);
+            document.getElementById("inviteEarnings").textContent = `${Number(appState.inviteEarnings || 0).toFixed(2)} ETB`;
+            syncBalanceToGameStorage(balNum);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 3600);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+            const target = document.getElementById(`view-${tabName}`);
+            if (target) target.classList.add("active");
+
+            document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+            const navBtn = document.getElementById(`nav-${tabName}`);
+            if (navBtn) navBtn.classList.add("active");
+        }
+
+        function handleProfileNav() {
+            if (appState.loggedIn && appState.user) {
+                switchTab("profile");
+            } else {
+                openAuthModal("login");
+            }
+        }
+
+        /* =========================================================================
+           2. AUTHENTICATION: 8-DIGIT PASSWORD, NO DUPLICATE PHONE REGISTRATION
+           ========================================================================= */
+        function openAuthModal(mode = "register") {
+            document.getElementById("authModal").classList.remove("hidden");
+            switchAuthMode(mode);
+        }
+
+        function closeAuthModal() {
+            document.getElementById("authModal").classList.add("hidden");
+        }
+
+        function switchAuthMode(mode) {
+            const regForm = document.getElementById("registerForm");
+            const loginForm = document.getElementById("loginForm");
+            if (mode === "login") {
+                regForm.classList.add("hidden");
+                loginForm.classList.remove("hidden");
+            } else {
+                loginForm.classList.add("hidden");
+                regForm.classList.remove("hidden");
+            }
+        }
+
+        function togglePass(inputId) {
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            el.type = el.type === "password" ? "text" : "password";
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById("regName").value.trim();
+            const phone = document.getElementById("regPhone").value.trim();
+            const pass = document.getElementById("regPass").value;
+            const confirmPass = document.getElementById("regPassConfirm").value;
+
+            if (!name) {
+                showToast("እባክዎ ሙሉ ስምዎን ያስገቡ::");
+                return;
+            }
+            if (!/^09\d{8}$/.test(phone)) {
+                showToast("ስልክ ቁጥር ከ 09 ጀምሮ 10 ቁጥሮች መሆን አለበት (09XXXXXXXX):: ");
+                return;
+            }
+
+            // Prevent re-registering an already registered phone number -> must Login instead
+            const existingUser = appState.registeredUsers.find(u => u.phone === phone);
+            if (existingUser) {
+                showToast("ይህ ስልክ ቁጥር ቀደም ሲል ተመዝግቧል። እባክዎ Login ብለው ይግቡ::");
+                switchAuthMode("login");
+                document.getElementById("loginPhone").value = phone;
+                return;
+            }
+
+            // Both password and confirm password must be exactly 8 digits
+            if (!/^\d{8}$/.test(pass)) {
+                showToast("የይለፍ ቃል በትክክል 8 ዲጂት (ቁጥር ብቻ) መሆን አለበት::");
+                return;
+            }
+            if (!/^\d{8}$/.test(confirmPass)) {
+                showToast("የማረጋገጫ የይለፍ ቃል በትክክል 8 ዲጂት መሆን አለበት::");
+                return;
+            }
+            if (pass !== confirmPass) {
+                showToast("የይለፍ ቃል እና የማረጋገጫ የይለፍ ቃል መመሳሰል አለባቸው::");
+                return;
+            }
+
+            const newUser = {
+                name: name,
+                phone: phone,
+                password: pass,
+                balance: REGISTRATION_BONUS_ETB,
+                totalPlayedVolume: 0
+            };
+
+            appState.registeredUsers.push(newUser);
+            appState.loggedIn = true;
+            appState.user = { name: name, phone: phone };
+            appState.balance = REGISTRATION_BONUS_ETB;
+            appState.totalPlayedVolume = 0;
+
+            saveState();
+            closeAuthModal();
+            document.getElementById("registerForm").reset();
+            showToast("እንኳን ደህና መጡ! 50 ብር የመመዝገቢያ ቦነስ ተሰጥቶዎታል (36 ጨዋታዎች ክፍት ናቸው)።");
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const phone = document.getElementById("loginPhone").value.trim();
+            const pass = document.getElementById("loginPass").value;
+
+            if (!/^09\d{8}$/.test(phone)) {
+                showToast("ስልክ ቁጥር ከ 09 ጀምሮ 10 ቁጥሮች መሆን አለበት::");
+                return;
+            }
+            if (!/^\d{8}$/.test(pass)) {
+                showToast("የይለፍ ቃል 8 ዲጂት መሆን አለበት::");
+                return;
+            }
+
+            const user = appState.registeredUsers.find(u => u.phone === phone);
+            if (!user) {
+                showToast("ይህ ስልክ ቁጥር አልተመዘገበም። እባክዎ መጀመሪያ Register ያድርጉ::");
+                return;
+            }
+            if (user.password !== pass) {
+                showToast("የተሳሳተ የይለፍ ቃል ነው::");
+                return;
+            }
+
+            appState.loggedIn = true;
+            appState.user = { name: user.name, phone: user.phone };
+            appState.balance = Number(user.balance || 0);
+            appState.totalPlayedVolume = Number(user.totalPlayedVolume || 0);
+            saveState();
+            closeAuthModal();
+            document.getElementById("loginForm").reset();
+            showToast(`እንኳን በደህና ተመለሱ ${user.name}!`);
+        }
+
+        function logoutUser() {
+            persistUserRecord();
+            appState.loggedIn = false;
+            appState.user = null;
+            saveState();
+            switchTab("games");
+            showToast("ከአካውንትዎ ወጥተዋል::");
+        }
+
+        /* =========================================================================
+           3. DEPOSIT & WITHDRAW (SINGLE-USE TX/SMS + 10x–100x WITHDRAW RULE)
+           ========================================================================= */
+        function openDepositModal(mode = "deposit") {
+            document.getElementById("depositModal").classList.remove("hidden");
+            document.getElementById("depositStep1").classList.remove("hidden");
+            document.getElementById("depositStep2").classList.add("hidden");
+            document.getElementById("pendingConfirmationStep").classList.add("hidden");
+            setDwTab(mode);
+        }
+
+        function closeDepositModal() {
+            document.getElementById("depositModal").classList.add("hidden");
+            document.getElementById("transactionRefInput").value = "";
+        }
+
+        function setDwTab(mode) {
+            currentDwMode = mode;
+            const isDep = mode === "deposit";
+            document.getElementById("depModalTitle").textContent = isDep ? "Deposit" : "Withdraw";
+            document.getElementById("tabDepositBtn").classList.toggle("active", isDep);
+            document.getElementById("tabWithdrawBtn").classList.toggle("active", !isDep);
+            document.getElementById("depositPanel").classList.toggle("hidden", !isDep);
+            document.getElementById("withdrawPanel").classList.toggle("hidden", isDep);
+        }
+
+        function selectAmount(amt, btnEl) {
+            selectedDepositAmount = Number(amt);
+            document.getElementById("depositAmountInput").value = String(selectedDepositAmount);
+            document.querySelectorAll(".amt-btn").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+        }
+
+        function proceedToTransfer() {
+            if (!appState.loggedIn || !appState.user) {
+                closeDepositModal();
+                openAuthModal("login");
+                showToast("መጀመሪያ Login ወይም Register ያድርጉ::");
+                return;
+            }
+
+            const amt = parseFloat(document.getElementById("depositAmountInput").value);
+            if (isNaN(amt) || amt < MIN_TRANSACTION_ETB) {
+                showToast("ዝቅተኛው ዲፖዚት 500 ብር ነው::");
+                return;
+            }
+
+            selectedDepositAmount = amt;
+            document.getElementById("confirmAmountDisplay").textContent = amt.toLocaleString();
+            document.getElementById("warnAmountDisplay").textContent = amt.toLocaleString();
+            document.getElementById("transactionRefInput").value = "";
+
+            document.getElementById("depositStep1").classList.add("hidden");
+            document.getElementById("depositStep2").classList.remove("hidden");
+        }
+
+        function copyAgentPhone() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(AGENT_RECEIVER_PHONE).catch(() => {});
+            }
+            showToast(`ተቀድቷል: ${AGENT_RECEIVER_PHONE}`);
+        }
+
+        function isValidAgentReceiver(phoneToken) {
+            const clean = String(phoneToken || "").replace(/\s+/g, "");
+            if (clean === "0997791266" || clean === "251997791266" || clean === "+251997791266") {
+                return true;
+            }
+            if (/^(?:\+?251|0)9[0-9*]{4}1266$/.test(clean) && clean.includes("*")) {
+                return true;
+            }
+            return false;
+        }
+
+        function extractTransactionIds(rawText) {
+            const found = new Set();
+            const labeled = rawText.matchAll(/(?:transaction\s*(?:id|no|number|#)?\s*(?:is|:|\-)?\s*)([A-Z0-9]{6,16})/gi);
+            for (const m of labeled) {
+                if (m && m[1]) found.add(m[1].toUpperCase());
+            }
+            const receiptMatches = rawText.matchAll(/ethiotelecom\.et\/receipt\/([A-Z0-9]{6,16})/gi);
+            for (const m of receiptMatches) {
+                if (m && m[1]) found.add(m[1].toUpperCase());
+            }
+            const words = rawText.replace(/[^A-Za-z0-9]/g, " ").split(/\s+/);
+            for (const w of words) {
+                if (
+                    w.length >= 6 &&
+                    w.length <= 15 &&
+                    /[A-Z]/i.test(w) &&
+                    /\d/.test(w) &&
+                    !/^09\d{8}$/.test(w) &&
+                    !/^2519\d{8}$/.test(w) &&
+                    !/^\d+(?:\.\d+)?ETB$/i.test(w) &&
+                    !/^ETB\d+/i.test(w)
+                ) {
+                    found.add(w.toUpperCase());
+                }
+            }
+            return Array.from(found);
+        }
+
+        function confirmFinalDeposit() {
+            if (isConfirmingDeposit) return;
+            isConfirmingDeposit = true;
+
+            try {
+                if (!appState.loggedIn || !appState.user) {
+                    showToast("መጀመሪያ Login ያድርጉ::");
+                    return;
+                }
+
+                const amt = Number(selectedDepositAmount || 0);
+                if (isNaN(amt) || amt < MIN_TRANSACTION_ETB) {
+                    showToast("ዝቅተኛው ዲፖዚት 500 ብር ነው::");
+                    return;
+                }
+
+                const rawSms = document.getElementById("transactionRefInput").value.trim();
+                if (!rawSms || rawSms.length < 8) {
+                    showToast("የተሳሳተ መረጃ! ትክክለኛውን የማረጋገጫ ሜሴጅ ወይም ትራንዛክሽን ነበር ያስገቡ::");
+                    return;
+                }
+
+                // Verify receiver phone number (0997791266)
+                const phones = rawSms.match(/(?:\+?251|0)9[0-9*]{8}/g) || [];
+                const matchedAgent = phones.some(p => isValidAgentReceiver(p));
+                const foreignPhone = phones.find(p => !isValidAgentReceiver(p));
+                if (!matchedAgent || foreignPhone) {
+                    showToast(`የተሳሳተ አካውንት! ገንዘቡ ወደ ${AGENT_RECEIVER_PHONE} የተላከ መሆን አለበት::`);
+                    return;
+                }
+
+                // Verify transferred ETB amount if stated in SMS
+                const amtMatch = rawSms.match(/(?:transferred|paid|sent)\s+(?:ETB\s*)?([0-9,]+(?:\.\d{1,2})?)\s*(?:ETB)?/i);
+                if (amtMatch && amtMatch[1]) {
+                    const smsAmt = parseFloat(amtMatch[1].replace(/,/g, ""));
+                    if (!isNaN(smsAmt) && Math.abs(smsAmt - amt) > 0.01) {
+                        showToast(`የተላከው ብር (${smsAmt.toFixed(2)}) ከተመዘገበው (${amt.toFixed(2)}) ጋር አይመሳሰልም::`);
+                        return;
+                    }
+                }
+
+                // Extract Transaction ID(s)
+                const txIds = extractTransactionIds(rawSms);
+                if (txIds.length === 0) {
+                    showToast("ትክክለኛ Transaction ID አልተገኘም! እባክዎ ትክክለኛውን ትራንዛክሽን ወይም ሜሴጅ ያስገቡ::");
+                    return;
+                }
+
+                const normalizedSms = rawSms.replace(/\s+/g, " ").trim().toLowerCase();
+                const usedSmsAll = Array.from(new Set([...getGlobalUsedSms(), ...(appState.usedSmsList || [])]));
+                const usedTxAll = Array.from(new Set([...getGlobalUsedTx(), ...(appState.usedTransactions || [])]));
+
+                // Reject if SMS was already used
+                if (usedSmsAll.includes(normalizedSms)) {
+                    showToast("ይህ ሜሴጅ ቀደም ሲል ጥቅም ላይ ውሏል! አንድ ሜሴጅ አንዴ ብቻ ነው የሚሰራው::");
+                    return;
+                }
+
+                // Reject if any Transaction ID was already used
+                const duplicateTx = txIds.find(id => usedTxAll.includes(id));
+                if (duplicateTx) {
+                    showToast(`ትራንዛክሽን ${duplicateTx} ቀደም ሲል ጥቅም ላይ ውሏል! ድጋሚ አይሰራም::`);
+                    return;
+                }
+
+                // Permanently lock both the Transaction ID(s) and SMS text before crediting balance
+                lockTxAndSmsPermanently(txIds, normalizedSms);
+
+                appState.balance = Number((Number(appState.balance || 0) + amt).toFixed(2));
+                saveState();
+
+                document.getElementById("pendingTypeVal").textContent = "Deposit";
+                document.getElementById("pendingAmountVal").textContent = `${amt.toFixed(2)} ETB`;
+                document.getElementById("pendingTitle").textContent = `ዲፖዚት ተረጋግጧል (${txIds[0]})`;
+                document.getElementById("pendingSubtext").textContent = `${amt.toFixed(2)} ብር ወደ አካውንትዎ ገብቷል። ይህ ትራንዛክሽን እና ሜሴጅ ከዚህ በኋላ አይሰራም።`;
+
+                document.getElementById("depositStep2").classList.add("hidden");
+                document.getElementById("pendingConfirmationStep").classList.remove("hidden");
+                showToast(`+${amt.toFixed(2)} ETB ወደ ባላንስዎ ገብቷል!`);
+            } finally {
+                isConfirmingDeposit = false;
+            }
+        }
+
+        function submitWithdraw() {
+            if (!appState.loggedIn || !appState.user) {
+                closeDepositModal();
+                openAuthModal("login");
+                showToast("መጀመሪያ Login ያድርጉ::");
+                return;
+            }
+
+            const amt = parseFloat(document.getElementById("withdrawAmountInput").value);
+            const phone = document.getElementById("withdrawPhoneInput").value.trim();
+
+            if (isNaN(amt) || amt < MIN_TRANSACTION_ETB) {
+                showToast("ዝቅተኛው ዊዝድሮ 500 ብር ነው::");
+                return;
+            }
+            if (!/^09\d{8}$/.test(phone)) {
+                showToast("እባክዎ ትክክለኛ የ Telebirr ስልክ ቁጥር (09XXXXXXXX) ያስገቡ::");
+                return;
+            }
+            if (amt > Number(appState.balance || 0)) {
+                showToast("በቂ ባላንስ የለዎትም::");
+                return;
+            }
+
+            // Require between 10x and 100x playthrough relative to withdraw amount
+            const playedVol = Number(appState.totalPlayedVolume || 0);
+            const minRequiredPlay = amt * MIN_WITHDRAW_MULTIPLIER;
+            const maxAllowedPlay = amt * MAX_WITHDRAW_MULTIPLIER;
+
+            if (playedVol < minRequiredPlay || playedVol > maxAllowedPlay) {
+                showToast("መጀመሪያ ዲፖዚት ማድረግ አለብዎት");
+                return;
+            }
+
+            appState.balance = Number((Number(appState.balance || 0) - amt).toFixed(2));
+            saveState();
+            document.getElementById("withdrawAmountInput").value = "";
+            document.getElementById("withdrawPhoneInput").value = "";
+
+            document.getElementById("pendingTypeVal").textContent = "Withdraw";
+            document.getElementById("pendingAmountVal").textContent = `${amt.toFixed(2)} ETB`;
+            document.getElementById("pendingTitle").textContent = "የዊዝድሮ ጥያቄ ተልኳል";
+            document.getElementById("pendingSubtext").textContent = `${amt.toFixed(2)} ብር ወደ ${phone} በመጠባበቅ ላይ ነው::`;
+
+            document.getElementById("depositStep1").classList.add("hidden");
+            document.getElementById("pendingConfirmationStep").classList.remove("hidden");
+            showToast("የዊዝድሮ ጥያቄዎ በተሳካ ሁኔታ ተልኳል::");
+        }
+
+        /* =========================================================================
+           4. ALL 36 GAMES RENDERING, FILTERING & LAUNCHING
+           ========================================================================= */
+        function renderBanners() {
+            const banners = [
+                { title: "50 ETB FREE BONUS", sub: "Register now & play all 36 games", c1: "#0d47a1", c2: "#00e5ff" },
+                { title: "36 LIVE GAMES", sub: "Aviator, Bingo, Keno, Mines & more", c1: "#1b5e20", c2: "#00e676" },
+                { title: "INSTANT TELEBIRR", sub: "Single-use verified deposit & fast play", c1: "#4a148c", c2: "#ffb703" },
+                { title: "VIP TOURNAMENTS", sub: "Daily rewards & exclusive bonuses", c1: "#b71c1c", c2: "#ff9100" }
+            ];
+            banners.forEach((b, idx) => {
+                const canvas = document.getElementById(`bannerCanvas${idx}`);
+                if (!canvas) return;
+                const ctx = canvas.getContext("2d");
+                const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                grad.addColorStop(0, b.c1);
+                grad.addColorStop(1, "#06112b");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = "rgba(255,255,255,0.08)";
+                ctx.beginPath();
+                ctx.arc(680, 155, 110, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = b.c2;
+                ctx.font = "900 38px Montserrat, sans-serif";
+                ctx.fillText(b.title, 36, 130);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "700 22px Montserrat, sans-serif";
+                ctx.fillText(b.sub, 36, 176);
+            });
+        }
+
+        function goToSlide(idx) {
+            const wrapper = document.getElementById("bannerSlides");
+            const dots = document.querySelectorAll("#bannerDots .dot");
+            currentSlide = idx;
+            if (wrapper) {
+                wrapper.scrollTo({ left: idx * wrapper.clientWidth, behavior: "smooth" });
+            }
+            dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+        }
+
+        function populateQuickAndProviders() {
+            const quickBar = document.getElementById("quickGamesBar");
+            const providers = Array.from(new Set(ALL_36_GAMES.map(g => g.provider)));
+            const select = document.getElementById("providerSelect");
+
+            providers.forEach(p => {
+                const opt = document.createElement("option");
+                opt.value = p;
+                opt.textContent = p;
+                select.appendChild(opt);
+            });
+
+            const topPicks = ALL_36_GAMES.slice(0, 8);
+            quickBar.innerHTML = "";
+            topPicks.forEach(g => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "quick-pill";
+                btn.textContent = g.title;
+                btn.onclick = () => launchGame(g);
+                quickBar.appendChild(btn);
+            });
+        }
+
+        function createGameCard(game, idx) {
+            const tile = document.createElement("div");
+            tile.className = "game-tile";
+            const fallback = buildGameThumbFallback(game, idx);
+            tile.innerHTML = `
+                <div class="game-art-box">
+                    <img src="${game.img}" alt="${game.title}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallback}';}">
+                </div>
+                <div class="game-tile-name">${game.title}</div>
+                <div class="game-tile-cat">${game.cat}</div>
+            `;
+            tile.onclick = () => launchGame(game);
+            return tile;
+        }
+
+        function launchGame(game) {
+            if (!appState.loggedIn || !appState.user) {
+                openAuthModal("register");
+                showToast("50 ብር ቦነስ ለማግኘት እና ለመጫወት Register ያድርጉ::");
+                return;
+            }
+            saveState();
+            const bal = Number(appState.balance || 0).toFixed(2);
+            window.location.href = `./${game.folder}/index.html?balance=${encodeURIComponent(bal)}`;
+        }
+
+        function filterGames() {
+            const prov = document.getElementById("providerSelect").value;
+            const query = (document.getElementById("gameSearchInput").value || "").trim().toLowerCase();
+
+            const matches = ALL_36_GAMES.filter(g => {
+                const matchesProv = prov === "ALL" || g.provider === prov;
+                const matchesQuery = !query || g.title.toLowerCase().includes(query) || g.cat.toLowerCase().includes(query);
+                return matchesProv && matchesQuery;
+            });
+
+            const featuredGrid = document.getElementById("activeGamesGrid");
+            const allGrid = document.getElementById("comingSoonGrid");
+
+            const featuredList = matches.filter(g => g.featured);
+            const otherList = matches.filter(g => !g.featured);
+
+            featuredGrid.innerHTML = "";
+            allGrid.innerHTML = "";
+
+            (featuredList.length ? featuredList : matches.slice(0, 12)).forEach((g, idx) => {
+                featuredGrid.appendChild(createGameCard(g, idx));
+            });
+
+            const bottomItems = otherList.length ? otherList : (prov === "ALL" && !query ? ALL_36_GAMES.slice(12) : []);
+            bottomItems.forEach((g, idx) => {
+                allGrid.appendChild(createGameCard(g, idx + 40));
+            });
+
+            document.getElementById("extraGamesCountBadge").textContent = `${ALL_36_GAMES.length} TOTAL GAMES`;
+        }
+
+        function togglePromoInput() {
+            document.getElementById("promoInputArea").classList.toggle("hidden");
+        }
+
+        function redeemPromoCode() {
+            const code = (document.getElementById("promoCodeField").value || "").trim();
+            if (!code) {
+                showToast("እባክዎ የፕሮሞ ኮድ ያስገቡ::");
+                return;
+            }
+            showToast(`ኮድ "${code}" ትክክል አይደለም::`);
+        }
+
+        function copyReferralLink() {
+            const input = document.getElementById("referralLinkInput");
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(input.value).catch(() => {});
+            }
+            showToast("የግብዣ ሊንክ ተቀድቷል::");
+        }
+
+        function shareInvite() {
+            const link = document.getElementById("referralLinkInput").value;
+            if (navigator.share) {
+                navigator.share({ title: "ዕድል ቢት (EDIL BIT)", text: "50 ብር ቦነስ ይዘው ይቀላቀሉ!", url: link }).catch(() => {});
+            } else {
+                copyReferralLink();
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderBanners();
+            populateQuickAndProviders();
+            filterGames();
+            updateUI();
+        });
+
+    </script>
 </body>
 </html>
