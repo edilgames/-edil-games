@@ -7,6 +7,96 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Ensure full-visible, non-zoomed images across banners & game cards */
+        .banner-slider .slides-wrapper .slide canvas,
+        .banner-slider .slides-wrapper .slide img,
+        .games-grid img,
+        .quick-games-bar img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain !important;
+            transform: none !important;
+        }
+        .telebirr-img {
+            max-width: 100%;
+            max-height: 70px;
+            object-fit: contain !important;
+        }
+        /* Playable game modal / arena styling */
+        .game-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 12, 28, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .game-modal-overlay.hidden {
+            display: none;
+        }
+        .game-arena-card {
+            width: 100%;
+            max-width: 460px;
+            background: #0d1b38;
+            border: 1px solid rgba(100, 181, 246, 0.35);
+            border-radius: 18px;
+            padding: 18px;
+            color: #ffffff;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+        }
+        .game-arena-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .game-arena-bal {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #6ee7b7;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 13px;
+        }
+        .game-stake-row {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+        .stake-chip {
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: #142850;
+            color: #ffffff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .stake-chip.active {
+            background: #059669;
+            border-color: #34d399;
+        }
+        .game-status-box {
+            background: #081226;
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 68px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .error-inline-text {
+            color: #fca5a5;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+    </style>
 </head>
 <body>
 
@@ -14,7 +104,7 @@
     <header class="top-header">
         <div class="pro-logo-container" onclick="switchTab('games')">
             <div class="pro-logo-icon">
-                <svg viewBox="0 0 80 80" width="44" height="44">
+                <svg viewBox="0 0 80 80" width="44" height="44" aria-label="ዕድል ቢት Logo">
                     <defs>
                         <linearGradient id="shieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#0b2568"/>
@@ -93,12 +183,14 @@
 
             <div class="filter-row">
                 <div class="provider-select-wrapper">
+                    <label for="providerSelect" class="sr-only">Provider</label>
                     <select id="providerSelect" onchange="filterGames()">
                         <option value="ALL">All Providers</option>
                     </select>
                     <i class="fa-solid fa-chevron-down select-arrow"></i>
                 </div>
                 <div class="search-box">
+                    <label for="gameSearchInput" class="sr-only">Search games</label>
                     <input type="text" id="gameSearchInput" placeholder="Search games" oninput="filterGames()">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </div>
@@ -126,7 +218,7 @@
         <!-- ==================== INVITE VIEW ==================== -->
         <section id="view-invite" class="page-view">
             <div class="subpage-header">
-                <button type="button" class="back-btn" onclick="switchTab('games')"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="back-btn" onclick="switchTab('games')" aria-label="Back to games"><i class="fa-solid fa-chevron-left"></i></button>
                 <h2>Invite Friends</h2>
             </div>
             <div class="invite-card">
@@ -156,7 +248,7 @@
         <!-- ==================== TOURNEYS VIEW ==================== -->
         <section id="view-tourneys" class="page-view">
             <div class="subpage-header">
-                <button type="button" class="back-btn" onclick="switchTab('games')"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="back-btn" onclick="switchTab('games')" aria-label="Back to games"><i class="fa-solid fa-chevron-left"></i></button>
                 <h2>Tournament</h2>
             </div>
             <div class="empty-tourney-box">
@@ -174,7 +266,7 @@
             <div class="promo-modal-style">
                 <div class="promo-top-bar">
                     <h2>Promotions</h2>
-                    <button type="button" class="close-circle-btn" onclick="switchTab('games')"><i class="fa-solid fa-xmark"></i></button>
+                    <button type="button" class="close-circle-btn" onclick="switchTab('games')" aria-label="Close promotions"><i class="fa-solid fa-xmark"></i></button>
                 </div>
 
                 <div class="gift-hero">
@@ -194,7 +286,7 @@
                 </div>
 
                 <div id="promoInputArea" class="promo-input-box hidden">
-                    <input type="text" id="promoCodeField" placeholder="Enter promo code (e.g. EDIL25)">
+                    <input type="text" id="promoCodeField" placeholder="Enter promo code (e.g. EDIL50)">
                     <button type="button" onclick="redeemPromoCode()">Apply</button>
                 </div>
 
@@ -221,7 +313,7 @@
         <!-- ==================== PROFILE VIEW ==================== -->
         <section id="view-profile" class="page-view">
             <div class="subpage-header">
-                <button type="button" class="back-btn" onclick="switchTab('games')"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="back-btn" onclick="switchTab('games')" aria-label="Back to games"><i class="fa-solid fa-chevron-left"></i></button>
                 <h2>Profile</h2>
             </div>
 
@@ -299,7 +391,7 @@
     <div class="modal-overlay hidden" id="authModal">
         <div class="bottom-sheet auth-sheet">
             <div class="sheet-handle"></div>
-            <button type="button" class="close-circle-btn top-right" onclick="closeAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+            <button type="button" class="close-circle-btn top-right" onclick="closeAuthModal()" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
 
             <div class="auth-logo">
                 <div class="pro-logo-words" style="text-align:center;">
@@ -315,10 +407,10 @@
                     <span class="step-txt">ደረጃ 1 ከ 2</span>
                 </div>
                 <h2 class="auth-title">Create an account</h2>
-                <p class="auth-subtitle">ቁጥርዎን ለማረጋገጥ በቴሌግራም ኮድ እንልክልዎታለን::</p>
+                <p class="auth-subtitle">ሲመዘገቡ ወዲያውኑ 50 ብር (50 ETB) ቦነስ ይሰጥዎታል::</p>
 
                 <div class="input-group">
-                    <label>ሙሉ ስም</label>
+                    <label for="regName">ሙሉ ስም</label>
                     <div class="input-field">
                         <input type="text" id="regName" placeholder="ስምዎን ያስገቡ" required>
                         <i class="fa-regular fa-user"></i>
@@ -326,7 +418,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label>ስልክ ቁጥር</label>
+                    <label for="regPhone">ስልክ ቁጥር</label>
                     <div class="input-field">
                         <input type="tel" id="regPhone" placeholder="09XXXXXXXX" pattern="[0-9]{10}" required>
                         <i class="fa-solid fa-phone"></i>
@@ -334,7 +426,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል</label>
+                    <label for="regPass">የይለፍ ቃል</label>
                     <div class="input-field">
                         <input type="password" id="regPass" placeholder="ቢያንስ 4 ፊደላት" minlength="4" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('regPass')"></i>
@@ -342,13 +434,13 @@
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል ያረጋግጡ</label>
+                    <label for="regPassConfirm">የይለፍ ቃል ያረጋግጡ</label>
                     <div class="input-field">
                         <input type="password" id="regPassConfirm" placeholder="የይለፍ ቃልዎን ይድገሙ" minlength="4" required>
                     </div>
                 </div>
 
-                <button type="submit" class="primary-emerald-btn">Register</button>
+                <button type="submit" class="primary-emerald-btn">Register (50 ETB Bonus)</button>
 
                 <p class="auth-switch">አካውንት አለዎት? <span onclick="switchAuthMode('login')">Login</span></p>
             </form>
@@ -358,7 +450,7 @@
                 <p class="auth-subtitle">ወደ ዕድል ቢት አካውንትዎ ይግቡ</p>
 
                 <div class="input-group">
-                    <label>ስልክ ቁጥር</label>
+                    <label for="loginPhone">ስልክ ቁጥር</label>
                     <div class="input-field">
                         <input type="tel" id="loginPhone" placeholder="09XXXXXXXX" required>
                         <i class="fa-solid fa-phone"></i>
@@ -366,7 +458,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል</label>
+                    <label for="loginPass">የይለፍ ቃል</label>
                     <div class="input-field">
                         <input type="password" id="loginPass" placeholder="የይለፍ ቃል ያስገቡ" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('loginPass')"></i>
@@ -390,7 +482,7 @@
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
                         <h2 id="depModalTitle">Deposit</h2>
-                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()" aria-label="Close deposit modal"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="tab-switcher">
@@ -446,7 +538,7 @@
                             </div>
                         </div>
 
-                        <p class="helper-note">Please make a deposit first before withdrawing.</p>
+                        <p id="withdrawDepositNotice" class="helper-note">Please make a deposit first before withdrawing registration bonus.</p>
                         <button type="button" class="primary-emerald-btn" onclick="submitWithdraw()">Withdraw</button>
                     </div>
                 </div>
@@ -457,7 +549,7 @@
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
                         <h2>Complete Transfer</h2>
-                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()" aria-label="Close transfer modal"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="transfer-amount-banner">
@@ -477,15 +569,16 @@
                     </div>
 
                     <div class="warning-box">
-                        አስፈላጊ: በትክክል <span id="warnAmountDisplay">500</span> ብር ማስተላለፍዎን ያረጋግጡ:: የማይመሳሰሉ መጠኖች ሊረጋገጡ አይችሉም::
+                        አስፈላጊ: በትክክል <span id="warnAmountDisplay">500</span> ብር ማስተላለፍዎን ያረጋግጡ:: ትክክለኛ ያልሆነ ወይም ቀደም ሲል ጥቅም ላይ የዋለ ትራንዛክሽን ኮድ/ኤስኤምኤስ ውድቅ ይደረጋል::
                     </div>
 
                     <div class="form-group">
                         <label class="field-label" for="transactionRefInput">የ መለያ ቁጥር ወይም የላኩበትን የማረጋገጫ ሜሴጅ</label>
-                        <textarea id="transactionRefInput" class="sms-textarea" rows="5" placeholder="የግብይት ማጣቀሻውን ወይም ሙሉ መልእክቱን ይለጥፉ"></textarea>
+                        <textarea id="transactionRefInput" class="sms-textarea" rows="5" placeholder="የግብይት ማጣቀሻውን (ለምሳሌ TXN123456) ወይም ሙሉ መልእክቱን ይለጥፉ"></textarea>
+                        <p id="txErrorMsg" class="error-inline-text hidden"></p>
                     </div>
 
-                    <p class="helper-note">ማጣቀሻውን ብቻ ወይም ሙሉ ማረጋገጫ ጽሑፉን ይለጥፉ:: ለማረጋገጫ የሚላከው የተገኘው ማጣቀሻ ብቻ ነው::</p>
+                    <p class="helper-note">እያንዳንዱ የትራንዛክሽን ቁጥር ወይም ኤስኤምኤስ አንዴ ብቻ ያገለግላል:: እንደገና ከተሞከረ ፌል (Fail) ያደርጋል::</p>
 
                     <button type="button" class="primary-emerald-btn confirm-deposit-btn" onclick="confirmFinalDeposit()">ገንዘብ ማስገባትን ያረጋግጡ</button>
                 </div>
@@ -496,7 +589,7 @@
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
                         <h2>Transaction Pending</h2>
-                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
+                        <button type="button" class="close-circle-btn" onclick="closeDepositModal()" aria-label="Close pending modal"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="pending-box">
@@ -515,6 +608,10 @@
                                 <strong id="pendingAmountVal">500 ETB</strong>
                             </div>
                             <div>
+                                <span>Reference:</span>
+                                <strong id="pendingRefVal">-</strong>
+                            </div>
+                            <div>
                                 <span>Status:</span>
                                 <strong class="status-pending-badge">Waiting Agent Confirm</strong>
                             </div>
@@ -527,9 +624,474 @@
         </div>
     </div>
 
+    <!-- ==================== PLAYABLE GAME ARENA MODAL ==================== -->
+    <div class="game-modal-overlay hidden" id="gamePlayModal">
+        <div class="game-arena-card">
+            <div class="game-arena-top">
+                <h3 id="activeGameTitle">Game</h3>
+                <span class="game-arena-bal"><span id="arenaBalanceVal">50.00</span> ETB</span>
+            </div>
+            <p id="activeGameProvider" style="font-size:12px; opacity:0.8; margin-bottom:8px;">Provider</p>
+
+            <div class="game-stake-row" id="gameStakeRow">
+                <button type="button" class="stake-chip active" onclick="selectGameStake(5, this)">5 ETB</button>
+                <button type="button" class="stake-chip" onclick="selectGameStake(10, this)">10 ETB</button>
+                <button type="button" class="stake-chip" onclick="selectGameStake(20, this)">20 ETB</button>
+                <button type="button" class="stake-chip" onclick="selectGameStake(50, this)">50 ETB</button>
+            </div>
+
+            <div class="game-status-box" id="gameArenaStatus">
+                በ50 ብር የሪጅስተር ቦነስዎ ወይም ባለዎት ባላንስ መጫወት ይችላሉ:: ውርርድ ይምረጡ እና Play ይጫኑ::
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button type="button" class="primary-emerald-btn" onclick="runGameRound()">Play Round</button>
+                <button type="button" class="btn-login" style="padding:12px 16px;" onclick="closeGameArena()">Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="toast hidden"></div>
 
     <script src="script.js"></script>
+    <script>
+        (function () {
+            const STORAGE_KEY_USERS = "edilbit_users_v2";
+            const STORAGE_KEY_SESSION = "edilbit_session_phone_v2";
+            const STORAGE_KEY_USED_TX = "edilbit_used_tx_refs_v2";
+
+            let currentGameStake = 5;
+            let currentGameName = "Featured Game";
+            let currentGameProvider = "EDIL BIT";
+
+            function loadUsers() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || "{}");
+                } catch (_) {
+                    return {};
+                }
+            }
+
+            function saveUsers(users) {
+                localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+            }
+
+            function getSessionPhone() {
+                return localStorage.getItem(STORAGE_KEY_SESSION) || "";
+            }
+
+            function setSessionPhone(phone) {
+                if (phone) {
+                    localStorage.setItem(STORAGE_KEY_SESSION, phone);
+                } else {
+                    localStorage.removeItem(STORAGE_KEY_SESSION);
+                }
+            }
+
+            function getUsedTxRefs() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY_USED_TX) || "[]");
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            function markTxRefUsed(refKey) {
+                const list = getUsedTxRefs();
+                if (!list.includes(refKey)) {
+                    list.push(refKey);
+                    localStorage.setItem(STORAGE_KEY_USED_TX, JSON.stringify(list));
+                }
+            }
+
+            function getActiveUser() {
+                const phone = getSessionPhone();
+                if (!phone) return null;
+                const users = loadUsers();
+                return users[phone] || null;
+            }
+
+            function syncUI() {
+                const user = getActiveUser();
+                const loggedOutHeader = document.getElementById("loggedOutHeader");
+                const loggedInHeader = document.getElementById("loggedInHeader");
+                const headerBalance = document.getElementById("headerBalance");
+                const profileBalance = document.getElementById("profileBalance");
+                const profileUserName = document.getElementById("profileUserName");
+                const profileUserPhone = document.getElementById("profileUserPhone");
+                const navProfileText = document.getElementById("navProfileText");
+                const navProfileIcon = document.getElementById("navProfileIcon");
+                const arenaBalanceVal = document.getElementById("arenaBalanceVal");
+
+                if (user) {
+                    const balNum = Number(user.balance || 0);
+                    if (loggedOutHeader) loggedOutHeader.classList.add("hidden");
+                    if (loggedInHeader) loggedInHeader.classList.remove("hidden");
+                    if (headerBalance) headerBalance.textContent = balNum.toFixed(0);
+                    if (profileBalance) profileBalance.textContent = balNum.toFixed(2);
+                    if (profileUserName) profileUserName.textContent = user.name || "Member";
+                    if (profileUserPhone) profileUserPhone.textContent = user.phone;
+                    if (navProfileText) navProfileText.textContent = "Profile";
+                    if (navProfileIcon) navProfileIcon.className = "fa-solid fa-user";
+                    if (arenaBalanceVal) arenaBalanceVal.textContent = balNum.toFixed(2);
+                } else {
+                    if (loggedOutHeader) loggedOutHeader.classList.remove("hidden");
+                    if (loggedInHeader) loggedInHeader.classList.add("hidden");
+                    if (headerBalance) headerBalance.textContent = "0";
+                    if (profileBalance) profileBalance.textContent = "0.00";
+                    if (profileUserName) profileUserName.textContent = "Guest User";
+                    if (profileUserPhone) profileUserPhone.textContent = "+251 9XXXXXXXX";
+                    if (navProfileText) navProfileText.textContent = "Login";
+                    if (navProfileIcon) navProfileIcon.className = "fa-solid fa-right-to-bracket";
+                    if (arenaBalanceVal) arenaBalanceVal.textContent = "0.00";
+                }
+            }
+
+            function notify(msg) {
+                if (typeof window.showToast === "function") {
+                    window.showToast(msg);
+                } else {
+                    const toast = document.getElementById("toast");
+                    if (toast) {
+                        toast.textContent = msg;
+                        toast.classList.remove("hidden");
+                        clearTimeout(window.__ebToastTimer);
+                        window.__ebToastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+                    }
+                }
+            }
+
+            window.handleRegister = function (event) {
+                if (event) event.preventDefault();
+                const nameEl = document.getElementById("regName");
+                const phoneEl = document.getElementById("regPhone");
+                const passEl = document.getElementById("regPass");
+                const confirmEl = document.getElementById("regPassConfirm");
+
+                const name = (nameEl && nameEl.value || "").trim();
+                const phone = (phoneEl && phoneEl.value || "").trim();
+                const pass = (passEl && passEl.value || "");
+                const passConfirm = (confirmEl && confirmEl.value || "");
+
+                if (!name || !phone || !pass) {
+                    notify("እባክዎ ሁሉንም መረጃዎች በትክክል ያስገቡ::");
+                    return;
+                }
+                if (pass !== passConfirm) {
+                    notify("የይለፍ ቃል አልተመሳሰለም:: እባክዎ እንደገና ያረጋግጡ::");
+                    return;
+                }
+
+                const users = loadUsers();
+                if (users[phone]) {
+                    notify("ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል:: እባክዎ Login ይበሉ::");
+                    if (typeof window.switchAuthMode === "function") {
+                        window.switchAuthMode("login");
+                    }
+                    return;
+                }
+
+                users[phone] = {
+                    name: name,
+                    phone: phone,
+                    password: pass,
+                    balance: 50,
+                    bonusGranted: 50,
+                    hasDeposited: false,
+                    playedGames: []
+                };
+                saveUsers(users);
+                setSessionPhone(phone);
+                syncUI();
+
+                if (typeof window.closeAuthModal === "function") {
+                    window.closeAuthModal();
+                } else {
+                    const modal = document.getElementById("authModal");
+                    if (modal) modal.classList.add("hidden");
+                }
+                notify("እንኳን ደህና መጡ! 50 ብር (50 ETB) የሪጅስተር ቦነስ ተሰጥቶታል::");
+            };
+
+            window.handleLogin = function (event) {
+                if (event) event.preventDefault();
+                const phoneEl = document.getElementById("loginPhone");
+                const passEl = document.getElementById("loginPass");
+                const phone = (phoneEl && phoneEl.value || "").trim();
+                const pass = (passEl && passEl.value || "");
+
+                const users = loadUsers();
+                const user = users[phone];
+
+                if (!user || user.password !== pass) {
+                    notify("የተሳሳተ ስልክ ቁጥር ወይም የይለፍ ቃል ነው::");
+                    return;
+                }
+
+                if (typeof user.balance !== "number") {
+                    user.balance = 50;
+                }
+                if (!Array.isArray(user.playedGames)) {
+                    user.playedGames = [];
+                }
+                users[phone] = user;
+                saveUsers(users);
+                setSessionPhone(phone);
+                syncUI();
+
+                if (typeof window.closeAuthModal === "function") {
+                    window.closeAuthModal();
+                } else {
+                    const modal = document.getElementById("authModal");
+                    if (modal) modal.classList.add("hidden");
+                }
+
+                const unplayed = user.playedGames.length === 0 && Number(user.balance) >= 5;
+                if (unplayed) {
+                    notify("በተሳካ ሁኔታ ገብተዋል! የ50 ብር ቦነስዎ ዝግጁ ነው — ጨዋታ ይጀምሩ::");
+                } else {
+                    notify("በተሳካ ሁኔታ ወደ አካውንትዎ ገብተዋል:: ባላንስዎ እንደተጠበቀ አለ::");
+                }
+            };
+
+            window.logoutUser = function () {
+                setSessionPhone("");
+                syncUI();
+                if (typeof window.switchTab === "function") {
+                    window.switchTab("games");
+                }
+                notify("ከአካውንትዎ ወጥተዋል:: እንደገና ሲገቡ ባላንስዎ ይጠበቃል::");
+            };
+
+            window.submitWithdraw = function () {
+                const user = getActiveUser();
+                if (!user) {
+                    if (typeof window.openAuthModal === "function") window.openAuthModal("login");
+                    return;
+                }
+
+                if (!user.hasDeposited) {
+                    notify("Please make a deposit first before withdrawing.");
+                    return;
+                }
+
+                const amtInput = document.getElementById("withdrawAmountInput");
+                const phoneInput = document.getElementById("withdrawPhoneInput");
+                const amount = Number(amtInput && amtInput.value || 0);
+                const wPhone = (phoneInput && phoneInput.value || "").trim();
+
+                if (amount < 500 || !wPhone) {
+                    notify("እባክዎ የሚወጣ መጠን (ቢያንስ 500 ብር) እና Telebirr ስልክ ቁጥር ያስገቡ::");
+                    return;
+                }
+                if (Number(user.balance) < amount) {
+                    notify("በቂ ባላንስ የለዎትም::");
+                    return;
+                }
+
+                const users = loadUsers();
+                users[user.phone].balance = Number((Number(user.balance) - amount).toFixed(2));
+                saveUsers(users);
+                syncUI();
+
+                const step1 = document.getElementById("depositStep1");
+                const step2 = document.getElementById("depositStep2");
+                const step3 = document.getElementById("pendingConfirmationStep");
+                if (step1) step1.classList.add("hidden");
+                if (step2) step2.classList.add("hidden");
+                if (step3) step3.classList.remove("hidden");
+
+                const pType = document.getElementById("pendingTypeVal");
+                const pAmt = document.getElementById("pendingAmountVal");
+                const pRef = document.getElementById("pendingRefVal");
+                if (pType) pType.textContent = "Withdraw";
+                if (pAmt) pAmt.textContent = amount + " ETB";
+                if (pRef) pRef.textContent = wPhone;
+            };
+
+            function extractValidTransactionKey(rawText) {
+                const cleaned = (rawText || "").trim();
+                if (!cleaned) return null;
+
+                // Match explicit Telebirr / bank transaction reference or full SMS containing amount & reference
+                const refMatch = cleaned.match(/ ([A-Z]{2,}[A-Z0-9]{5,}|FT\d{6,}|TXN[-_A-Z0-9]{5,}) /i);
+                const hasTelebirrWord = /(telebirr|ቴሌብር|transaction|ማጣቀሻ|ደርሰዋል|birr|ብር)/i.test(cleaned);
+                const hasNumber = /\d{6,}/.test(cleaned);
+
+                if (refMatch) {
+                    return refMatch[1].toUpperCase();
+                }
+                if (hasTelebirrWord && hasNumber && cleaned.length >= 12) {
+                    return cleaned.replace(/\s+/g, " ").toUpperCase();
+                }
+                return null;
+            }
+
+            window.confirmFinalDeposit = function () {
+                const user = getActiveUser();
+                const refInput = document.getElementById("transactionRefInput");
+                const errEl = document.getElementById("txErrorMsg");
+                const rawVal = (refInput && refInput.value || "").trim();
+
+                if (errEl) {
+                    errEl.classList.add("hidden");
+                    errEl.textContent = "";
+                }
+
+                const txKey = extractValidTransactionKey(rawVal);
+                if (!txKey) {
+                    const msg = "የተሳሳተ ትራንዛክሽን ነው! ትክክለኛ የ Telebirr ትራንዛክሽን ቁጥር ወይም ኤስኤምኤስ ያስገቡ (Fail)::";
+                    if (errEl) {
+                        errEl.textContent = msg;
+                        errEl.classList.remove("hidden");
+                    }
+                    notify(msg);
+                    return;
+                }
+
+                const usedRefs = getUsedTxRefs();
+                if (usedRefs.includes(txKey)) {
+                    const msg = "ይህ ትራንዛክሽን ቁጥር/ኤስኤምኤስ ቀደም ሲል ጥቅም ላይ ውሏል! አንዴ ብቻ ነው የሚሰራው (Fail)::";
+                    if (errEl) {
+                        errEl.textContent = msg;
+                        errEl.classList.remove("hidden");
+                    }
+                    notify(msg);
+                    return;
+                }
+
+                markTxRefUsed(txKey);
+
+                const depAmtInput = document.getElementById("depositAmountInput");
+                const depAmount = Math.max(500, Number(depAmtInput && depAmtInput.value || 500));
+
+                if (user) {
+                    const users = loadUsers();
+                    users[user.phone].hasDeposited = true;
+                    users[user.phone].balance = Number((Number(users[user.phone].balance || 0) + depAmount).toFixed(2));
+                    saveUsers(users);
+                    syncUI();
+                }
+
+                const step1 = document.getElementById("depositStep1");
+                const step2 = document.getElementById("depositStep2");
+                const step3 = document.getElementById("pendingConfirmationStep");
+                if (step1) step1.classList.add("hidden");
+                if (step2) step2.classList.add("hidden");
+                if (step3) step3.classList.remove("hidden");
+
+                const pType = document.getElementById("pendingTypeVal");
+                const pAmt = document.getElementById("pendingAmountVal");
+                const pRef = document.getElementById("pendingRefVal");
+                if (pType) pType.textContent = "Deposit";
+                if (pAmt) pAmt.textContent = depAmount + " ETB";
+                if (pRef) pRef.textContent = txKey;
+                if (refInput) refInput.value = "";
+            };
+
+            window.openPlayableGame = function (gameTitle, providerName) {
+                const user = getActiveUser();
+                if (!user) {
+                    notify("መጀመሪያ ይመዝገቡ (50 ETB ቦነስ ያገኛሉ) ወይም Login ይበሉ::");
+                    if (typeof window.openAuthModal === "function") {
+                        window.openAuthModal("register");
+                    }
+                    return;
+                }
+                if (Number(user.balance || 0) < currentGameStake) {
+                    notify("ባላንስዎ በቂ አይደለም:: እባክዎ ዝቅተኛ ውርርድ ይምረጡ ወይም Deposit ያድርጉ::");
+                }
+
+                currentGameName = gameTitle || "Featured Game";
+                currentGameProvider = providerName || "EDIL BIT";
+
+                const titleEl = document.getElementById("activeGameTitle");
+                const provEl = document.getElementById("activeGameProvider");
+                const statusEl = document.getElementById("gameArenaStatus");
+                const modalEl = document.getElementById("gamePlayModal");
+
+                if (titleEl) titleEl.textContent = currentGameName;
+                if (provEl) provEl.textContent = currentGameProvider + " • 50 ETB Bonus Ready";
+                if (statusEl) {
+                    statusEl.textContent = currentGameName + " ተከፍቷል:: በባላንስዎ (" + Number(user.balance).toFixed(2) + " ETB) መጫወት ይችላሉ::";
+                }
+                if (modalEl) modalEl.classList.remove("hidden");
+                syncUI();
+            };
+
+            window.closeGameArena = function () {
+                const modalEl = document.getElementById("gamePlayModal");
+                if (modalEl) modalEl.classList.add("hidden");
+            };
+
+            window.selectGameStake = function (amt, btnEl) {
+                currentGameStake = Number(amt);
+                document.querySelectorAll(".stake-chip").forEach((b) => b.classList.remove("active"));
+                if (btnEl) btnEl.classList.add("active");
+            };
+
+            window.runGameRound = function () {
+                const user = getActiveUser();
+                if (!user) {
+                    if (typeof window.openAuthModal === "function") window.openAuthModal("login");
+                    return;
+                }
+
+                const bal = Number(user.balance || 0);
+                if (bal < currentGameStake) {
+                    notify("የመረጡት ውርርድ (" + currentGameStake + " ETB) ከባላንስዎ (" + bal.toFixed(2) + " ETB) ይበልጣል::");
+                    return;
+                }
+
+                const users = loadUsers();
+                const u = users[user.phone];
+                u.balance = Number((Number(u.balance) - currentGameStake).toFixed(2));
+                if (!Array.isArray(u.playedGames)) u.playedGames = [];
+                if (!u.playedGames.includes(currentGameName)) {
+                    u.playedGames.push(currentGameName);
+                }
+
+                const won = Math.random() >= 0.48;
+                let deltaText = "";
+                if (won) {
+                    const payout = Number((currentGameStake * 1.8).toFixed(2));
+                    u.balance = Number((Number(u.balance) + payout).toFixed(2));
+                    deltaText = "አሸንፈዋል! +" + payout.toFixed(2) + " ETB ተጨምሯል::";
+                } else {
+                    deltaText = "በዚህ ዙር -" + currentGameStake.toFixed(2) + " ETB ተቀንሷል:: እንደገና ይሞክሩ!";
+                }
+
+                users[user.phone] = u;
+                saveUsers(users);
+                syncUI();
+
+                const statusEl = document.getElementById("gameArenaStatus");
+                if (statusEl) {
+                    statusEl.textContent = currentGameName + " (" + currentGameStake + " ETB): " + deltaText + " አዲስ ባላንስ: " + Number(u.balance).toFixed(2) + " ETB";
+                }
+            };
+
+            function attachGameCardListeners() {
+                const grids = document.querySelectorAll("#activeGamesGrid, #comingSoonGrid, #quickGamesBar");
+                grids.forEach((container) => {
+                    container.addEventListener("click", function (e) {
+                        const card = e.target.closest(".game-card, .quick-game-item, [data-game-name]");
+                        if (!card) return;
+                        const gName = card.getAttribute("data-game-name") || (card.querySelector("h4, .game-title, span")?.textContent || "Featured Game").trim();
+                        const gProv = card.getAttribute("data-provider") || "EDIL BIT";
+                        window.openPlayableGame(gName, gProv);
+                    }, true);
+                });
+            }
+
+            document.addEventListener("DOMContentLoaded", function () {
+                syncUI();
+                attachGameCardListeners();
+                const observer = new MutationObserver(() => syncUI());
+                observer.observe(document.body, { childList: true, subtree: true });
+            });
+        })();
+    </script>
 </body>
 </html>
