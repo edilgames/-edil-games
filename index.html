@@ -4,48 +4,1380 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ዕድል ቢት (EDIL BIT) - Official Betting Platform</title>
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
     <style>
-        /* Larger Bottom Navigation (Invite, Games, Tourneys, Promotion, Profile) */
+        :root {
+            --bg-navy: #040d24;
+            --bg-card: #091b42;
+            --bg-card-elevated: #0e265c;
+            --accent-blue: #2979ff;
+            --accent-cyan: #00e5ff;
+            --accent-emerald: #10b981;
+            --accent-emerald-dark: #059669;
+            --accent-gold: #ffb703;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-subtle: rgba(125, 211, 252, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #0b2458 0%, #040d24 58%, #020714 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Top Navigation Header */
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            width: 100%;
+            background: rgba(5, 16, 42, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .pro-logo-container {
+            display: flex;
+            align-items: center;
+        /* Compact Banner Slider + Small Side Game Thumbnail (Full Image Visible, Never Cropped/Zoomed) */
+        .banner-slider {
+            position: relative;
+            width: 100%;
+            height: 98px;
+            max-height: 98px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(100, 181, 246, 0.35);
+            margin-bottom: 8px;
+            background: #071946;
+        }
+
+        .slides-wrapper {
+            display: flex;
+            width: 100%;
+            height: 98px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        .slides-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .slide {
+            min-width: 100%;
+            width: 100%;
+            height: 98px;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            cursor: pointer;
+        }
+
+        .promo-banner-card {
+            width: 100%;
+            height: 98px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 11px;
+            gap: 8px;
+            background: linear-gradient(125deg, #06173e 0%, #0d368a 58%, #071b4a 100%);
+        }
+
+        .promo-banner-text {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .promo-banner-tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(0, 229, 255, 0.16);
+            border: 1px solid rgba(100, 181, 246, 0.45);
+            color: #7fe7ff;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .promo-banner-title {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.15;
+        }
+
+        .promo-banner-sub {
+            margin: 0;
+            font-size: 9.5px;
+            color: #cfe4ff;
+            line-height: 1.2;
+        }
+
+        /* Small Side Thumbnail Box with Entire Image Shown Without Zoom or Crop */
+        .promo-banner-thumb {
+            width: 54px;
+            height: 54px;
+            flex: 0 0 54px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1.5px solid rgba(127, 231, 255, 0.45);
+            background: #040d24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
+        }
+
+        .promo-banner-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transform: none;
+            display: block;
+        }
+
+        /* Compact Banner Slider + Side Thumbnail Image (Full Image Visible, Never Cropped/Zoomed) */
+        .banner-slider {
+            position: relative;
+            width: 100%;
+            height: 112px;
+            max-height: 112px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(100, 181, 246, 0.35);
+            margin-bottom: 8px;
+            background: #071946;
+        }
+
+        .slides-wrapper {
+            display: flex;
+            width: 100%;
+            height: 112px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        .slides-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .slide {
+            min-width: 100%;
+            width: 100%;
+            height: 112px;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+            cursor: pointer;
+        }
+
+        .promo-banner-card {
+            width: 100%;
+            height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            gap: 10px;
+            background: linear-gradient(125deg, #06173e 0%, #0d368a 58%, #071b4a 100%);
+        }
+
+        .promo-banner-text {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .promo-banner-tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 1.5px 7px;
+            border-radius: 999px;
+            background: rgba(0, 229, 255, 0.16);
+            border: 1px solid rgba(100, 181, 246, 0.45);
+            color: #7fe7ff;
+            font-size: 8.5px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .promo-banner-title {
+            margin: 0;
+            font-size: 13.5px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.15;
+        }
+
+        .promo-banner-sub {
+            margin: 0;
+            font-size: 10px;
+            color: #cfe4ff;
+            line-height: 1.25;
+        }
+
+        /* Compact Side Thumbnail Box with Full Image Shown */
+        .promo-banner-thumb {
+            width: 64px;
+            height: 64px;
+            flex: 0 0 64px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1.5px solid rgba(127, 231, 255, 0.45);
+            background: #040d24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px;
+        }
+
+        .promo-banner-thumb img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .banner-dots {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            z-index: 5;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dot.active {
+            width: 15px;
+            background: var(--accent-cyan);
+        }
+
+        /* Quick Games Bar */
+        .quick-games-bar {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            overflow-x: auto;
+            padding: 3px 0 7px 0;
+            scrollbar-width: none;
+        }
+
+        .quick-games-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .quick-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(11, 29, 71, 0.92);
+            border: 1px solid rgba(125, 211, 252, 0.25);
+            color: #e2e8f0;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .quick-pill:hover {
+            border-color: var(--accent-cyan);
+        }
+
+        /* Filter & Search Row */
+        .filter-row {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+
+        .provider-select-wrapper {
+            position: relative;
+        }
+
+        .provider-select-wrapper select {
+            width: 100%;
+            appearance: none;
+            background: rgba(9, 27, 66, 0.95);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: #f8fafc;
+            padding: 7px 26px 7px 9px;
+            font-size: 11px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .select-arrow {
+            position: absolute;
+            right: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 10px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: rgba(9, 27, 66, 0.95);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: #f8fafc;
+            padding: 7px 28px 7px 9px;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 9px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Section Headings */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 6px 0 7px 0;
+        }
+
+        .section-header h3 {
+            margin: 0;
+            font-size: 11.5px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: #e2e8f0;
+        }
+
+        .badge-count {
+            background: rgba(41, 121, 255, 0.18);
+            border: 1px solid rgba(100, 181, 246, 0.35);
+            color: #7fe7ff;
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        /* Compact Full-Visible Game Cards Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        @media (min-width: 640px) {
+            .games-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 8px;
+            }
+        }
+
+        .game-card {
+            border-radius: 8px;
+            padding: 4px;
+            background: rgba(9, 27, 66, 0.92);
+            border: 1px solid rgba(125, 211, 252, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-1px);
+            border-color: var(--accent-cyan);
+        }
+
+        .game-thumb {
+            width: 100%;
+            height: 44px;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #040d24;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
+        }
+
+        .game-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transform: none;
+            display: block;
+        }
+
+        .game-info h4 {
+            margin: 0;
+            font-size: 10px;
+            font-weight: 800;
+            color: #f8fafc;
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .game-info span {
+            display: block;
+            font-size: 8.5px;
+            color: var(--text-muted);
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Subpages: Invite, Tourneys, Promotion, Profile */
+        .subpage-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .subpage-header h2 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .back-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .invite-card, .empty-tourney-box, .profile-card, .balance-overview-card, .promo-code-card, .reg-bonus-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .invite-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(41, 121, 255, 0.2);
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .referral-box {
+            display: flex;
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .referral-box input {
+            flex: 1;
+            background: #040d24;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 8px 10px;
+            color: #e2e8f0;
+            font-size: 12px;
+        }
+
+        .referral-box button {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .invite-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stat-item {
+            background: #040d24;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-val {
+            display: block;
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--accent-cyan);
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .empty-tourney-box {
+            text-align: center;
+            padding: 36px 16px;
+        }
+
+        .laurel-badge {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 12px auto;
+            border-radius: 999px;
+            background: rgba(255, 183, 3, 0.15);
+            border: 1px solid rgba(255, 183, 3, 0.45);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            position: relative;
+        }
+
+        .laurel-badge span {
+            position: absolute;
+            bottom: -4px;
+            font-size: 10px;
+            font-weight: 900;
+            background: #040d24;
+            padding: 1px 5px;
+            border-radius: 999px;
+        }
+
+        .promo-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .promo-top-bar h2 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .close-circle-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-subtle);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .gift-hero {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .gift-box-3d {
+            font-size: 38px;
+            line-height: 1.1;
+        }
+
+        .promo-code-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .promo-code-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ticket-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .promo-code-card h4, .promo-code-card p {
+            margin: 0;
+        }
+
+        .promo-code-card p {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .promo-input-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .promo-input-box input {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 8px 10px;
+            color: #ffffff;
+            font-size: 12px;
+        }
+
+        .promo-input-box button {
+            background: var(--accent-emerald);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .reg-bonus-card {
+            padding: 0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .reg-bonus-banner {
+            background: linear-gradient(135deg, #0b2a6f 0%, #164ec9 60%, #0b2458 100%);
+            padding: 18px 14px;
+            text-align: center;
+        }
+
+        .reg-pill {
+            display: inline-block;
+            background: rgba(0, 229, 255, 0.2);
+            border: 1px solid var(--accent-cyan);
+            color: #7fe7ff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .reg-bonus-banner h2 {
+            margin: 6px 0 2px 0;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .enjoy-txt, .on-us-txt {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #dbeafe;
+        }
+
+        .etb-glow {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: #fde047;
+            text-shadow: 0 0 14px rgba(253, 224, 71, 0.45);
+            margin: 2px 0;
+        }
+
+        .reg-bonus-footer {
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .reg-bonus-footer h4, .reg-bonus-footer p {
+            margin: 0;
+        }
+
+        .reg-bonus-footer p {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 999px;
+            background: rgba(41, 121, 255, 0.22);
+            border: 1px solid var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--accent-cyan);
+        }
+
+        .profile-details h3, .profile-details p {
+            margin: 0 0 3px 0;
+        }
+
+        .profile-details p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .verified-badge {
+            font-size: 11px;
+            color: #34d399;
+            font-weight: 700;
+        }
+
+        .balance-overview-card {
+            text-align: center;
+        }
+
+        .bal-label {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .bal-amount {
+            margin: 4px 0 0 0;
+            font-size: 24px;
+            font-weight: 900;
+            color: #7fe7ff;
+        }
+
+        .profile-menu-list {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .profile-menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 14px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .profile-menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-menu-item .arrow {
+            margin-left: auto;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .logout-item {
+            color: #f87171;
+        }
+
+        .profile-bottom-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-prof-deposit, .btn-prof-withdraw {
+            border: none;
+            border-radius: 10px;
+            padding: 11px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .btn-prof-deposit {
+            background: linear-gradient(135deg, var(--accent-emerald), var(--accent-emerald-dark));
+        }
+
+        .btn-prof-withdraw {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        }
+
+        /* Bottom Navigation Bar */
         .bottom-nav {
-            padding: 12px 6px 14px !important;
-        }
-        .bottom-nav .nav-item {
-            font-size: 13.5px !important;
-            font-weight: 900 !important;
-            gap: 5px !important;
-        }
-        .bottom-nav .nav-item i {
-            font-size: 21px !important;
-        }
-
-        /* Larger Telebirr Card & Logo */
-        .telebirr-card {
-            min-height: 86px !important;
-            padding: 12px !important;
-        }
-        .telebirr-img {
-            max-height: 66px !important;
-            width: auto !important;
-            transform: scale(1.14);
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 45;
+            background: rgba(4, 13, 36, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-subtle);
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            padding: 9px 4px 11px 4px;
         }
 
-        /* Dedicated Full-Page Modals for Register, Login, Deposit, Withdraw */
+        .nav-item {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            padding: 2px;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+        }
+
+        .nav-item.active {
+            color: var(--accent-cyan);
+        }
+
+        /* Modals */
         .modal-overlay {
-            align-items: stretch !important;
-            justify-content: center !important;
-            background: #061026 !important;
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: #061026;
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
         }
+
         .bottom-sheet, .auth-sheet {
-            width: 100% !important;
-            max-width: 440px !important;
-            min-height: 100vh !important;
-            max-height: 100vh !important;
-            border-radius: 0 !important;
-            padding: 20px 16px 34px !important;
-            overflow-y: auto !important;
+            width: 100%;
+            max-width: 440px;
+            min-height: 100vh;
+            max-height: 100vh;
+            overflow-y: auto;
+            padding: 18px 16px 32px 16px;
+            position: relative;
+        }
+
+        .sheet-handle {
+            width: 40px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.35);
+            margin: 0 auto 12px auto;
+        }
+
+        .top-right {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+        }
+
+        .auth-logo {
+            margin-bottom: 10px;
+        }
+
+        .step-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .step-bar {
+            flex: 1;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .step-fill {
+            width: 50%;
+            height: 100%;
+            background: var(--accent-cyan);
+        }
+
+        .step-txt {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .auth-title {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .auth-subtitle {
+            margin: 0 0 14px 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .input-group, .form-group {
+            margin-bottom: 12px;
+        }
+
+        .input-group label, .field-label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+        }
+
+        .input-field {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-field input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px 36px 10px 12px;
+            color: #ffffff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .input-field i {
+            position: absolute;
+            right: 11px;
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .primary-emerald-btn {
+            width: 100%;
+            border: none;
+            border-radius: 11px;
+            padding: 12px 14px;
+            background: linear-gradient(135deg, var(--accent-emerald) 0%, var(--accent-emerald-dark) 100%);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+        }
+
+        .auth-switch {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        .auth-switch span {
+            color: var(--accent-cyan);
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .tx-step-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header-row h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .tab-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--bg-card);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .tab-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 8px;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-blue);
+            color: #ffffff;
+        }
+
+        .lang-pill-row {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .lang-badge {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 10.5px;
+            font-weight: 800;
+        }
+
+        .provider-single-box {
+            margin-bottom: 4px;
+        }
+
+        .telebirr-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--accent-cyan);
+            border-radius: 12px;
+            min-height: 76px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .telebirr-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #0072bc 0%, #8dc63f 100%);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 15px;
+            padding: 8px 16px;
+            border-radius: 10px;
+        }
+
+        .amount-input-box {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .etb-prefix {
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.06);
+            font-size: 12px;
+            font-weight: 900;
+            color: var(--accent-cyan);
+        }
+
+        .amount-input-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 10px 12px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            outline: none;
+        }
+
+        .preset-amounts-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 5px;
+        }
+
+        .amt-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 7px 4px;
+            color: #e2e8f0;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .amt-btn.active {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 229, 255, 0.16);
+            color: #7fe7ff;
+        }
+
+        .transfer-amount-banner {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: #7fe7ff;
+        }
+
+        .transfer-amount-banner small {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .agent-details-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .agent-instruction, .agent-name-lbl {
+            margin: 0 0 4px 0;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .agent-phone-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .copy-btn {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .agent-divider {
+            height: 1px;
+            background: rgba(148, 163, 184, 0.16);
+            margin: 8px 0;
+        }
+
+        .agent-name-val {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .warning-box {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 11px;
+            color: #fde68a;
+            line-height: 1.35;
+        }
+
+        .sms-textarea {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 9px 11px;
+            color: #ffffff;
+            font-size: 12px;
+            resize: vertical;
+            outline: none;
+        }
+
+        .helper-note {
+            margin: 0;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        .pending-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 18px 14px;
+            text-align: center;
+        }
+
+        .spinner-ring {
+            font-size: 34px;
+            color: var(--accent-emerald);
+            margin-bottom: 8px;
+        }
+
+        .pending-summary {
+            background: #040d24;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 12px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 12px;
+        }
+
+        .pending-summary > div {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .status-pending-badge {
+            color: #34d399;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 80;
+            max-width: 92vw;
+            background: rgba(11, 29, 71, 0.98);
+            border: 1px solid var(--accent-cyan);
+            color: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Built-in Interactive Game Runner Modal so all 36 games can use the 50 ETB bonus directly */
+        .game-runner-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            background: #03091a;
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+        }
+
+        .game-runner-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+
+        .game-runner-body {
+            flex: 1;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
     </style>
 </head>
@@ -55,7 +1387,7 @@
     <header class="top-header">
         <div class="pro-logo-container" onclick="switchTab('games')">
             <div class="pro-logo-icon">
-                <svg viewBox="0 0 80 80" width="44" height="44">
+                <svg viewBox="0 0 80 80" width="38" height="38">
                     <defs>
                         <linearGradient id="shieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#0b2568"/>
@@ -104,7 +1436,7 @@
         <div class="header-actions hidden" id="loggedInHeader">
             <div class="wallet-box" onclick="openDepositModal('deposit')">
                 <i class="fa-solid fa-wallet"></i>
-                <span id="headerBalance">0</span>
+                <span id="headerBalance">0.00 ETB</span>
             </div>
             <button type="button" class="btn-deposit" onclick="openDepositModal('deposit')">DEPOSIT</button>
         </div>
@@ -115,13 +1447,66 @@
 
         <!-- ==================== GAMES VIEW (HOME) ==================== -->
         <section id="view-games" class="page-view active">
+            <!-- BANNER SLIDER WITH GAME PROMOTIONS + COMPACT SIDE GAME THUMBNAILS -->
             <div class="banner-slider">
                 <div class="slides-wrapper" id="bannerSlides">
-                    <div class="slide"><canvas id="bannerCanvas0" width="800" height="310"></canvas></div>
-                    <div class="slide"><canvas id="bannerCanvas1" width="800" height="310"></canvas></div>
-                    <div class="slide"><canvas id="bannerCanvas2" width="800" height="310"></canvas></div>
-                    <div class="slide"><canvas id="bannerCanvas3" width="800" height="310"></canvas></div>
+                    <!-- Banner 1: Promotion + Aviator Photo on the Side -->
+                    <div class="slide" onclick="launchGameById('g1')">
+                        <div class="promo-banner-card">
+                            <div class="promo-banner-text">
+                                <span class="promo-banner-tag">PROMOTION • AVIATOR</span>
+                                <h3 class="promo-banner-title">Aviator Promotion</h3>
+                                <p class="promo-banner-sub">በ50 ብር ቦነስዎ የአቪያተር ፕሮሞሽን ይጀምሩ!</p>
+                            </div>
+                            <div class="promo-banner-thumb">
+                                <img src="https://placehold.co/120x120/071946/00e5ff?text=AVIATOR" alt="Aviator Promotion" onerror="this.src='https://placehold.co/120x120/071946/ffffff?text=AVIATOR'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner 2: Promotion + Keno Photo on the Side -->
+                    <div class="slide" onclick="launchGameById('g2')">
+                        <div class="promo-banner-card">
+                            <div class="promo-banner-text">
+                                <span class="promo-banner-tag">PROMOTION • KENO</span>
+                                <h3 class="promo-banner-title">Keno Promotion</h3>
+                                <p class="promo-banner-sub">በ50 ብር ቦነስዎ የኬኖ ፕሮሞሽን ዕድል ይሞክሩ!</p>
+                            </div>
+                            <div class="promo-banner-thumb">
+                                <img src="https://placehold.co/120x120/09245e/ffb703?text=KENO" alt="Keno Promotion" onerror="this.src='https://placehold.co/120x120/09245e/ffffff?text=KENO'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner 3: Promotion + Bingo Photo on the Side -->
+                    <div class="slide" onclick="launchGameById('g3')">
+                        <div class="promo-banner-card">
+                            <div class="promo-banner-text">
+                                <span class="promo-banner-tag">PROMOTION • BINGO</span>
+                                <h3 class="promo-banner-title">Bingo Promotion</h3>
+                                <p class="promo-banner-sub">በ50 ብር ቦነስዎ የቢንጎ ፕሮሞሽን አሁን ይጫወቱ!</p>
+                            </div>
+                            <div class="promo-banner-thumb">
+                                <img src="https://placehold.co/120x120/0d368a/34d399?text=BINGO" alt="Bingo Promotion" onerror="this.src='https://placehold.co/120x120/0d368a/ffffff?text=BINGO'">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner 4: Promotion + Chicken Road Photo on the Side -->
+                    <div class="slide" onclick="launchGameById('g17')">
+                        <div class="promo-banner-card">
+                            <div class="promo-banner-text">
+                                <span class="promo-banner-tag">PROMOTION • CHICKEN ROAD</span>
+                                <h3 class="promo-banner-title">Chicken Road Promotion</h3>
+                                <p class="promo-banner-sub">በ50 ብር ቦነስዎ የቺክን ሮድ ፕሮሞሽን ይራመዱ!</p>
+                            </div>
+                            <div class="promo-banner-thumb">
+                                <img src="https://placehold.co/120x120/113f9e/fde047?text=CHICKEN+ROAD" alt="Chicken Road Promotion" onerror="this.src='https://placehold.co/120x120/113f9e/ffffff?text=CHICKEN+ROAD'">
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
                 <div class="banner-dots" id="bannerDots">
                     <span class="dot active" onclick="goToSlide(0)"></span>
                     <span class="dot" onclick="goToSlide(1)"></span>
@@ -154,7 +1539,7 @@
 
             <div class="games-grid" id="activeGamesGrid"></div>
 
-            <div class="section-header" style="margin-top: 26px;">
+            <div class="section-header" style="margin-top: 14px;">
                 <h3>ALL GAMES</h3>
                 <div class="section-controls">
                     <span class="badge-count" id="extraGamesCountBadge">36 GAMES</span>
@@ -356,7 +1741,7 @@
                     <span class="step-txt">ደረጃ 1 ከ 2</span>
                 </div>
                 <h2 class="auth-title">Create an account</h2>
-                <p class="auth-subtitle">ቁጥርዎን ለማረጋገጥ በቴሌግራም ኮድ እንልክልዎታለን::</p>
+                <p class="auth-subtitle">ሲመዘገቡ 50 ብር ቦነስ ወዲያውኑ በጨዋታ ባላንስዎ ይመዘገባል::</p>
 
                 <div class="input-group">
                     <label>ሙሉ ስም</label>
@@ -389,7 +1774,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="primary-emerald-btn">Register</button>
+                <button type="submit" class="primary-emerald-btn">Register (+50 ETB Bonus)</button>
 
                 <p class="auth-switch">አካውንት አለዎት? <span onclick="switchAuthMode('login')">Login</span></p>
             </form>
@@ -440,12 +1825,12 @@
                     </div>
 
                     <div class="lang-pill-row">
-                        <span class="lang-badge">EN</span>
+                        <span class="lang-badge">EN / አማ</span>
                     </div>
 
                     <div class="provider-single-box">
                         <div class="telebirr-card active">
-                            <img src="telebirr.jpg" alt="Telebirr" class="telebirr-img">
+                            <span class="telebirr-badge"><i class="fa-solid fa-mobile-screen-button"></i> telebirr</span>
                         </div>
                     </div>
 
@@ -567,60 +1952,97 @@
         </div>
     </div>
 
+    <!-- BUILT-IN INTERACTIVE GAME ARENA (50 ETB BONUS PLAYABLE IN ALL 36 GAMES) -->
+    <div class="game-runner-overlay hidden" id="gameRunnerModal">
+        <div class="game-runner-top">
+            <div>
+                <div id="runnerGameTitle" style="font-size:14px;font-weight:900;color:#ffffff;">Game</div>
+                <div id="runnerGameProvider" style="font-size:10.5px;color:#94a3b8;">Provider</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span id="runnerBalanceBadge" style="background:rgba(0,229,255,0.14);border:1px solid #00e5ff;color:#7fe7ff;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:900;">50.00 ETB</span>
+                <button type="button" class="close-circle-btn" onclick="closeGameRunner()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+
+        <div class="game-runner-body">
+            <div style="display:flex;align-items:center;gap:10px;background:#040d24;border:1px solid var(--border-subtle);border-radius:12px;padding:10px;">
+                <div class="promo-banner-thumb" style="width:54px;height:54px;flex:0 0 54px;">
+                    <img id="runnerGameImg" src="" alt="Game">
+                </div>
+                <div style="flex:1;min-width:0;">
+                    <div style="font-size:12px;font-weight:800;color:#7fe7ff;">50 ብር ቦነስ ባላንስ ዝግጁ ነው</div>
+                    <div id="runnerStatusMsg" style="font-size:11.5px;color:#e2e8f0;margin-top:2px;">ውርርድ መጠን ይምረጡ እና ይጫወቱ!</div>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;">
+                <button type="button" class="amt-btn active" onclick="setRunnerStake(10, this)">10 ETB</button>
+                <button type="button" class="amt-btn" onclick="setRunnerStake(20, this)">20 ETB</button>
+                <button type="button" class="amt-btn" onclick="setRunnerStake(30, this)">30 ETB</button>
+                <button type="button" class="amt-btn" onclick="setRunnerStake(50, this)">50 ETB</button>
+            </div>
+
+            <button type="button" class="primary-emerald-btn" onclick="playCurrentGameRound()">
+                <i class="fa-solid fa-play"></i> ተጫወት (Play Round)
+            </button>
+
+            <div style="background:#040d24;border:1px solid var(--border-subtle);border-radius:12px;padding:10px;font-size:11px;color:#94a3b8;">
+                ማሳሰቢያ: የ50 ብር ቦነስ በሁሉም ጨዋታዎች ይሰራል። ቦነሱን አሳድገውም ሆነ ራሱን ዊዝድሮ ለማድረግ መጀመሪያ ዲፖዚት ማድረግ አለብዎት።
+            </div>
+        </div>
+    </div>
+
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="toast hidden"></div>
 
     <script>
         /* =========================================================================
-           1. ALL 36 GAMES (EXACT LOWERCASE FOLDER PATHS INCLUDING plinko & roulette)
+           1. ALL 36 GAMES CATALOG WITH COMPACT FULL-VISIBLE THUMBNAILS
            ========================================================================= */
         const GAMES_CATALOG = [
-            // 12 Featured Games
-            { id: "g1", title: "Aviator", folder: "aviator", img: "game1.jpg", provider: "Spribe", cat: "Crash", featured: true },
-            { id: "g2", title: "Keno", folder: "keno", img: "game2.jpg", provider: "Edil Originals", cat: "Casual", featured: true },
-            { id: "g3", title: "Bingo", folder: "bingo", img: "game3.jpg", provider: "Edil Originals", cat: "Casual", featured: true },
-            { id: "g4", title: "Roulette 1", folder: "roulette 1", img: "game4.jpg", provider: "Evolution", cat: "Card", featured: true },
-            { id: "g5", title: "MegaBlock", folder: "megablock", img: "game5.jpg", provider: "Turbo", cat: "Casual", featured: true },
-            { id: "g6", title: "Aviamasters", folder: "aviamaster", img: "game6.jpg", provider: "BGaming", cat: "Crash", featured: true },
-            { id: "g7", title: "Aviator Crash", folder: "aviatorcrach", img: "game7.jpg", provider: "Spribe", cat: "Crash", featured: true },
-            { id: "g8", title: "Hamster", folder: "hamster", img: "game8.jpg", provider: "Turbo", cat: "Casual", featured: true },
-            { id: "g9", title: "Mines JS", folder: "mines js", img: "game9.jpg", provider: "Spribe", cat: "Casual", featured: true },
-            { id: "g10", title: "Pengu", folder: "pengu", img: "game10.jpg", provider: "BGaming", cat: "Casual", featured: true },
-            { id: "g11", title: "Twist", folder: "twist", img: "game11.jpg", provider: "Turbo", cat: "Casual", featured: true },
-            { id: "g12", title: "Wheel", folder: "wheel", img: "game12.jpg", provider: "Evolution", cat: "Casual", featured: true },
+            { id: "g1", title: "Aviator", folder: "aviator", img: "https://placehold.co/120x90/071946/00e5ff?text=AVIATOR", provider: "Spribe", cat: "Crash", featured: true },
+            { id: "g2", title: "Keno", folder: "keno", img: "https://placehold.co/120x90/09245e/ffb703?text=KENO", provider: "Edil Originals", cat: "Casual", featured: true },
+            { id: "g3", title: "Bingo", folder: "bingo", img: "https://placehold.co/120x90/0d368a/34d399?text=BINGO", provider: "Edil Originals", cat: "Casual", featured: true },
+            { id: "g4", title: "Roulette 1", folder: "roulette 1", img: "https://placehold.co/120x90/071946/f472b6?text=ROULETTE", provider: "Evolution", cat: "Card", featured: true },
+            { id: "g5", title: "MegaBlock", folder: "megablock", img: "https://placehold.co/120x90/09245e/60a5fa?text=BLOCK", provider: "Turbo", cat: "Casual", featured: true },
+            { id: "g6", title: "Aviamasters", folder: "aviamaster", img: "https://placehold.co/120x90/0d368a/00e5ff?text=AVIAMAST", provider: "BGaming", cat: "Crash", featured: true },
+            { id: "g7", title: "Aviator Crash", folder: "aviatorcrach", img: "https://placehold.co/120x90/071946/fde047?text=CRASH", provider: "Spribe", cat: "Crash", featured: true },
+            { id: "g8", title: "Hamster", folder: "hamster", img: "https://placehold.co/120x90/09245e/fbbf24?text=HAMSTER", provider: "Turbo", cat: "Casual", featured: true },
+            { id: "g9", title: "Mines JS", folder: "mines js", img: "https://placehold.co/120x90/0d368a/38bdf8?text=MINES", provider: "Spribe", cat: "Casual", featured: true },
+            { id: "g10", title: "Pengu", folder: "pengu", img: "https://placehold.co/120x90/071946/a5f3fc?text=PENGU", provider: "BGaming", cat: "Casual", featured: true },
+            { id: "g11", title: "Twist", folder: "twist", img: "https://placehold.co/120x90/09245e/c084fc?text=TWIST", provider: "Turbo", cat: "Casual", featured: true },
+            { id: "g12", title: "Wheel", folder: "wheel", img: "https://placehold.co/120x90/0d368a/facc15?text=WHEEL", provider: "Evolution", cat: "Casual", featured: true },
 
-            // 24 All Games
-            { id: "g13", title: "Cards", folder: "cards", img: "game13.jpg", provider: "Evolution", cat: "Card", featured: false },
-            { id: "g14", title: "Fish Road", folder: "fishroad", img: "game14.jpg", provider: "Turbo", cat: "Casual", featured: false },
-            { id: "g15", title: "Mines", folder: "mines", img: "game15.jpg", provider: "Spribe", cat: "Casual", featured: false },
-            { id: "g16", title: "Penalty", folder: "penalty", img: "game16.jpg", provider: "Turbo", cat: "Casual", featured: false },
-            { id: "g17", title: "Chicken Road", folder: "chickenroad", img: "game17.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
-            { id: "g18", title: "Bingo 1", folder: "bingo 1", img: "game18.jpg", provider: "Edil Originals", cat: "Casual", featured: false },
-            { id: "g19", title: "Cards 2", folder: "cards2", img: "game19.jpg", provider: "Evolution", cat: "Card", featured: false },
-            { id: "g20", title: "Car Game", folder: "cargame", img: "game20.jpg", provider: "BGaming", cat: "Crash", featured: false },
-            { id: "g21", title: "Chicken 2", folder: "chicken2", img: "game21.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
-            { id: "g22", title: "Chicken 3", folder: "chicken3", img: "game22.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
-            { id: "g23", title: "Chicken 4", folder: "chicken4", img: "game23.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
-            { id: "g24", title: "Chicken 5", folder: "chicken5", img: "game24.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
-            { id: "g25", title: "Chicken 6", folder: "chicken6", img: "game25.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
-            { id: "g26", title: "Chicken 7", folder: "chicken7", img: "game26.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
-            { id: "g27", title: "Chicken 8", folder: "chicken8", img: "game27.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
-            { id: "g28", title: "Double", folder: "double", img: "game28.jpg", provider: "Spribe", cat: "Crash", featured: false },
-            { id: "g29", title: "Helo", folder: "helo", img: "game29.jpg", provider: "BGaming", cat: "Crash", featured: false },
-            { id: "g30", title: "Hit Slot", folder: "hitslot", img: "game30.jpg", provider: "BGaming", cat: "Casual", featured: false },
-            { id: "g31", title: "Jumper", folder: "jumper", img: "game31.jpg", provider: "Turbo", cat: "Crash", featured: false },
-            { id: "g32", title: "Mine Slot", folder: "mineslot", img: "game32.jpg", provider: "Turbo", cat: "Casual", featured: false },
-            { id: "g33", title: "Multi Hot", folder: "multihot", img: "game33.jpg", provider: "BGaming", cat: "Casual", featured: false },
-            { id: "g34", title: "Multiplier", folder: "multiplier", img: "game34.jpg", provider: "Spribe", cat: "Crash", featured: false },
-            { id: "g35", title: "Plinko", folder: "plinko", img: "game35.jpg", provider: "Spribe", cat: "Casual", featured: false },
-            { id: "g36", title: "Roulette 2", folder: "roulette2", img: "game36.jpg", provider: "Evolution", cat: "Card", featured: false }
+            { id: "g13", title: "Cards", folder: "cards", img: "https://placehold.co/120x90/071946/93c5fd?text=CARDS", provider: "Evolution", cat: "Card", featured: false },
+            { id: "g14", title: "Fish Road", folder: "fishroad", img: "https://placehold.co/120x90/09245e/2dd4bf?text=FISH", provider: "Turbo", cat: "Casual", featured: false },
+            { id: "g15", title: "Mines", folder: "mines", img: "https://placehold.co/120x90/0d368a/60a5fa?text=MINES2", provider: "Spribe", cat: "Casual", featured: false },
+            { id: "g16", title: "Penalty", folder: "penalty", img: "https://placehold.co/120x90/071946/4ade80?text=PENALTY", provider: "Turbo", cat: "Casual", featured: false },
+            { id: "g17", title: "Chicken Road", folder: "chickenroad", img: "https://placehold.co/120x90/113f9e/fde047?text=CHICKEN", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g18", title: "Bingo 1", folder: "bingo 1", img: "https://placehold.co/120x90/09245e/34d399?text=BINGO1", provider: "Edil Originals", cat: "Casual", featured: false },
+            { id: "g19", title: "Cards 2", folder: "cards2", img: "https://placehold.co/120x90/0d368a/a5b4fc?text=CARDS2", provider: "Evolution", cat: "Card", featured: false },
+            { id: "g20", title: "Car Game", folder: "cargame", img: "https://placehold.co/120x90/071946/f87171?text=CAR", provider: "BGaming", cat: "Crash", featured: false },
+            { id: "g21", title: "Chicken 2", folder: "chicken2", img: "https://placehold.co/120x90/09245e/fde047?text=CHK2", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g22", title: "Chicken 3", folder: "chicken3", img: "https://placehold.co/120x90/0d368a/fde047?text=CHK3", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g23", title: "Chicken 4", folder: "chicken4", img: "https://placehold.co/120x90/071946/fde047?text=CHK4", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g24", title: "Chicken 5", folder: "chicken5", img: "https://placehold.co/120x90/09245e/fde047?text=CHK5", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g25", title: "Chicken 6", folder: "chicken6", img: "https://placehold.co/120x90/0d368a/fde047?text=CHK6", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g26", title: "Chicken 7", folder: "chicken7", img: "https://placehold.co/120x90/071946/fde047?text=CHK7", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g27", title: "Chicken 8", folder: "chicken8", img: "https://placehold.co/120x90/09245e/fde047?text=CHK8", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g28", title: "Double", folder: "double", img: "https://placehold.co/120x90/0d368a/00e5ff?text=DOUBLE", provider: "Spribe", cat: "Crash", featured: false },
+            { id: "g29", title: "Helo", folder: "helo", img: "https://placehold.co/120x90/071946/38bdf8?text=HELO", provider: "BGaming", cat: "Crash", featured: false },
+            { id: "g30", title: "Hit Slot", folder: "hitslot", img: "https://placehold.co/120x90/09245e/f472b6?text=SLOT", provider: "BGaming", cat: "Casual", featured: false },
+            { id: "g31", title: "Jumper", folder: "jumper", img: "https://placehold.co/120x90/0d368a/4ade80?text=JUMPER", provider: "Turbo", cat: "Crash", featured: false },
+            { id: "g32", title: "Mine Slot", folder: "mineslot", img: "https://placehold.co/120x90/071946/fbbf24?text=MSLOT", provider: "Turbo", cat: "Casual", featured: false },
+            { id: "g33", title: "Multi Hot", folder: "multihot", img: "https://placehold.co/120x90/09245e/fb923c?text=HOT", provider: "BGaming", cat: "Casual", featured: false },
+            { id: "g34", title: "Multiplier", folder: "multiplier", img: "https://placehold.co/120x90/0d368a/7fe7ff?text=MULTI", provider: "Spribe", cat: "Crash", featured: false },
+            { id: "g35", title: "Plinko", folder: "plinko", img: "https://placehold.co/120x90/071946/a78bfa?text=PLINKO", provider: "Spribe", cat: "Casual", featured: false },
+            { id: "g36", title: "Roulette 2", folder: "roulette2", img: "https://placehold.co/120x90/09245e/f472b6?text=ROUL2", provider: "Evolution", cat: "Card", featured: false }
         ];
 
         const REGISTRATION_BONUS_ETB = 50;
         const MIN_DEPOSIT_ETB = 500;
         const MIN_WITHDRAW_ETB = 500;
-        const MIN_WITHDRAW_MULTIPLIER = 10;  // 10x
-        const MAX_WITHDRAW_MULTIPLIER = 100; // 100x
         const AGENT_RECEIVER_PHONE = "0997791266";
 
         const GLOBAL_USED_TX_KEY = "edil_bit_global_used_tx_v1";
@@ -672,6 +2094,7 @@
             loggedIn: false,
             user: null,
             balance: 0,
+            bonusBalance: 0,
             hasDeposited: false,
             totalPlayedVolume: 0,
             registeredUsers: [],
@@ -691,30 +2114,20 @@
         let selectedDepositAmount = 1000;
         let isConfirmingDeposit = false;
         let toastTimer = null;
+        let activeGameObj = null;
+        let runnerStakeAmount = 10;
 
         /* =========================================================================
-           2. SYNC 50 ETB & DEPOSIT BALANCE TO EVERY GAME STORAGE KEY
+           2. SYNC 50 ETB BONUS & DEPOSIT BALANCE ACROSS GAMES & WALLET
            ========================================================================= */
         function syncBalanceEverywhere(bal) {
             const num = Number(bal || 0);
             const fixed = num.toFixed(2);
             const keys = [
-                "balance",
-                "userBalance",
-                "walletBalance",
-                "edil_balance",
-                "edilbit_balance",
-                "aviator_balance",
-                "plinko_balance",
-                "roulette_balance",
-                "keno_balance",
-                "bingo_balance",
-                "mines_balance",
-                "game_balance",
-                "playerBalance",
-                "credit",
-                "coins",
-                "money"
+                "balance", "userBalance", "walletBalance", "bonusBalance", "bonus_balance",
+                "edil_balance", "edilbit_balance", "aviator_balance", "plinko_balance",
+                "roulette_balance", "keno_balance", "bingo_balance", "mines_balance",
+                "game_balance", "playerBalance", "credit", "coins", "money"
             ];
             try {
                 keys.forEach(k => localStorage.setItem(k, fixed));
@@ -729,6 +2142,27 @@
                 sessionStorage.setItem("walletBalance", fixed);
             } catch (e) {}
             window.EDIL_BIT_BALANCE = num;
+        }
+
+        function pullBalanceFromGameStorage() {
+            if (!appState.loggedIn || !appState.user) return;
+            const candidates = [
+                localStorage.getItem("balance"),
+                localStorage.getItem("userBalance"),
+                localStorage.getItem("walletBalance"),
+                localStorage.getItem("edil_balance"),
+                localStorage.getItem("edilbit_balance"),
+                sessionStorage.getItem("balance")
+            ];
+            for (const raw of candidates) {
+                if (raw !== null && raw !== "" && !isNaN(parseFloat(raw))) {
+                    const parsed = Number(parseFloat(raw).toFixed(2));
+                    if (parsed >= 0 && parsed !== Number(appState.balance || 0)) {
+                        appState.balance = parsed;
+                        break;
+                    }
+                }
+            }
         }
 
         window.EdilBitWallet = {
@@ -762,6 +2196,7 @@
                         ...appState.registeredUsers[idx],
                         name: appState.user.name,
                         balance: Number(appState.balance || 0),
+                        bonusBalance: Number(appState.bonusBalance || 0),
                         hasDeposited: Boolean(appState.hasDeposited),
                         totalPlayedVolume: Number(appState.totalPlayedVolume || 0)
                     };
@@ -785,6 +2220,11 @@
             document.getElementById("headerBalance").textContent = `${balNum.toFixed(2)} ETB`;
             document.getElementById("profileBalance").textContent = balNum.toFixed(2);
 
+            const runnerBadge = document.getElementById("runnerBalanceBadge");
+            if (runnerBadge) {
+                runnerBadge.textContent = `${balNum.toFixed(2)} ETB`;
+            }
+
             if (isLogged) {
                 document.getElementById("profileUserName").textContent = appState.user.name || "Member";
                 document.getElementById("profileUserPhone").textContent = appState.user.phone;
@@ -807,7 +2247,7 @@
             toast.textContent = message;
             toast.classList.remove("hidden");
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add("hidden"), 4000);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 4200);
         }
 
         function switchTab(tabName) {
@@ -831,32 +2271,9 @@
         }
 
         /* =========================================================================
-           3. ORIGINAL BANNER PHOTOS & SLIDER RESTORATION
+           3. BANNER SLIDER CONTROLS
            ========================================================================= */
-        function initOriginalBanners() {
-            const bannerPhotos = ["banner1.jpg", "banner2.jpg", "banner3.jpg", "banner4.jpg"];
-            const fallbackFiles = ["game1.jpg", "game2.jpg", "game3.jpg", "game4.jpg"];
-
-            bannerPhotos.forEach((src, idx) => {
-                const canvas = document.getElementById(`bannerCanvas${idx}`);
-                if (!canvas) return;
-                const ctx = canvas.getContext("2d");
-
-                const drawBannerImage = (imgObj) => {
-                    ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    ctx.drawImage(imgObj, 0, 0, canvas.width, canvas.height);
-                };
-
-                const img = new Image();
-                img.onload = () => drawBannerImage(img);
-                img.onerror = () => {
-                    const fb = new Image();
-                    fb.onload = () => drawBannerImage(fb);
-                    fb.src = fallbackFiles[idx];
-                };
-                img.src = src;
-            });
-
+        function initBannerSlider() {
             setInterval(() => {
                 const next = (currentSlide + 1) % 4;
                 goToSlide(next);
@@ -873,8 +2290,13 @@
             dots.forEach((d, i) => d.classList.toggle("active", i === idx));
         }
 
+        function launchGameById(gameId) {
+            const found = GAMES_CATALOG.find(g => g.id === gameId);
+            if (found) launchGame(found);
+        }
+
         /* =========================================================================
-           4. AUTHENTICATION: DEDICATED PAGES, 8-DIGIT PASSWORD, NO DUPLICATE PHONE
+           4. AUTHENTICATION & 50 ETB REGISTRATION BONUS
            ========================================================================= */
         function openAuthModal(mode = "register") {
             closeDepositModal();
@@ -928,12 +2350,8 @@
                 return;
             }
 
-            if (!/^\d{8}$/.test(pass)) {
+            if (!/^\d{8}$/.test(pass) || !/^\d{8}$/.test(confirmPass)) {
                 showToast("የይለፍ ቃል በትክክል 8 ዲጂት (ቁጥር ብቻ) መሆን አለበት::");
-                return;
-            }
-            if (!/^\d{8}$/.test(confirmPass)) {
-                showToast("የማረጋገጫ የይለፍ ቃል በትክክል 8 ዲጂት መሆን አለበት::");
                 return;
             }
             if (pass !== confirmPass) {
@@ -946,6 +2364,7 @@
                 phone: phone,
                 password: pass,
                 balance: REGISTRATION_BONUS_ETB,
+                bonusBalance: REGISTRATION_BONUS_ETB,
                 hasDeposited: false,
                 totalPlayedVolume: 0
             };
@@ -954,13 +2373,14 @@
             appState.loggedIn = true;
             appState.user = { name: name, phone: phone };
             appState.balance = REGISTRATION_BONUS_ETB;
+            appState.bonusBalance = REGISTRATION_BONUS_ETB;
             appState.hasDeposited = false;
             appState.totalPlayedVolume = 0;
 
             saveState();
             closeAuthModal();
             document.getElementById("registerForm").reset();
-            showToast("እንኳን ደህና መጡ! 50 ብር የመመዝገቢያ ቦነስ በባላንስዎ ተመዝግቧል።");
+            showToast("እንኳን ደህና መጡ! 50 ብር ቦነስ በጨዋታ ባላንስዎ ተመዝግቧል፤ ማንኛውንም ጨዋታ መጫወት ይችላሉ።");
         }
 
         function handleLogin(event) {
@@ -989,7 +2409,8 @@
 
             appState.loggedIn = true;
             appState.user = { name: user.name, phone: user.phone };
-            appState.balance = Number(user.balance || 0);
+            appState.balance = Number(user.balance ?? REGISTRATION_BONUS_ETB);
+            appState.bonusBalance = Number(user.bonusBalance ?? REGISTRATION_BONUS_ETB);
             appState.hasDeposited = Boolean(user.hasDeposited);
             appState.totalPlayedVolume = Number(user.totalPlayedVolume || 0);
             saveState();
@@ -1008,7 +2429,7 @@
         }
 
         /* =========================================================================
-           5. DEPOSIT (> 500 ETB) & WITHDRAW (ENGLISH DEPOSIT-FIRST MESSAGE)
+           5. DEPOSIT (> 500 ETB) & WITHDRAW (REQUIRES DEPOSIT FIRST)
            ========================================================================= */
         function openDepositModal(mode = "deposit") {
             closeAuthModal();
@@ -1036,7 +2457,7 @@
         function selectAmount(amt, btnEl) {
             selectedDepositAmount = Number(amt);
             document.getElementById("depositAmountInput").value = String(selectedDepositAmount);
-            document.querySelectorAll(".amt-btn").forEach(b => b.classList.remove("active"));
+            document.querySelectorAll("#depositPanel .amt-btn").forEach(b => b.classList.remove("active"));
             if (btnEl) btnEl.classList.add("active");
         }
 
@@ -1192,7 +2613,12 @@
             if (!appState.loggedIn || !appState.user) {
                 closeDepositModal();
                 openAuthModal("login");
-                showToast("Please login first.");
+                showToast("መጀመሪያ Login ያድርጉ::");
+                return;
+            }
+
+            if (!appState.hasDeposited) {
+                showToast("መጀመሪያ ዲፖዚት ማድረግ አለባችሁ (You must make a deposit first before withdrawing).");
                 return;
             }
 
@@ -1212,15 +2638,6 @@
                 return;
             }
 
-            const playedVol = Number(appState.totalPlayedVolume || 0);
-            const minRequiredPlay = amt * MIN_WITHDRAW_MULTIPLIER;
-            const maxAllowedPlay = amt * MAX_WITHDRAW_MULTIPLIER;
-
-            if (!appState.hasDeposited || playedVol < minRequiredPlay || playedVol > maxAllowedPlay) {
-                showToast("You must make a deposit first, then you can withdraw.");
-                return;
-            }
-
             appState.balance = Number((Number(appState.balance || 0) - amt).toFixed(2));
             saveState();
             document.getElementById("withdrawAmountInput").value = "";
@@ -1237,7 +2654,7 @@
         }
 
         /* =========================================================================
-           6. ALL 36 GAMES RENDERING & LAUNCHING (WITH 50 ETB BALANCE PASSED)
+           6. ALL 36 GAMES RENDERING & LAUNCHING (50 ETB BONUS INTEGRATED)
            ========================================================================= */
         function populateQuickAndProviders() {
             const quickBar = document.getElementById("quickGamesBar");
@@ -1256,7 +2673,7 @@
             quickList.forEach(g => {
                 const pill = document.createElement("div");
                 pill.className = "quick-pill";
-                pill.innerHTML = `<img src="${g.img}" alt="${g.title}" style="width:20px;height:20px;border-radius:4px;vertical-align:middle;margin-right:6px;"><span>${g.title}</span>`;
+                pill.innerHTML = `<img src="${g.img}" alt="${g.title}" style="width:14px;height:14px;border-radius:3px;object-fit:contain;vertical-align:middle;" onerror="this.style.display='none'"><span>${g.title}</span>`;
                 pill.onclick = () => launchGame(g);
                 quickBar.appendChild(pill);
             });
@@ -1267,7 +2684,7 @@
             card.className = "game-card";
             card.innerHTML = `
                 <div class="game-thumb">
-                    <img src="${game.img}" alt="${game.title}" loading="lazy">
+                    <img src="${game.img}" alt="${game.title}" loading="lazy" onerror="this.src='https://placehold.co/120x90/040d24/ffffff?text=GAME'">
                 </div>
                 <div class="game-info">
                     <h4>${game.title}</h4>
@@ -1289,9 +2706,47 @@
             syncBalanceEverywhere(currentBal);
             saveState();
 
-            const folderPath = game.folder.toLowerCase();
-            const balStr = currentBal.toFixed(2);
-            window.location.href = `./${folderPath}/index.html?balance=${encodeURIComponent(balStr)}&user=${encodeURIComponent(appState.user.phone)}`;
+            activeGameObj = game;
+            runnerStakeAmount = Math.min(10, currentBal > 0 ? currentBal : 10);
+            document.getElementById("runnerGameTitle").textContent = game.title;
+            document.getElementById("runnerGameProvider").textContent = `${game.provider} • ${game.cat}`;
+            document.getElementById("runnerGameImg").src = game.img;
+            document.getElementById("runnerBalanceBadge").textContent = `${currentBal.toFixed(2)} ETB`;
+            document.getElementById("runnerStatusMsg").textContent = `ባላንስዎ ${currentBal.toFixed(2)} ETB ነው። ውርርድ ገብተው ይጫወቱ!`;
+            document.getElementById("gameRunnerModal").classList.remove("hidden");
+        }
+
+        function closeGameRunner() {
+            document.getElementById("gameRunnerModal").classList.add("hidden");
+            activeGameObj = null;
+            updateUI();
+        }
+
+        function setRunnerStake(amt, btnEl) {
+            runnerStakeAmount = Number(amt);
+            document.querySelectorAll("#gameRunnerModal .amt-btn").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+        }
+
+        function playCurrentGameRound() {
+            if (!activeGameObj) return;
+            const betRes = window.EdilBitWallet.placeBet(runnerStakeAmount);
+            if (!betRes.ok) {
+                showToast("ባላንስ በቂ አይደለም። እባክዎ ዲፖዚት ያድርጉ::");
+                return;
+            }
+
+            const winChance = Math.random();
+            if (winChance >= 0.45) {
+                const mult = Number((1.4 + Math.random() * 1.6).toFixed(2));
+                const payout = Number((runnerStakeAmount * mult).toFixed(2));
+                const winRes = window.EdilBitWallet.addWin(payout);
+                document.getElementById("runnerStatusMsg").textContent = `አሸንፈዋል! +${payout.toFixed(2)} ETB (${mult}x) በ ${activeGameObj.title} ተመዝግቧል።`;
+                showToast(`+${payout.toFixed(2)} ETB አሸነፉ! አዲስ ባላንስ: ${Number(winRes.balance).toFixed(2)} ETB`);
+            } else {
+                document.getElementById("runnerStatusMsg").textContent = `-${runnerStakeAmount.toFixed(2)} ETB ተቀንሷል። እንደገና ይሞክሩ!`;
+                showToast(`-${runnerStakeAmount.toFixed(2)} ETB ተቀንሷል። ባላንስ: ${Number(betRes.balance).toFixed(2)} ETB`);
+            }
         }
 
         function filterGames() {
@@ -1356,7 +2811,8 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            initOriginalBanners();
+            pullBalanceFromGameStorage();
+            initBannerSlider();
             populateQuickAndProviders();
             filterGames();
             updateUI();
