@@ -4,836 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>ዕድል ቢት (EDIL BIT) - Official Betting Platform</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-dark: #061026;
-            --bg-card: #0c1d42;
-            --bg-card-2: #12285a;
-            --accent-blue: #2979ff;
-            --accent-cyan: #00e5ff;
-            --accent-gold: #ffb703;
-            --accent-emerald: #00c853;
-            --text-main: #ffffff;
-            --text-sub: #a9bde0;
-            --border-blue: rgba(100, 181, 246, 0.25);
-            --danger: #ff3d57;
-            --success: #00e676;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background: #030814;
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        .top-header {
-            position: fixed;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 440px;
-            height: 66px;
-            background: rgba(6, 17, 43, 0.96);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-blue);
-            padding: 0 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 200;
-        }
-
-        .pro-logo-container {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        .pro-logo-words {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .word-row {
-            display: flex;
-            align-items: baseline;
-            gap: 4px;
-            font-size: 18px;
-            font-weight: 900;
-            line-height: 1.05;
-        }
-
-        .l-lucky { color: #fff3b0; }
-        .l-bit { color: #00e5ff; }
-
-        .logo-tagline {
-            font-size: 9px;
-            font-weight: 800;
-            letter-spacing: 0.7px;
-            color: #90caf9;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .btn-login, .btn-register, .btn-deposit {
-            border: none;
-            border-radius: 10px;
-            padding: 8px 11px;
-            font-size: 11.5px;
-            font-weight: 900;
-            cursor: pointer;
-            color: #fff;
-        }
-
-        .btn-login {
-            background: var(--bg-card-2);
-            border: 1px solid var(--border-blue);
-        }
-
-        .btn-register {
-            background: linear-gradient(135deg, #2979ff, #00b0ff);
-        }
-
-        .btn-deposit {
-            background: linear-gradient(135deg, #00c853, #00897b);
-        }
-
-        .wallet-box {
-            background: var(--bg-card-2);
-            border: 1px solid var(--border-blue);
-            border-radius: 10px;
-            padding: 7px 10px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12.5px;
-            font-weight: 900;
-            color: #00e676;
-            cursor: pointer;
-        }
-
-        .main-container {
-            width: 100%;
-            max-width: 440px;
-            min-height: 100vh;
-            background: radial-gradient(circle at 50% 0%, #102a63 0%, var(--bg-dark) 55%);
-            padding: 74px 12px 92px;
-        }
-
-        .page-view {
-            display: none;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .page-view.active {
-            display: flex;
-        }
-
-        .banner-slider {
-            position: relative;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid var(--border-blue);
-            background: var(--bg-card);
-        }
-
-        .slides-wrapper {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            scrollbar-width: none;
-        }
-
-        .slides-wrapper::-webkit-scrollbar { display: none; }
-        .slide { min-width: 100%; scroll-snap-align: start; }
-        .slide canvas { width: 100%; height: 145px; display: block; }
-
-        .banner-dots {
-            position: absolute;
-            bottom: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 6px;
-        }
-
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.35);
-            cursor: pointer;
-        }
-
-        .dot.active {
-            width: 20px;
-            border-radius: 999px;
-            background: #00e5ff;
-        }
-
-        .quick-games-bar {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            scrollbar-width: none;
-            padding-bottom: 2px;
-        }
-
-        .quick-games-bar::-webkit-scrollbar { display: none; }
-
-        .quick-pill {
-            background: var(--bg-card);
-            border: 1px solid var(--border-blue);
-            color: #fff;
-            border-radius: 999px;
-            padding: 7px 12px;
-            font-size: 11px;
-            font-weight: 800;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-
-        .filter-row {
-            display: grid;
-            grid-template-columns: 1fr 1.3fr;
-            gap: 8px;
-        }
-
-        .provider-select-wrapper { position: relative; }
-
-        .provider-select-wrapper select {
-            width: 100%;
-            background: var(--bg-card);
-            border: 1px solid var(--border-blue);
-            color: #fff;
-            border-radius: 10px;
-            padding: 9px 28px 9px 10px;
-            font-size: 11.5px;
-            font-weight: 800;
-            appearance: none;
-            outline: none;
-        }
-
-        .select-arrow {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #90caf9;
-            font-size: 11px;
-            pointer-events: none;
-        }
-
-        .search-box { position: relative; }
-
-        .search-box input {
-            width: 100%;
-            background: var(--bg-card);
-            border: 1px solid var(--border-blue);
-            color: #fff;
-            border-radius: 10px;
-            padding: 9px 30px 9px 11px;
-            font-size: 11.5px;
-            font-weight: 700;
-            outline: none;
-        }
-
-        .search-box i {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #90caf9;
-            font-size: 12px;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .section-header h3 {
-            font-size: 14px;
-            font-weight: 900;
-            letter-spacing: 0.4px;
-        }
-
-        .badge-count {
-            background: rgba(41, 121, 255, 0.2);
-            border: 1px solid rgba(41, 121, 255, 0.5);
-            color: #82b1ff;
-            font-size: 10px;
-            font-weight: 900;
-            padding: 4px 8px;
-            border-radius: 999px;
-        }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 9px;
-        }
-
-        .game-tile {
-            background: var(--bg-card);
-            border: 1px solid var(--border-blue);
-            border-radius: 12px;
-            padding: 8px 6px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            transition: transform 0.15s ease, border-color 0.15s ease;
-        }
-
-        .game-tile:hover {
-            transform: translateY(-2px);
-            border-color: #00e5ff;
-        }
-
-        .game-art-box {
-            width: 100%;
-            height: 76px;
-            border-radius: 9px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #081533;
-        }
-
-        .game-art-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .game-tile-name {
-            font-size: 11px;
-            font-weight: 800;
-            color: #fff;
-            text-align: center;
-            line-height: 1.2;
-        }
-
-        .game-tile-cat {
-            font-size: 9.5px;
-            font-weight: 700;
-            color: #00e5ff;
-        }
-
-        .subpage-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .back-btn, .close-circle-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: var(--bg-card-2);
-            border: 1px solid var(--border-blue);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .invite-card, .empty-tourney-box, .profile-card, .balance-overview-card, .profile-menu-list, .promo-modal-style {
-            background: var(--bg-card);
-            border: 1px solid var(--border-blue);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .invite-icon, .laurel-badge {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: rgba(41, 121, 255, 0.2);
-            color: #00e5ff;
-            font-size: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto;
-        }
-
-        .referral-box { display: flex; gap: 8px; }
-
-        .referral-box input {
-            flex: 1;
-            background: #07122b;
-            border: 1px solid var(--border-blue);
-            border-radius: 10px;
-            padding: 9px 10px;
-            color: #fff;
-            font-size: 11.5px;
-            font-weight: 700;
-        }
-
-        .copy-btn {
-            background: #2979ff;
-            border: none;
-            color: #fff;
-            border-radius: 8px;
-            padding: 6px 11px;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .invite-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .stat-item {
-            background: #07122b;
-            border: 1px solid var(--border-blue);
-            border-radius: 10px;
-            padding: 10px;
-            text-align: center;
-        }
-
-        .stat-val {
-            display: block;
-            font-size: 15px;
-            font-weight: 900;
-            color: #00e676;
-        }
-
-        .stat-lbl {
-            font-size: 10.5px;
-            color: var(--text-sub);
-        }
-
-        .primary-emerald-btn {
-            width: 100%;
-            background: linear-gradient(135deg, #00c853, #00897b);
-            border: none;
-            border-radius: 11px;
-            padding: 12px;
-            color: #fff;
-            font-size: 13px;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        .promo-top-bar, .gift-hero, .promo-code-card, .reg-bonus-footer, .profile-menu-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .ticket-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: rgba(255, 183, 3, 0.18);
-            color: #ffb703;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .promo-input-box { display: flex; gap: 8px; }
-
-        .promo-input-box input {
-            flex: 1;
-            background: #07122b;
-            border: 1px solid var(--border-blue);
-            border-radius: 9px;
-            padding: 9px 10px;
-            color: #fff;
-            font-size: 12px;
-        }
-
-        .promo-input-box button {
-            background: #2979ff;
-            border: none;
-            color: #fff;
-            border-radius: 9px;
-            padding: 0 14px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .reg-bonus-card {
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-blue);
-            cursor: pointer;
-        }
-
-        .reg-bonus-banner {
-            background: linear-gradient(135deg, #0d47a1, #1976d2);
-            padding: 14px;
-            text-align: center;
-        }
-
-        .reg-pill {
-            background: rgba(0, 0, 0, 0.35);
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-size: 10px;
-            font-weight: 800;
-        }
-
-        .etb-glow {
-            font-size: 26px;
-            font-weight: 900;
-            color: #fff3b0;
-            margin: 4px 0;
-        }
-
-        .reg-bonus-footer {
-            background: #081636;
-            padding: 10px 12px;
-        }
-
-        .profile-card { flex-direction: row; align-items: center; }
-
-        .profile-avatar {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: #2979ff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
-        .verified-badge {
-            display: inline-block;
-            margin-top: 4px;
-            font-size: 11px;
-            color: #00e676;
-            font-weight: 800;
-        }
-
-        .bal-label { font-size: 11px; color: var(--text-sub); }
-        .bal-amount { font-size: 24px; font-weight: 900; color: #00e676; }
-
-        .profile-menu-item {
-            padding: 10px 6px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 800;
-        }
-
-        .profile-menu-item:last-child { border-bottom: none; }
-        .logout-item { color: #ff8a80; }
-
-        .profile-bottom-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .btn-prof-deposit, .btn-prof-withdraw {
-            border: none;
-            border-radius: 11px;
-            padding: 12px;
-            font-size: 13px;
-            font-weight: 900;
-            color: #fff;
-            cursor: pointer;
-        }
-
-        .btn-prof-deposit { background: linear-gradient(135deg, #00c853, #00897b); }
-        .btn-prof-withdraw { background: linear-gradient(135deg, #2979ff, #1565c0); }
-
+        /* Larger Bottom Navigation (Invite, Games, Tourneys, Promotion, Profile) */
         .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            max-width: 440px;
-            background: rgba(6, 17, 43, 0.97);
-            border-top: 1px solid var(--border-blue);
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            padding: 8px 4px 10px;
-            z-index: 210;
+            padding: 12px 6px 14px !important;
+        }
+        .bottom-nav .nav-item {
+            font-size: 13.5px !important;
+            font-weight: 900 !important;
+            gap: 5px !important;
+        }
+        .bottom-nav .nav-item i {
+            font-size: 21px !important;
         }
 
-        .nav-item {
-            background: transparent;
-            border: none;
-            color: var(--text-sub);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            font-size: 10.5px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .nav-item.active { color: #00e5ff; }
-
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.82);
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            z-index: 500;
-        }
-
-        .bottom-sheet {
-            width: 100%;
-            max-width: 440px;
-            max-height: 92vh;
-            overflow-y: auto;
-            background: linear-gradient(180deg, #0e2454 0%, #07132c 100%);
-            border-top: 1px solid var(--border-blue);
-            border-radius: 20px 20px 0 0;
-            padding: 14px 14px 24px;
-            position: relative;
-        }
-
-        .sheet-handle {
-            width: 42px;
-            height: 4px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.25);
-            margin: 0 auto 10px;
-        }
-
-        .top-right { position: absolute; top: 14px; right: 14px; }
-        .tx-step-stack { display: flex; flex-direction: column; gap: 12px; }
-        .modal-header-row { display: flex; align-items: center; justify-content: space-between; }
-
-        .tab-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-        .tab-btn {
-            background: #07132c;
-            border: 1px solid var(--border-blue);
-            color: #fff;
-            border-radius: 10px;
-            padding: 10px;
-            font-size: 12.5px;
-            font-weight: 900;
-            cursor: pointer;
-        }
-
-        .tab-btn.active { background: #2979ff; border-color: #2979ff; }
-
+        /* Larger Telebirr Card & Logo */
         .telebirr-card {
-            background: #081736;
-            border: 1.5px solid #00e5ff;
-            border-radius: 12px;
-            padding: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 54px;
+            min-height: 86px !important;
+            padding: 12px !important;
+        }
+        .telebirr-img {
+            max-height: 66px !important;
+            width: auto !important;
+            transform: scale(1.14);
         }
 
-        .telebirr-img { max-height: 40px; width: auto; object-fit: contain; }
-        .form-group { display: flex; flex-direction: column; gap: 6px; }
-        .field-label { font-size: 11.5px; font-weight: 800; color: #cfe0ff; }
-
-        .amount-input-box, .input-field {
-            display: flex;
-            align-items: center;
-            background: #061026;
-            border: 1px solid var(--border-blue);
-            border-radius: 10px;
-            padding: 0 10px;
+        /* Dedicated Full-Page Modals for Register, Login, Deposit, Withdraw */
+        .modal-overlay {
+            align-items: stretch !important;
+            justify-content: center !important;
+            background: #061026 !important;
         }
-
-        .etb-prefix {
-            font-size: 12px;
-            font-weight: 900;
-            color: #00e5ff;
-            margin-right: 8px;
-        }
-
-        .amount-input-box input, .input-field input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: #fff;
-            padding: 10px 4px;
-            font-size: 13px;
-            font-weight: 800;
-            outline: none;
-        }
-
-        .preset-amounts-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-
-        .amt-btn {
-            background: #07132c;
-            border: 1px solid var(--border-blue);
-            color: #fff;
-            border-radius: 8px;
-            padding: 8px 4px;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .amt-btn.active { background: #2979ff; border-color: #00e5ff; }
-
-        .transfer-amount-banner {
-            background: #071635;
-            border: 1px solid var(--border-blue);
-            border-radius: 12px;
-            padding: 12px;
-            text-align: center;
-            font-size: 24px;
-            font-weight: 900;
-            color: #00e676;
-        }
-
-        .agent-details-card {
-            background: #071635;
-            border: 1px solid var(--border-blue);
-            border-radius: 12px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .agent-phone-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 16px;
-            font-weight: 900;
-            color: #00e5ff;
-        }
-
-        .agent-divider {
-            height: 1px;
-            background: rgba(255, 255, 255, 0.08);
-            margin: 4px 0;
-        }
-
-        .agent-name-lbl { font-size: 10.5px; color: var(--text-sub); }
-        .agent-name-val { font-size: 13px; font-weight: 900; }
-
-        .warning-box {
-            background: rgba(255, 183, 3, 0.12);
-            border: 1px solid rgba(255, 183, 3, 0.45);
-            color: #ffe082;
-            border-radius: 10px;
-            padding: 10px;
-            font-size: 11.5px;
-            font-weight: 800;
-        }
-
-        .sms-textarea {
-            width: 100%;
-            background: #061026;
-            border: 1px solid var(--border-blue);
-            border-radius: 10px;
-            padding: 10px;
-            color: #fff;
-            font-size: 12px;
-            font-weight: 700;
-            resize: vertical;
-            outline: none;
-        }
-
-        .helper-note { font-size: 11px; color: var(--text-sub); }
-        .pending-box { text-align: center; display: flex; flex-direction: column; gap: 10px; }
-        .spinner-ring { font-size: 28px; color: #00e5ff; }
-
-        .pending-summary {
-            background: #07132c;
-            border: 1px solid var(--border-blue);
-            border-radius: 12px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            font-size: 12px;
-        }
-
-        .pending-summary > div { display: flex; justify-content: space-between; }
-        .status-pending-badge { color: #ffb703; }
-        .auth-title { font-size: 18px; font-weight: 900; }
-        .auth-subtitle { font-size: 11.5px; color: var(--text-sub); }
-        .auth-switch { text-align: center; font-size: 12px; color: var(--text-sub); }
-        .auth-switch span { color: #00e5ff; font-weight: 900; cursor: pointer; }
-        .step-row { display: flex; align-items: center; gap: 8px; }
-
-        .step-bar {
-            flex: 1;
-            height: 5px;
-            background: rgba(255, 255, 255, 0.14);
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .step-fill { width: 50%; height: 100%; background: #00e5ff; }
-        .step-txt { font-size: 11px; font-weight: 800; color: #00e5ff; }
-
-        .toast {
-            position: fixed;
-            top: 74px;
-            left: 50%;
-            transform: translateX(-50%);
-            max-width: 400px;
-            width: calc(100% - 24px);
-            background: #102554;
-            border: 1px solid #00e5ff;
-            color: #fff;
-            padding: 11px 14px;
-            border-radius: 11px;
-            font-size: 12px;
-            font-weight: 800;
-            text-align: center;
-            z-index: 999;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+        .bottom-sheet, .auth-sheet {
+            width: 100% !important;
+            max-width: 440px !important;
+            min-height: 100vh !important;
+            max-height: 100vh !important;
+            border-radius: 0 !important;
+            padding: 20px 16px 34px !important;
+            overflow-y: auto !important;
         }
     </style>
 </head>
 <body>
-
 
     <!-- TOP HEADER WITH ROYAL BLUE 3D LOGO -->
     <header class="top-header">
@@ -941,7 +157,7 @@
             <div class="section-header" style="margin-top: 26px;">
                 <h3>ALL GAMES</h3>
                 <div class="section-controls">
-                    <span class="badge-count" id="extraGamesCountBadge">24 GAMES</span>
+                    <span class="badge-count" id="extraGamesCountBadge">36 GAMES</span>
                 </div>
             </div>
 
@@ -1019,7 +235,7 @@
                 </div>
 
                 <div id="promoInputArea" class="promo-input-box hidden">
-                    <input type="text" id="promoCodeField" placeholder="Enter promo code (e.g. EDIL25)">
+                    <input type="text" id="promoCodeField" placeholder="Enter promo code (e.g. EDIL50)">
                     <button type="button" onclick="redeemPromoCode()">Apply</button>
                 </div>
 
@@ -1120,7 +336,7 @@
         </button>
     </nav>
 
-    <!-- ==================== AUTH MODAL (REGISTER / LOGIN) ==================== -->
+    <!-- ==================== AUTH MODAL (DEDICATED FULL-PAGE REGISTER / LOGIN) ==================== -->
     <div class="modal-overlay hidden" id="authModal">
         <div class="bottom-sheet auth-sheet">
             <div class="sheet-handle"></div>
@@ -1159,17 +375,17 @@
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል</label>
+                    <label>የይለፍ ቃል (8 ዲጂት)</label>
                     <div class="input-field">
-                        <input type="password" id="regPass" placeholder="ቢያንስ 4 ፊደላት" minlength="4" required>
+                        <input type="password" id="regPass" placeholder="8 ዲጂት የይለፍ ቃል" maxlength="8" minlength="8" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('regPass')"></i>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል ያረጋግጡ</label>
+                    <label>የይለፍ ቃል ያረጋግጡ (8 ዲጂት)</label>
                     <div class="input-field">
-                        <input type="password" id="regPassConfirm" placeholder="የይለፍ ቃልዎን ይድገሙ" minlength="4" required>
+                        <input type="password" id="regPassConfirm" placeholder="8 ዲጂት የይለፍ ቃልዎን ይድገሙ" maxlength="8" minlength="8" required>
                     </div>
                 </div>
 
@@ -1191,9 +407,9 @@
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል</label>
+                    <label>የይለፍ ቃል (8 ዲጂት)</label>
                     <div class="input-field">
-                        <input type="password" id="loginPass" placeholder="የይለፍ ቃል ያስገቡ" required>
+                        <input type="password" id="loginPass" placeholder="8 ዲጂት የይለፍ ቃል ያስገቡ" maxlength="8" minlength="8" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('loginPass')"></i>
                     </div>
                 </div>
@@ -1205,12 +421,12 @@
         </div>
     </div>
 
-    <!-- ==================== DEPOSIT & WITHDRAW MODAL ==================== -->
+    <!-- ==================== DEPOSIT & WITHDRAW MODAL (DEDICATED FULL-PAGE) ==================== -->
     <div class="modal-overlay hidden" id="depositModal">
         <div class="bottom-sheet">
             <div class="sheet-handle"></div>
 
-            <!-- STEP 1: AMOUNT SELECTION ONLY -->
+            <!-- STEP 1: AMOUNT SELECTION -->
             <div id="depositStep1">
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
@@ -1233,19 +449,19 @@
                         </div>
                     </div>
 
-                    <!-- DEPOSIT PANEL (AMOUNT + PRESETS + NEXT BUTTON ONLY) -->
+                    <!-- DEPOSIT PANEL -->
                     <div id="depositPanel" class="tx-step-stack">
                         <div class="form-group">
-                            <label class="field-label" for="depositAmountInput">መጠን (ብር) - Minimum 500 ETB</label>
+                            <label class="field-label" for="depositAmountInput">መጠን (ብር) - ከ 500 ETB በላይ</label>
                             <div class="amount-input-box">
                                 <span class="etb-prefix">ETB</span>
-                                <input type="number" id="depositAmountInput" placeholder="500.00" min="500" value="500">
+                                <input type="number" id="depositAmountInput" placeholder="1000.00" min="501" value="1000">
                             </div>
                         </div>
 
                         <div class="preset-amounts-grid">
-                            <button type="button" class="amt-btn active" onclick="selectAmount(500, this)">500</button>
-                            <button type="button" class="amt-btn" onclick="selectAmount(1000, this)">1,000</button>
+                            <button type="button" class="amt-btn" onclick="selectAmount(600, this)">600</button>
+                            <button type="button" class="amt-btn active" onclick="selectAmount(1000, this)">1,000</button>
                             <button type="button" class="amt-btn" onclick="selectAmount(1500, this)">1,500</button>
                             <button type="button" class="amt-btn" onclick="selectAmount(2000, this)">2,000</button>
                             <button type="button" class="amt-btn" onclick="selectAmount(3000, this)">3,000</button>
@@ -1276,7 +492,7 @@
                 </div>
             </div>
 
-            <!-- STEP 2: COMPLETE TRANSFER (MAIN TRANSACTION INPUT HERE) -->
+            <!-- STEP 2: COMPLETE TRANSFER -->
             <div id="depositStep2" class="hidden">
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
@@ -1285,7 +501,7 @@
                     </div>
 
                     <div class="transfer-amount-banner">
-                        <span id="confirmAmountDisplay">500</span>
+                        <span id="confirmAmountDisplay">1,000</span>
                         <small>ETB</small>
                     </div>
 
@@ -1301,7 +517,7 @@
                     </div>
 
                     <div class="warning-box">
-                        አስፈላጊ: በትክክል <span id="warnAmountDisplay">500</span> ብር ማስተላለፍዎን ያረጋግጡ:: የማይመሳሰሉ መጠኖች ሊረጋገጡ አይችሉም::
+                        አስፈላጊ: በትክክል <span id="warnAmountDisplay">1,000</span> ብር ማስተላለፍዎን ያረጋግጡ:: የማይመሳሰሉ መጠኖች ሊረጋገጡ አይችሉም::
                     </div>
 
                     <div class="form-group">
@@ -1315,20 +531,20 @@
                 </div>
             </div>
 
-            <!-- STEP 3: PENDING AGENT CONFIRMATION -->
+            <!-- STEP 3: CONFIRMATION SUMMARY -->
             <div id="pendingConfirmationStep" class="hidden">
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
-                        <h2>Transaction Pending</h2>
+                        <h2>Transaction Status</h2>
                         <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="pending-box">
                         <div class="spinner-ring">
-                            <i class="fa-solid fa-hourglass-half"></i>
+                            <i class="fa-solid fa-circle-check"></i>
                         </div>
-                        <h3 id="pendingTitle">Please wait until the agent confirms your transaction.</h3>
-                        <p id="pendingSubtext">Your request has been received and is waiting for agent verification. Your balance will be updated once confirmed.</p>
+                        <h3 id="pendingTitle">Confirmed</h3>
+                        <p id="pendingSubtext">Your balance has been updated.</p>
                         <div class="pending-summary">
                             <div>
                                 <span>Transaction Type:</span>
@@ -1336,11 +552,11 @@
                             </div>
                             <div>
                                 <span>Amount:</span>
-                                <strong id="pendingAmountVal">500 ETB</strong>
+                                <strong id="pendingAmountVal">1,000 ETB</strong>
                             </div>
                             <div>
                                 <span>Status:</span>
-                                <strong class="status-pending-badge">Waiting Agent Confirm</strong>
+                                <strong class="status-pending-badge">Completed</strong>
                             </div>
                         </div>
                         <button type="button" class="primary-emerald-btn" onclick="closeDepositModal()">OK</button>
@@ -1354,57 +570,55 @@
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="toast hidden"></div>
 
-    
-
-
     <script>
         /* =========================================================================
-           1. ALL 36 GAMES CATALOG (12 Featured + 24 All Games = 36 Playable Games)
+           1. ALL 36 GAMES (EXACT LOWERCASE FOLDER PATHS INCLUDING plinko & roulette)
            ========================================================================= */
-        const ALL_36_GAMES = [
+        const GAMES_CATALOG = [
             // 12 Featured Games
-            { id: "g1", title: "Aviator", folder: "aviator", img: "game1.jpg", provider: "Spribe", cat: "Crash", featured: true, c1: "#b71c1c", c2: "#ff6d00" },
-            { id: "g2", title: "Keno", folder: "keno", img: "game2.jpg", provider: "Edil Originals", cat: "Casual", featured: true, c1: "#0d47a1", c2: "#00e5ff" },
-            { id: "g3", title: "Bingo", folder: "bingo", img: "game3.jpg", provider: "Edil Originals", cat: "Casual", featured: true, c1: "#00695c", c2: "#00e676" },
-            { id: "g4", title: "Roulette 1", folder: "roulette 1", img: "game4.jpg", provider: "Evolution", cat: "Card", featured: true, c1: "#880e4f", c2: "#ffb703" },
-            { id: "g5", title: "MegaBlock", folder: "megablock", img: "game5.jpg", provider: "Turbo", cat: "Casual", featured: true, c1: "#4a148c", c2: "#e040fb" },
-            { id: "g6", title: "Aviamasters", folder: "aviamaster", img: "game6.jpg", provider: "BGaming", cat: "Crash", featured: true, c1: "#01579b", c2: "#00b0ff" },
-            { id: "g7", title: "Aviator Crash", folder: "aviatorcrach", img: "game7.jpg", provider: "Spribe", cat: "Crash", featured: true, c1: "#bf360c", c2: "#ff9100" },
-            { id: "g8", title: "Hamster", folder: "hamster", img: "game8.jpg", provider: "Turbo", cat: "Casual", featured: true, c1: "#f57f17", c2: "#ffea00" },
-            { id: "g9", title: "Mines JS", folder: "mines js", img: "game9.jpg", provider: "Spribe", cat: "Casual", featured: true, c1: "#004d40", c2: "#1de9b6" },
-            { id: "g10", title: "Pengu", folder: "pengu", img: "game10.jpg", provider: "BGaming", cat: "Casual", featured: true, c1: "#1565c0", c2: "#80d8ff" },
-            { id: "g11", title: "Twist", folder: "twist", img: "game11.jpg", provider: "Turbo", cat: "Casual", featured: true, c1: "#ad1457", c2: "#ff80ab" },
-            { id: "g12", title: "Wheel", folder: "wheel", img: "game12.jpg", provider: "Evolution", cat: "Casual", featured: true, c1: "#6a1b9a", c2: "#ffd740" },
+            { id: "g1", title: "Aviator", folder: "aviator", img: "game1.jpg", provider: "Spribe", cat: "Crash", featured: true },
+            { id: "g2", title: "Keno", folder: "keno", img: "game2.jpg", provider: "Edil Originals", cat: "Casual", featured: true },
+            { id: "g3", title: "Bingo", folder: "bingo", img: "game3.jpg", provider: "Edil Originals", cat: "Casual", featured: true },
+            { id: "g4", title: "Roulette 1", folder: "roulette 1", img: "game4.jpg", provider: "Evolution", cat: "Card", featured: true },
+            { id: "g5", title: "MegaBlock", folder: "megablock", img: "game5.jpg", provider: "Turbo", cat: "Casual", featured: true },
+            { id: "g6", title: "Aviamasters", folder: "aviamaster", img: "game6.jpg", provider: "BGaming", cat: "Crash", featured: true },
+            { id: "g7", title: "Aviator Crash", folder: "aviatorcrach", img: "game7.jpg", provider: "Spribe", cat: "Crash", featured: true },
+            { id: "g8", title: "Hamster", folder: "hamster", img: "game8.jpg", provider: "Turbo", cat: "Casual", featured: true },
+            { id: "g9", title: "Mines JS", folder: "mines js", img: "game9.jpg", provider: "Spribe", cat: "Casual", featured: true },
+            { id: "g10", title: "Pengu", folder: "pengu", img: "game10.jpg", provider: "BGaming", cat: "Casual", featured: true },
+            { id: "g11", title: "Twist", folder: "twist", img: "game11.jpg", provider: "Turbo", cat: "Casual", featured: true },
+            { id: "g12", title: "Wheel", folder: "wheel", img: "game12.jpg", provider: "Evolution", cat: "Casual", featured: true },
 
             // 24 All Games
-            { id: "g13", title: "Cards", folder: "cards", img: "game13.jpg", provider: "Evolution", cat: "Card", featured: false, c1: "#1b5e20", c2: "#69f0ae" },
-            { id: "g14", title: "Fish Road", folder: "fishroad", img: "game14.jpg", provider: "Turbo", cat: "Casual", featured: false, c1: "#006064", c2: "#18ffff" },
-            { id: "g15", title: "Mines", folder: "mines", img: "game15.jpg", provider: "Spribe", cat: "Casual", featured: false, c1: "#283593", c2: "#8c9eff" },
-            { id: "g16", title: "Penalty", folder: "penalty", img: "game16.jpg", provider: "Turbo", cat: "Casual", featured: false, c1: "#2e7d32", c2: "#b9f6ca" },
-            { id: "g17", title: "Chicken Road", folder: "chickenroad", img: "game17.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#e65100", c2: "#ffd180" },
-            { id: "g18", title: "Bingo 1", folder: "bingo 1", img: "game18.jpg", provider: "Edil Originals", cat: "Casual", featured: false, c1: "#00796b", c2: "#a7ffeb" },
-            { id: "g19", title: "Cards 2", folder: "cards2", img: "game19.jpg", provider: "Evolution", cat: "Card", featured: false, c1: "#7b1fa2", c2: "#ea80fc" },
-            { id: "g20", title: "Car Game", folder: "cargame", img: "game20.jpg", provider: "BGaming", cat: "Crash", featured: false, c1: "#c62828", c2: "#ff8a80" },
-            { id: "g21", title: "Chicken 2", folder: "chicken2", img: "game21.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#d84315", c2: "#ffcc80" },
-            { id: "g22", title: "Chicken 3", folder: "chicken3", img: "game22.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#f9a825", c2: "#ffff8d" },
-            { id: "g23", title: "Chicken 4", folder: "chicken4", img: "game23.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#00838f", c2: "#84ffff" },
-            { id: "g24", title: "Chicken 5", folder: "chicken5", img: "game24.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#1976d2", c2: "#82b1ff" },
-            { id: "g25", title: "Chicken 6", folder: "chicken6", img: "game25.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#8e24aa", c2: "#f8bbd0" },
-            { id: "g26", title: "Chicken 7", folder: "chicken7", img: "game26.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#ad1457", c2: "#ff8a80" },
-            { id: "g27", title: "Chicken 8", folder: "chicken8", img: "game27.jpg", provider: "Edil Originals", cat: "Crash", featured: false, c1: "#558b2f", c2: "#ccff90" },
-            { id: "g28", title: "Double", folder: "double", img: "game28.jpg", provider: "Spribe", cat: "Crash", featured: false, c1: "#b71c1c", c2: "#ff5252" },
-            { id: "g29", title: "Helo", folder: "helo", img: "game29.jpg", provider: "BGaming", cat: "Crash", featured: false, c1: "#0277bd", c2: "#40c4ff" },
-            { id: "g30", title: "Hit Slot", folder: "hitslot", img: "game30.jpg", provider: "BGaming", cat: "Casual", featured: false, c1: "#ff8f00", c2: "#ffe57f" },
-            { id: "g31", title: "Jumper", folder: "jumper", img: "game31.jpg", provider: "Turbo", cat: "Crash", featured: false, c1: "#3949ab", c2: "#8c9eff" },
-            { id: "g32", title: "Mine Slot", folder: "mineslot", img: "game32.jpg", provider: "Turbo", cat: "Casual", featured: false, c1: "#0097a7", c2: "#84ffff" },
-            { id: "g33", title: "Multi Hot", folder: "multihot", img: "game33.jpg", provider: "BGaming", cat: "Casual", featured: false, c1: "#c2185b", c2: "#ff80ab" },
-            { id: "g34", title: "Multiplier", folder: "multiplier", img: "game34.jpg", provider: "Spribe", cat: "Crash", featured: false, c1: "#5e35b1", c2: "#b388ff" },
-            { id: "g35", title: "Plinko", folder: "plinko", img: "game35.jpg", provider: "Spribe", cat: "Casual", featured: false, c1: "#2e7d32", c2: "#69f0ae" },
-            { id: "g36", title: "Roulette 2", folder: "roulette2", img: "game36.jpg", provider: "Evolution", cat: "Card", featured: false, c1: "#880e4f", c2: "#ffd740" }
+            { id: "g13", title: "Cards", folder: "cards", img: "game13.jpg", provider: "Evolution", cat: "Card", featured: false },
+            { id: "g14", title: "Fish Road", folder: "fishroad", img: "game14.jpg", provider: "Turbo", cat: "Casual", featured: false },
+            { id: "g15", title: "Mines", folder: "mines", img: "game15.jpg", provider: "Spribe", cat: "Casual", featured: false },
+            { id: "g16", title: "Penalty", folder: "penalty", img: "game16.jpg", provider: "Turbo", cat: "Casual", featured: false },
+            { id: "g17", title: "Chicken Road", folder: "chickenroad", img: "game17.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g18", title: "Bingo 1", folder: "bingo 1", img: "game18.jpg", provider: "Edil Originals", cat: "Casual", featured: false },
+            { id: "g19", title: "Cards 2", folder: "cards2", img: "game19.jpg", provider: "Evolution", cat: "Card", featured: false },
+            { id: "g20", title: "Car Game", folder: "cargame", img: "game20.jpg", provider: "BGaming", cat: "Crash", featured: false },
+            { id: "g21", title: "Chicken 2", folder: "chicken2", img: "game21.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g22", title: "Chicken 3", folder: "chicken3", img: "game22.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g23", title: "Chicken 4", folder: "chicken4", img: "game23.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g24", title: "Chicken 5", folder: "chicken5", img: "game24.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g25", title: "Chicken 6", folder: "chicken6", img: "game25.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g26", title: "Chicken 7", folder: "chicken7", img: "game26.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g27", title: "Chicken 8", folder: "chicken8", img: "game27.jpg", provider: "Edil Originals", cat: "Crash", featured: false },
+            { id: "g28", title: "Double", folder: "double", img: "game28.jpg", provider: "Spribe", cat: "Crash", featured: false },
+            { id: "g29", title: "Helo", folder: "helo", img: "game29.jpg", provider: "BGaming", cat: "Crash", featured: false },
+            { id: "g30", title: "Hit Slot", folder: "hitslot", img: "game30.jpg", provider: "BGaming", cat: "Casual", featured: false },
+            { id: "g31", title: "Jumper", folder: "jumper", img: "game31.jpg", provider: "Turbo", cat: "Crash", featured: false },
+            { id: "g32", title: "Mine Slot", folder: "mineslot", img: "game32.jpg", provider: "Turbo", cat: "Casual", featured: false },
+            { id: "g33", title: "Multi Hot", folder: "multihot", img: "game33.jpg", provider: "BGaming", cat: "Casual", featured: false },
+            { id: "g34", title: "Multiplier", folder: "multiplier", img: "game34.jpg", provider: "Spribe", cat: "Crash", featured: false },
+            { id: "g35", title: "Plinko", folder: "plinko", img: "game35.jpg", provider: "Spribe", cat: "Casual", featured: false },
+            { id: "g36", title: "Roulette 2", folder: "roulette2", img: "game36.jpg", provider: "Evolution", cat: "Card", featured: false }
         ];
 
         const REGISTRATION_BONUS_ETB = 50;
-        const MIN_TRANSACTION_ETB = 500;
+        const MIN_DEPOSIT_ETB = 500;
+        const MIN_WITHDRAW_ETB = 500;
         const MIN_WITHDRAW_MULTIPLIER = 10;  // 10x
         const MAX_WITHDRAW_MULTIPLIER = 100; // 100x
         const AGENT_RECEIVER_PHONE = "0997791266";
@@ -1412,23 +626,23 @@
         const GLOBAL_USED_TX_KEY = "edil_bit_global_used_tx_v1";
         const GLOBAL_USED_SMS_KEY = "edil_bit_global_used_sms_v1";
 
-        function readJsonStorage(key, fallback) {
+        function readStorageJson(key, fallback) {
             try {
-                const parsed = JSON.parse(localStorage.getItem(key));
-                return parsed ?? fallback;
+                const val = JSON.parse(localStorage.getItem(key));
+                return val ?? fallback;
             } catch (e) {
                 return fallback;
             }
         }
 
         function getGlobalUsedTx() {
-            const list = readJsonStorage(GLOBAL_USED_TX_KEY, []);
-            return Array.isArray(list) ? list : [];
+            const arr = readStorageJson(GLOBAL_USED_TX_KEY, []);
+            return Array.isArray(arr) ? arr : [];
         }
 
         function getGlobalUsedSms() {
-            const list = readJsonStorage(GLOBAL_USED_SMS_KEY, []);
-            return Array.isArray(list) ? list : [];
+            const arr = readStorageJson(GLOBAL_USED_SMS_KEY, []);
+            return Array.isArray(arr) ? arr : [];
         }
 
         function lockTxAndSmsPermanently(txIds, normalizedSms) {
@@ -1454,10 +668,11 @@
             appState.usedSmsList = finalSms;
         }
 
-        let appState = readJsonStorage("edil_bit_full_state_v1", {
+        let appState = readStorageJson("edil_bit_full_state_v1", {
             loggedIn: false,
             user: null,
             balance: 0,
+            hasDeposited: false,
             totalPlayedVolume: 0,
             registeredUsers: [],
             usedTransactions: [],
@@ -1473,64 +688,68 @@
         appState.usedSmsList = Array.from(new Set([...appState.usedSmsList, ...getGlobalUsedSms()]));
 
         let currentSlide = 0;
-        let selectedDepositAmount = 500;
-        let currentDwMode = "deposit";
+        let selectedDepositAmount = 1000;
         let isConfirmingDeposit = false;
         let toastTimer = null;
 
-        function buildGameThumbFallback(game, index) {
-            const title = String(game.title || "Game").replace(/[<>&"]/g, "");
-            const prov = String(game.provider || "Edil Bit").replace(/[<>&"]/g, "");
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 240 150"><defs><linearGradient id="gt${index}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${game.c1}"/><stop offset="100%" stop-color="#07132c"/></linearGradient></defs><rect width="240" height="150" rx="12" fill="url(#gt${index})"/><circle cx="192" cy="44" r="24" fill="${game.c2}" opacity="0.25"/><polygon points="185,34 203,44 185,54" fill="${game.c2}"/><text x="14" y="76" fill="#ffffff" font-family="Arial,sans-serif" font-size="20" font-weight="bold">${title}</text><text x="14" y="104" fill="${game.c2}" font-family="Arial,sans-serif" font-size="12" font-weight="bold">${prov}</text></svg>`;
-            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-        }
-
-        function syncBalanceToGameStorage(bal) {
-            const formatted = Number(bal || 0).toFixed(2);
-            const numeric = Number(formatted);
+        /* =========================================================================
+           2. SYNC 50 ETB & DEPOSIT BALANCE TO EVERY GAME STORAGE KEY
+           ========================================================================= */
+        function syncBalanceEverywhere(bal) {
+            const num = Number(bal || 0);
+            const fixed = num.toFixed(2);
+            const keys = [
+                "balance",
+                "userBalance",
+                "walletBalance",
+                "edil_balance",
+                "edilbit_balance",
+                "aviator_balance",
+                "plinko_balance",
+                "roulette_balance",
+                "keno_balance",
+                "bingo_balance",
+                "mines_balance",
+                "game_balance",
+                "playerBalance",
+                "credit",
+                "coins",
+                "money"
+            ];
             try {
-                localStorage.setItem("balance", formatted);
-                localStorage.setItem("userBalance", formatted);
-                localStorage.setItem("walletBalance", formatted);
-                localStorage.setItem("edil_balance", formatted);
-                localStorage.setItem("aviator_balance", formatted);
-                localStorage.setItem("game_balance", formatted);
-                ALL_36_GAMES.forEach(g => {
-                    localStorage.setItem("balance_" + g.folder, formatted);
+                keys.forEach(k => localStorage.setItem(k, fixed));
+                GAMES_CATALOG.forEach(g => {
+                    const clean = g.folder.replace(/\s+/g, "");
+                    localStorage.setItem("balance_" + g.folder, fixed);
+                    localStorage.setItem("balance_" + clean, fixed);
+                    localStorage.setItem(clean + "_balance", fixed);
                 });
+                sessionStorage.setItem("balance", fixed);
+                sessionStorage.setItem("userBalance", fixed);
+                sessionStorage.setItem("walletBalance", fixed);
             } catch (e) {}
-            window.EDIL_BIT_BALANCE = numeric;
+            window.EDIL_BIT_BALANCE = num;
         }
 
-        /* Shared Wallet API for all 36 games */
         window.EdilBitWallet = {
             getBalance: function () {
                 return Number(appState.balance || 0);
             },
-            recordBetOrPlay: function (etbAmount, gameName) {
-                const amt = Math.max(0, Number(etbAmount || 0));
-                if (amt <= 0) return { ok: false };
-                appState.totalPlayedVolume = Number((Number(appState.totalPlayedVolume || 0) + amt).toFixed(2));
-                saveState();
-                return { ok: true, totalPlayedVolume: appState.totalPlayedVolume, game: gameName || "Game" };
-            },
-            placeBet: function (etbAmount, gameName) {
+            placeBet: function (etbAmount) {
                 const bet = Number(etbAmount || 0);
-                if (bet <= 0) return { ok: false, reason: "Invalid bet" };
-                if (Number(appState.balance || 0) < bet) {
-                    return { ok: false, reason: "Insufficient balance" };
+                if (bet <= 0 || Number(appState.balance || 0) < bet) {
+                    return { ok: false, balance: appState.balance };
                 }
                 appState.balance = Number((Number(appState.balance || 0) - bet).toFixed(2));
                 appState.totalPlayedVolume = Number((Number(appState.totalPlayedVolume || 0) + bet).toFixed(2));
                 saveState();
-                return { ok: true, balance: appState.balance, totalPlayedVolume: appState.totalPlayedVolume };
+                return { ok: true, balance: appState.balance };
             },
-            addWin: function (winAmount, gameName) {
+            addWin: function (winAmount) {
                 const win = Number(winAmount || 0);
                 if (win <= 0) return { ok: false, balance: appState.balance };
                 appState.balance = Number((Number(appState.balance || 0) + win).toFixed(2));
                 saveState();
-                showToast(`+${win.toFixed(2)} ETB from ${gameName || "Game"}!`);
                 return { ok: true, balance: appState.balance };
             }
         };
@@ -1543,6 +762,7 @@
                         ...appState.registeredUsers[idx],
                         name: appState.user.name,
                         balance: Number(appState.balance || 0),
+                        hasDeposited: Boolean(appState.hasDeposited),
                         totalPlayedVolume: Number(appState.totalPlayedVolume || 0)
                     };
                 }
@@ -1579,7 +799,7 @@
 
             document.getElementById("invitedCount").textContent = String(appState.invitedCount || 0);
             document.getElementById("inviteEarnings").textContent = `${Number(appState.inviteEarnings || 0).toFixed(2)} ETB`;
-            syncBalanceToGameStorage(balNum);
+            syncBalanceEverywhere(balNum);
         }
 
         function showToast(message) {
@@ -1587,10 +807,12 @@
             toast.textContent = message;
             toast.classList.remove("hidden");
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => toast.classList.add("hidden"), 3600);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 4000);
         }
 
         function switchTab(tabName) {
+            closeAuthModal();
+            closeDepositModal();
             document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
             const target = document.getElementById(`view-${tabName}`);
             if (target) target.classList.add("active");
@@ -1609,9 +831,53 @@
         }
 
         /* =========================================================================
-           2. AUTHENTICATION: 8-DIGIT PASSWORD, NO DUPLICATE PHONE REGISTRATION
+           3. ORIGINAL BANNER PHOTOS & SLIDER RESTORATION
+           ========================================================================= */
+        function initOriginalBanners() {
+            const bannerPhotos = ["banner1.jpg", "banner2.jpg", "banner3.jpg", "banner4.jpg"];
+            const fallbackFiles = ["game1.jpg", "game2.jpg", "game3.jpg", "game4.jpg"];
+
+            bannerPhotos.forEach((src, idx) => {
+                const canvas = document.getElementById(`bannerCanvas${idx}`);
+                if (!canvas) return;
+                const ctx = canvas.getContext("2d");
+
+                const drawBannerImage = (imgObj) => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+                };
+
+                const img = new Image();
+                img.onload = () => drawBannerImage(img);
+                img.onerror = () => {
+                    const fb = new Image();
+                    fb.onload = () => drawBannerImage(fb);
+                    fb.src = fallbackFiles[idx];
+                };
+                img.src = src;
+            });
+
+            setInterval(() => {
+                const next = (currentSlide + 1) % 4;
+                goToSlide(next);
+            }, 4500);
+        }
+
+        function goToSlide(idx) {
+            const wrapper = document.getElementById("bannerSlides");
+            const dots = document.querySelectorAll("#bannerDots .dot");
+            currentSlide = idx;
+            if (wrapper) {
+                wrapper.scrollTo({ left: idx * wrapper.clientWidth, behavior: "smooth" });
+            }
+            dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+        }
+
+        /* =========================================================================
+           4. AUTHENTICATION: DEDICATED PAGES, 8-DIGIT PASSWORD, NO DUPLICATE PHONE
            ========================================================================= */
         function openAuthModal(mode = "register") {
+            closeDepositModal();
             document.getElementById("authModal").classList.remove("hidden");
             switchAuthMode(mode);
         }
@@ -1654,16 +920,14 @@
                 return;
             }
 
-            // Prevent re-registering an already registered phone number -> must Login instead
-            const existingUser = appState.registeredUsers.find(u => u.phone === phone);
-            if (existingUser) {
+            const existing = appState.registeredUsers.find(u => u.phone === phone);
+            if (existing) {
                 showToast("ይህ ስልክ ቁጥር ቀደም ሲል ተመዝግቧል። እባክዎ Login ብለው ይግቡ::");
                 switchAuthMode("login");
                 document.getElementById("loginPhone").value = phone;
                 return;
             }
 
-            // Both password and confirm password must be exactly 8 digits
             if (!/^\d{8}$/.test(pass)) {
                 showToast("የይለፍ ቃል በትክክል 8 ዲጂት (ቁጥር ብቻ) መሆን አለበት::");
                 return;
@@ -1682,6 +946,7 @@
                 phone: phone,
                 password: pass,
                 balance: REGISTRATION_BONUS_ETB,
+                hasDeposited: false,
                 totalPlayedVolume: 0
             };
 
@@ -1689,12 +954,13 @@
             appState.loggedIn = true;
             appState.user = { name: name, phone: phone };
             appState.balance = REGISTRATION_BONUS_ETB;
+            appState.hasDeposited = false;
             appState.totalPlayedVolume = 0;
 
             saveState();
             closeAuthModal();
             document.getElementById("registerForm").reset();
-            showToast("እንኳን ደህና መጡ! 50 ብር የመመዝገቢያ ቦነስ ተሰጥቶዎታል (36 ጨዋታዎች ክፍት ናቸው)።");
+            showToast("እንኳን ደህና መጡ! 50 ብር የመመዝገቢያ ቦነስ በባላንስዎ ተመዝግቧል።");
         }
 
         function handleLogin(event) {
@@ -1724,6 +990,7 @@
             appState.loggedIn = true;
             appState.user = { name: user.name, phone: user.phone };
             appState.balance = Number(user.balance || 0);
+            appState.hasDeposited = Boolean(user.hasDeposited);
             appState.totalPlayedVolume = Number(user.totalPlayedVolume || 0);
             saveState();
             closeAuthModal();
@@ -1741,9 +1008,10 @@
         }
 
         /* =========================================================================
-           3. DEPOSIT & WITHDRAW (SINGLE-USE TX/SMS + 10x–100x WITHDRAW RULE)
+           5. DEPOSIT (> 500 ETB) & WITHDRAW (ENGLISH DEPOSIT-FIRST MESSAGE)
            ========================================================================= */
         function openDepositModal(mode = "deposit") {
+            closeAuthModal();
             document.getElementById("depositModal").classList.remove("hidden");
             document.getElementById("depositStep1").classList.remove("hidden");
             document.getElementById("depositStep2").classList.add("hidden");
@@ -1757,7 +1025,6 @@
         }
 
         function setDwTab(mode) {
-            currentDwMode = mode;
             const isDep = mode === "deposit";
             document.getElementById("depModalTitle").textContent = isDep ? "Deposit" : "Withdraw";
             document.getElementById("tabDepositBtn").classList.toggle("active", isDep);
@@ -1782,8 +1049,8 @@
             }
 
             const amt = parseFloat(document.getElementById("depositAmountInput").value);
-            if (isNaN(amt) || amt < MIN_TRANSACTION_ETB) {
-                showToast("ዝቅተኛው ዲፖዚት 500 ብር ነው::");
+            if (isNaN(amt) || amt <= MIN_DEPOSIT_ETB) {
+                showToast("ዲፖዚት የሚቻለው ከ 500 ብር በላይ ብቻ ነው (ለምሳሌ 501 ወይም 1000 ብር):: ");
                 return;
             }
 
@@ -1853,8 +1120,8 @@
                 }
 
                 const amt = Number(selectedDepositAmount || 0);
-                if (isNaN(amt) || amt < MIN_TRANSACTION_ETB) {
-                    showToast("ዝቅተኛው ዲፖዚት 500 ብር ነው::");
+                if (isNaN(amt) || amt <= MIN_DEPOSIT_ETB) {
+                    showToast("ዲፖዚት የሚቻለው ከ 500 ብር በላይ ብቻ ነው::");
                     return;
                 }
 
@@ -1864,7 +1131,6 @@
                     return;
                 }
 
-                // Verify receiver phone number (0997791266)
                 const phones = rawSms.match(/(?:\+?251|0)9[0-9*]{8}/g) || [];
                 const matchedAgent = phones.some(p => isValidAgentReceiver(p));
                 const foreignPhone = phones.find(p => !isValidAgentReceiver(p));
@@ -1873,7 +1139,6 @@
                     return;
                 }
 
-                // Verify transferred ETB amount if stated in SMS
                 const amtMatch = rawSms.match(/(?:transferred|paid|sent)\s+(?:ETB\s*)?([0-9,]+(?:\.\d{1,2})?)\s*(?:ETB)?/i);
                 if (amtMatch && amtMatch[1]) {
                     const smsAmt = parseFloat(amtMatch[1].replace(/,/g, ""));
@@ -1883,7 +1148,6 @@
                     }
                 }
 
-                // Extract Transaction ID(s)
                 const txIds = extractTransactionIds(rawSms);
                 if (txIds.length === 0) {
                     showToast("ትክክለኛ Transaction ID አልተገኘም! እባክዎ ትክክለኛውን ትራንዛክሽን ወይም ሜሴጅ ያስገቡ::");
@@ -1894,23 +1158,21 @@
                 const usedSmsAll = Array.from(new Set([...getGlobalUsedSms(), ...(appState.usedSmsList || [])]));
                 const usedTxAll = Array.from(new Set([...getGlobalUsedTx(), ...(appState.usedTransactions || [])]));
 
-                // Reject if SMS was already used
                 if (usedSmsAll.includes(normalizedSms)) {
                     showToast("ይህ ሜሴጅ ቀደም ሲል ጥቅም ላይ ውሏል! አንድ ሜሴጅ አንዴ ብቻ ነው የሚሰራው::");
                     return;
                 }
 
-                // Reject if any Transaction ID was already used
                 const duplicateTx = txIds.find(id => usedTxAll.includes(id));
                 if (duplicateTx) {
                     showToast(`ትራንዛክሽን ${duplicateTx} ቀደም ሲል ጥቅም ላይ ውሏል! ድጋሚ አይሰራም::`);
                     return;
                 }
 
-                // Permanently lock both the Transaction ID(s) and SMS text before crediting balance
                 lockTxAndSmsPermanently(txIds, normalizedSms);
 
                 appState.balance = Number((Number(appState.balance || 0) + amt).toFixed(2));
+                appState.hasDeposited = true;
                 saveState();
 
                 document.getElementById("pendingTypeVal").textContent = "Deposit";
@@ -1930,33 +1192,32 @@
             if (!appState.loggedIn || !appState.user) {
                 closeDepositModal();
                 openAuthModal("login");
-                showToast("መጀመሪያ Login ያድርጉ::");
+                showToast("Please login first.");
                 return;
             }
 
             const amt = parseFloat(document.getElementById("withdrawAmountInput").value);
             const phone = document.getElementById("withdrawPhoneInput").value.trim();
 
-            if (isNaN(amt) || amt < MIN_TRANSACTION_ETB) {
-                showToast("ዝቅተኛው ዊዝድሮ 500 ብር ነው::");
+            if (isNaN(amt) || amt < MIN_WITHDRAW_ETB) {
+                showToast("Minimum withdraw amount is 500 ETB.");
                 return;
             }
             if (!/^09\d{8}$/.test(phone)) {
-                showToast("እባክዎ ትክክለኛ የ Telebirr ስልክ ቁጥር (09XXXXXXXX) ያስገቡ::");
+                showToast("Please enter a valid Telebirr phone number (09XXXXXXXX).");
                 return;
             }
             if (amt > Number(appState.balance || 0)) {
-                showToast("በቂ ባላንስ የለዎትም::");
+                showToast("Insufficient balance.");
                 return;
             }
 
-            // Require between 10x and 100x playthrough relative to withdraw amount
             const playedVol = Number(appState.totalPlayedVolume || 0);
             const minRequiredPlay = amt * MIN_WITHDRAW_MULTIPLIER;
             const maxAllowedPlay = amt * MAX_WITHDRAW_MULTIPLIER;
 
-            if (playedVol < minRequiredPlay || playedVol > maxAllowedPlay) {
-                showToast("መጀመሪያ ዲፖዚት ማድረግ አለብዎት");
+            if (!appState.hasDeposited || playedVol < minRequiredPlay || playedVol > maxAllowedPlay) {
+                showToast("You must make a deposit first, then you can withdraw.");
                 return;
             }
 
@@ -1967,62 +1228,20 @@
 
             document.getElementById("pendingTypeVal").textContent = "Withdraw";
             document.getElementById("pendingAmountVal").textContent = `${amt.toFixed(2)} ETB`;
-            document.getElementById("pendingTitle").textContent = "የዊዝድሮ ጥያቄ ተልኳል";
-            document.getElementById("pendingSubtext").textContent = `${amt.toFixed(2)} ብር ወደ ${phone} በመጠባበቅ ላይ ነው::`;
+            document.getElementById("pendingTitle").textContent = "Withdraw Request Submitted";
+            document.getElementById("pendingSubtext").textContent = `${amt.toFixed(2)} ETB to ${phone} is waiting for confirmation.`;
 
             document.getElementById("depositStep1").classList.add("hidden");
             document.getElementById("pendingConfirmationStep").classList.remove("hidden");
-            showToast("የዊዝድሮ ጥያቄዎ በተሳካ ሁኔታ ተልኳል::");
+            showToast("Withdraw request submitted successfully.");
         }
 
         /* =========================================================================
-           4. ALL 36 GAMES RENDERING, FILTERING & LAUNCHING
+           6. ALL 36 GAMES RENDERING & LAUNCHING (WITH 50 ETB BALANCE PASSED)
            ========================================================================= */
-        function renderBanners() {
-            const banners = [
-                { title: "50 ETB FREE BONUS", sub: "Register now & play all 36 games", c1: "#0d47a1", c2: "#00e5ff" },
-                { title: "36 LIVE GAMES", sub: "Aviator, Bingo, Keno, Mines & more", c1: "#1b5e20", c2: "#00e676" },
-                { title: "INSTANT TELEBIRR", sub: "Single-use verified deposit & fast play", c1: "#4a148c", c2: "#ffb703" },
-                { title: "VIP TOURNAMENTS", sub: "Daily rewards & exclusive bonuses", c1: "#b71c1c", c2: "#ff9100" }
-            ];
-            banners.forEach((b, idx) => {
-                const canvas = document.getElementById(`bannerCanvas${idx}`);
-                if (!canvas) return;
-                const ctx = canvas.getContext("2d");
-                const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-                grad.addColorStop(0, b.c1);
-                grad.addColorStop(1, "#06112b");
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                ctx.fillStyle = "rgba(255,255,255,0.08)";
-                ctx.beginPath();
-                ctx.arc(680, 155, 110, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = b.c2;
-                ctx.font = "900 38px Montserrat, sans-serif";
-                ctx.fillText(b.title, 36, 130);
-
-                ctx.fillStyle = "#ffffff";
-                ctx.font = "700 22px Montserrat, sans-serif";
-                ctx.fillText(b.sub, 36, 176);
-            });
-        }
-
-        function goToSlide(idx) {
-            const wrapper = document.getElementById("bannerSlides");
-            const dots = document.querySelectorAll("#bannerDots .dot");
-            currentSlide = idx;
-            if (wrapper) {
-                wrapper.scrollTo({ left: idx * wrapper.clientWidth, behavior: "smooth" });
-            }
-            dots.forEach((d, i) => d.classList.toggle("active", i === idx));
-        }
-
         function populateQuickAndProviders() {
             const quickBar = document.getElementById("quickGamesBar");
-            const providers = Array.from(new Set(ALL_36_GAMES.map(g => g.provider)));
+            const providers = Array.from(new Set(GAMES_CATALOG.map(g => g.provider)));
             const select = document.getElementById("providerSelect");
 
             providers.forEach(p => {
@@ -2032,31 +1251,31 @@
                 select.appendChild(opt);
             });
 
-            const topPicks = ALL_36_GAMES.slice(0, 8);
+            const quickList = GAMES_CATALOG.slice(0, 8);
             quickBar.innerHTML = "";
-            topPicks.forEach(g => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "quick-pill";
-                btn.textContent = g.title;
-                btn.onclick = () => launchGame(g);
-                quickBar.appendChild(btn);
+            quickList.forEach(g => {
+                const pill = document.createElement("div");
+                pill.className = "quick-pill";
+                pill.innerHTML = `<img src="${g.img}" alt="${g.title}" style="width:20px;height:20px;border-radius:4px;vertical-align:middle;margin-right:6px;"><span>${g.title}</span>`;
+                pill.onclick = () => launchGame(g);
+                quickBar.appendChild(pill);
             });
         }
 
-        function createGameCard(game, idx) {
-            const tile = document.createElement("div");
-            tile.className = "game-tile";
-            const fallback = buildGameThumbFallback(game, idx);
-            tile.innerHTML = `
-                <div class="game-art-box">
-                    <img src="${game.img}" alt="${game.title}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallback}';}">
+        function createGameCard(game) {
+            const card = document.createElement("div");
+            card.className = "game-card";
+            card.innerHTML = `
+                <div class="game-thumb">
+                    <img src="${game.img}" alt="${game.title}" loading="lazy">
                 </div>
-                <div class="game-tile-name">${game.title}</div>
-                <div class="game-tile-cat">${game.cat}</div>
+                <div class="game-info">
+                    <h4>${game.title}</h4>
+                    <span>${game.provider}</span>
+                </div>
             `;
-            tile.onclick = () => launchGame(game);
-            return tile;
+            card.onclick = () => launchGame(game);
+            return card;
         }
 
         function launchGame(game) {
@@ -2065,40 +1284,45 @@
                 showToast("50 ብር ቦነስ ለማግኘት እና ለመጫወት Register ያድርጉ::");
                 return;
             }
+
+            const currentBal = Number(appState.balance || 0);
+            syncBalanceEverywhere(currentBal);
             saveState();
-            const bal = Number(appState.balance || 0).toFixed(2);
-            window.location.href = `./${game.folder}/index.html?balance=${encodeURIComponent(bal)}`;
+
+            const folderPath = game.folder.toLowerCase();
+            const balStr = currentBal.toFixed(2);
+            window.location.href = `./${folderPath}/index.html?balance=${encodeURIComponent(balStr)}&user=${encodeURIComponent(appState.user.phone)}`;
         }
 
         function filterGames() {
             const prov = document.getElementById("providerSelect").value;
             const query = (document.getElementById("gameSearchInput").value || "").trim().toLowerCase();
 
-            const matches = ALL_36_GAMES.filter(g => {
-                const matchesProv = prov === "ALL" || g.provider === prov;
-                const matchesQuery = !query || g.title.toLowerCase().includes(query) || g.cat.toLowerCase().includes(query);
-                return matchesProv && matchesQuery;
+            const filtered = GAMES_CATALOG.filter(g => {
+                const matchProv = prov === "ALL" || g.provider === prov;
+                const matchSearch = !query || g.title.toLowerCase().includes(query) || g.cat.toLowerCase().includes(query);
+                return matchProv && matchSearch;
             });
 
             const featuredGrid = document.getElementById("activeGamesGrid");
             const allGrid = document.getElementById("comingSoonGrid");
 
-            const featuredList = matches.filter(g => g.featured);
-            const otherList = matches.filter(g => !g.featured);
+            const featured = filtered.filter(g => g.featured);
+            const others = filtered.filter(g => !g.featured);
 
             featuredGrid.innerHTML = "";
             allGrid.innerHTML = "";
 
-            (featuredList.length ? featuredList : matches.slice(0, 12)).forEach((g, idx) => {
-                featuredGrid.appendChild(createGameCard(g, idx));
+            (featured.length ? featured : filtered.slice(0, 12)).forEach(g => {
+                featuredGrid.appendChild(createGameCard(g));
             });
 
-            const bottomItems = otherList.length ? otherList : (prov === "ALL" && !query ? ALL_36_GAMES.slice(12) : []);
-            bottomItems.forEach((g, idx) => {
-                allGrid.appendChild(createGameCard(g, idx + 40));
+            const bottomGames = others.length ? others : (prov === "ALL" && !query ? GAMES_CATALOG.slice(12) : []);
+            bottomGames.forEach(g => {
+                allGrid.appendChild(createGameCard(g));
             });
 
-            document.getElementById("extraGamesCountBadge").textContent = `${ALL_36_GAMES.length} TOTAL GAMES`;
+            document.getElementById("extraGamesCountBadge").textContent = `${GAMES_CATALOG.length} GAMES`;
         }
 
         function togglePromoInput() {
@@ -2132,12 +1356,11 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
-            renderBanners();
+            initOriginalBanners();
             populateQuickAndProviders();
             filterGames();
             updateUI();
         });
-
     </script>
 </body>
 </html>
