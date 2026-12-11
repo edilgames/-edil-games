@@ -62,7 +62,6 @@
             object-fit: contain !important;
             pointer-events: none;
         }
-        /* Playable game modal / arena styling */
         .game-modal-overlay {
             position: fixed;
             inset: 0;
@@ -609,16 +608,16 @@
                     </div>
 
                     <div class="warning-box">
-                        አስፈላጊ: በትክክል <span id="warnAmountDisplay">500</span> ብር ማስተላለፍዎን ያረጋግጡ:: ትክክለኛ ያልሆነ ወይም ቀደም ሲል ጥቅም ላይ የዋለ ትራንዛክሽን ኮድ/ኤስኤምኤስ ውድቅ ይደረጋል::
+                        አስፈላጊ: በትክክል <span id="warnAmountDisplay">500</span> ብር ማስተላለፍዎን ያረጋግጡ:: ትክክለኛ የ Telebirr Transaction ID እና ኤስኤምኤስ (SMS) ያስገቡ:: አንዴ ጥቅም ላይ የዋለ ትራንዛክሽን ዳግመኛ ቢሞከር ፌል (Fail) ያደርጋል::
                     </div>
 
                     <div class="form-group">
                         <label class="field-label" for="transactionRefInput">የ መለያ ቁጥር ወይም የላኩበትን የማረጋገጫ ሜሴጅ</label>
-                        <textarea id="transactionRefInput" class="sms-textarea" rows="5" placeholder="የግብይት ማጣቀሻውን (ለምሳሌ TXN123456) ወይም ሙሉ መልእክቱን ይለጥፉ"></textarea>
+                        <textarea id="transactionRefInput" class="sms-textarea" rows="5" placeholder="ለምሳሌ: You have transferred ETB 500.00 to ሙሀመድ አብዱልከሪም (0997791266). Transaction ID: CG84K92P1L"></textarea>
                         <p id="txErrorMsg" class="error-inline-text hidden"></p>
                     </div>
 
-                    <p class="helper-note">እያንዳንዱ የትራንዛክሽን ቁጥር ወይም ኤስኤምኤስ አንዴ ብቻ ያገለግላል:: እንደገና ከተሞከረ ፌል (Fail) ያደርጋል::</p>
+                    <p class="helper-note">ትክክለኛ የ Telebirr SMS ወይም Transaction ID ያስገቡ:: የተሳሳተ ወይም አስቀድሞ የተጠቀሙበት ኮድ/ኤስኤምኤስ ፌል (Fail) ያደርጋል::</p>
 
                     <button type="button" class="primary-emerald-btn confirm-deposit-btn" onclick="confirmFinalDeposit()">ገንዘብ ማስገባትን ያረጋግጡ</button>
                 </div>
@@ -648,7 +647,7 @@
                                 <strong id="pendingAmountVal">500 ETB</strong>
                             </div>
                             <div>
-                                <span>Reference:</span>
+                                <span>Transaction ID:</span>
                                 <strong id="pendingRefVal">-</strong>
                             </div>
                             <div>
@@ -697,9 +696,9 @@
     <script src="script.js"></script>
     <script>
         (function () {
-            const STORAGE_KEY_USERS = "edilbit_users_v2";
-            const STORAGE_KEY_SESSION = "edilbit_session_phone_v2";
-            const STORAGE_KEY_USED_TX = "edilbit_used_tx_refs_v2";
+            const STORAGE_KEY_USERS = "edilbit_users_v3";
+            const STORAGE_KEY_SESSION = "edilbit_session_phone_v3";
+            const STORAGE_KEY_USED_TX = "edilbit_used_tx_ids_v3";
 
             let currentGameStake = 5;
             let currentGameName = "Featured Game";
@@ -729,7 +728,7 @@
                 }
             }
 
-            function getUsedTxRefs() {
+            function getUsedTxList() {
                 try {
                     return JSON.parse(localStorage.getItem(STORAGE_KEY_USED_TX) || "[]");
                 } catch (_) {
@@ -737,12 +736,8 @@
                 }
             }
 
-            function markTxRefUsed(refKey) {
-                const list = getUsedTxRefs();
-                if (!list.includes(refKey)) {
-                    list.push(refKey);
-                    localStorage.setItem(STORAGE_KEY_USED_TX, JSON.stringify(list));
-                }
+            function saveUsedTxList(list) {
+                localStorage.setItem(STORAGE_KEY_USED_TX, JSON.stringify(list));
             }
 
             function getActiveUser() {
@@ -797,12 +792,11 @@
                         toast.textContent = msg;
                         toast.classList.remove("hidden");
                         clearTimeout(window.__ebToastTimer);
-                        window.__ebToastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+                        window.__ebToastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
                     }
                 }
             }
 
-            // Ensure fallback tab switching, auth modal, and deposit modal always respond
             if (typeof window.switchTab !== "function") {
                 window.switchTab = function (tabName) {
                     document.querySelectorAll(".page-view").forEach((v) => v.classList.remove("active"));
@@ -864,6 +858,11 @@
                     if (s1) s1.classList.remove("hidden");
                     if (s2) s2.classList.add("hidden");
                     if (s3) s3.classList.add("hidden");
+                    const errEl = document.getElementById("txErrorMsg");
+                    if (errEl) {
+                        errEl.classList.add("hidden");
+                        errEl.textContent = "";
+                    }
                     window.setDwTab(tab || "deposit");
                 };
             }
@@ -946,9 +945,7 @@
                 const users = loadUsers();
                 if (users[phone]) {
                     notify("ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል:: እባክዎ Login ይበሉ::");
-                    if (typeof window.switchAuthMode === "function") {
-                        window.switchAuthMode("login");
-                    }
+                    window.switchAuthMode("login");
                     return;
                 }
 
@@ -1020,7 +1017,7 @@
                 }
 
                 if (!user.hasDeposited) {
-                    notify("Please make a deposit first before withdrawing.");
+                    notify("Please make a deposit first before withdrawing registration bonus.");
                     return;
                 }
 
@@ -1058,27 +1055,47 @@
                 if (pRef) pRef.textContent = wPhone;
             };
 
-            function extractValidTransactionKey(rawText) {
-                const cleaned = (rawText || "").trim();
-                if (!cleaned) return null;
-
-                const refMatch = cleaned.match(/ ([A-Z]{2,}[A-Z0-9]{5,}|FT\d{6,}|TXN[-_A-Z0-9]{5,}) /i);
-                const hasTelebirrWord = /(telebirr|ቴሌብር|transaction|ማጣቀሻ|ደርሰዋል|birr|ብር)/i.test(cleaned);
-                const hasNumber = /\d{6,}/.test(cleaned);
-
-                if (refMatch) {
-                    return refMatch[1].toUpperCase();
+            // Strictly validate real Telebirr Transaction ID + authentic Telebirr SMS structure & expected amount
+            function validateAuthenticTelebirrTx(rawText, expectedAmount) {
+                const text = (rawText || "").trim();
+                if (!text || text.length < 18) {
+                    return { ok: false, reason: "የተሳሳተ ትራንዛክሽን ነው! ትክክለኛ የ Telebirr SMS እና Transaction ID ያስገቡ (Fail)::" };
                 }
-                if (hasTelebirrWord && hasNumber && cleaned.length >= 12) {
-                    return cleaned.replace(/\s+/g, " ").toUpperCase();
+
+                // Extract Transaction ID (e.g., Transaction ID: CG84K92P1L or standalone alphanumeric ID with both letters and digits)
+                const explicitIdMatch = text.match(/(?:transaction\s*(?:id|no\.?|number)|tx\s*id|ማጣቀሻ\s*ቁጥር)[:#\s-]*([A-Z0-9]{7,16})/i);
+                const tokenMatches = text.match(/ [A-Z0-9]{8,16} /g) || [];
+                const mixedToken = tokenMatches.find((t) => /[A-Z]/i.test(t) && /\d/.test(t));
+                const txId = explicitIdMatch ? explicitIdMatch[1].toUpperCase() : (mixedToken ? mixedToken.toUpperCase() : null);
+
+                if (!txId) {
+                    return { ok: false, reason: "ትክክለኛ የ Telebirr Transaction ID አልተገኘም! ኤስኤምኤሱን ሙሉውን ያስገቡ (Fail)::" };
                 }
-                return null;
+
+                // Verify Telebirr transfer SMS wording & recipient/agent details
+                const hasTelebirrSmsContext = /(telebirr|ቴሌብር|transferred|ተላልፏል|paid\s+to|sent\s+to|ደርሰዋል)/i.test(text);
+                const hasAgentReference = /(0997791266|ሙሀመድ|አብዱልከሪም|muhammed|mohammed|abdulkerim)/i.test(text);
+
+                if (!hasTelebirrSmsContext || !hasAgentReference) {
+                    return { ok: false, reason: "የተላከው ኤስኤምኤስ ትክክለኛ የ Telebirr ማረጋገጫ ኤስኤምኤስ አይደለም (Fail)::" };
+                }
+
+                // Verify amount in SMS matches expected deposit amount
+                const amountPattern = new RegExp("(?:etb|birr|ብር)\s*" + expectedAmount + "(?:\.00)?\b|\b" + expectedAmount + "(?:\.00)?\s*(?:etb|birr|ብር)", "i");
+                if (!amountPattern.test(text)) {
+                    return { ok: false, reason: "በኤስኤምኤሱ ውስጥ ያለው መጠን ከተመረጠው (" + expectedAmount + " ETB) ጋር አይመሳሰልም (Fail)::" };
+                }
+
+                const normalizedSms = text.replace(/\s+/g, " ").trim().toUpperCase();
+                return { ok: true, txId: txId, normalizedSms: normalizedSms };
             }
 
             window.confirmFinalDeposit = function () {
                 const user = getActiveUser();
                 const refInput = document.getElementById("transactionRefInput");
                 const errEl = document.getElementById("txErrorMsg");
+                const depAmtInput = document.getElementById("depositAmountInput");
+                const depAmount = Math.max(500, Number(depAmtInput && depAmtInput.value || 500));
                 const rawVal = (refInput && refInput.value || "").trim();
 
                 if (errEl) {
@@ -1086,32 +1103,35 @@
                     errEl.textContent = "";
                 }
 
-                const txKey = extractValidTransactionKey(rawVal);
-                if (!txKey) {
-                    const msg = "የተሳሳተ ትራንዛክሽን ነው! ትክክለኛ የ Telebirr ትራንዛክሽን ቁጥር ወይም ኤስኤምኤስ ያስገቡ (Fail)::";
+                const check = validateAuthenticTelebirrTx(rawVal, depAmount);
+                if (!check.ok) {
                     if (errEl) {
-                        errEl.textContent = msg;
+                        errEl.textContent = check.reason;
                         errEl.classList.remove("hidden");
                     }
-                    notify(msg);
+                    notify(check.reason);
                     return;
                 }
 
-                const usedRefs = getUsedTxRefs();
-                if (usedRefs.includes(txKey)) {
-                    const msg = "ይህ ትራንዛክሽን ቁጥር/ኤስኤምኤስ ቀደም ሲል ጥቅም ላይ ውሏል! አንዴ ብቻ ነው የሚሰራው (Fail)::";
+                const usedList = getUsedTxList();
+                const alreadyUsed = usedList.some((item) => item.txId === check.txId || item.sms === check.normalizedSms);
+                if (alreadyUsed) {
+                    const dupMsg = "ይህ Transaction ID (" + check.txId + ") ወይም ኤስኤምኤስ ቀደም ሲል ተጠቅመውበታል! አንዴ ብቻ ያገለግላል — ለሁለተኛ ጊዜ ፌል (Fail) አድርጓል::";
                     if (errEl) {
-                        errEl.textContent = msg;
+                        errEl.textContent = dupMsg;
                         errEl.classList.remove("hidden");
                     }
-                    notify(msg);
+                    notify(dupMsg);
                     return;
                 }
 
-                markTxRefUsed(txKey);
-
-                const depAmtInput = document.getElementById("depositAmountInput");
-                const depAmount = Math.max(500, Number(depAmtInput && depAmtInput.value || 500));
+                usedList.push({
+                    txId: check.txId,
+                    sms: check.normalizedSms,
+                    amount: depAmount,
+                    usedAt: new Date().toISOString()
+                });
+                saveUsedTxList(usedList);
 
                 if (user) {
                     const users = loadUsers();
@@ -1133,7 +1153,7 @@
                 const pRef = document.getElementById("pendingRefVal");
                 if (pType) pType.textContent = "Deposit";
                 if (pAmt) pAmt.textContent = depAmount + " ETB";
-                if (pRef) pRef.textContent = txKey;
+                if (pRef) pRef.textContent = check.txId;
                 if (refInput) refInput.value = "";
             };
 
@@ -1228,21 +1248,6 @@
                         window.openPlayableGame(gName, gProv);
                     }, false);
                 });
-
-                // Ensure any button with onclick works reliably on both click and pointerup
-                document.addEventListener("click", function (e) {
-                    const targetBtn = e.target.closest("button, [role='button'], .nav-item, .wallet-box, .dot, .amt-btn, .stake-chip");
-                    if (!targetBtn) return;
-                    if (targetBtn.id === "tabDepositBtn" || targetBtn.textContent.trim() === "Deposit") {
-                        window.openDepositModal("deposit");
-                    } else if (targetBtn.id === "tabWithdrawBtn" || targetBtn.textContent.trim() === "Withdraw") {
-                        if (document.getElementById("depositModal")?.classList.contains("hidden")) {
-                            window.openDepositModal("withdraw");
-                        } else {
-                            window.setDwTab("withdraw");
-                        }
-                    }
-                }, false);
             }
 
             document.addEventListener("DOMContentLoaded", function () {
