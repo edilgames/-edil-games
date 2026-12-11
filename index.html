@@ -8,6 +8,43 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Orbitron:wght@800;900&display=swap" rel="stylesheet">
     <style>
+        /* Ensure all buttons, cards, and interactive elements are clickable and unblocked */
+        * {
+            pointer-events: auto;
+        }
+        button,
+        [role="button"],
+        .nav-item,
+        .game-card,
+        .quick-game-item,
+        .promo-code-card,
+        .reg-bonus-card,
+        .profile-menu-item,
+        .wallet-box,
+        .dot,
+        .amt-btn,
+        .stake-chip,
+        .tab-btn,
+        .copy-btn,
+        .close-circle-btn,
+        .back-btn {
+            cursor: pointer !important;
+            touch-action: manipulation;
+            position: relative;
+            z-index: 2;
+        }
+        .modal-overlay {
+            z-index: 9500 !important;
+        }
+        .game-modal-overlay {
+            z-index: 9999 !important;
+        }
+        .bottom-nav {
+            z-index: 5000 !important;
+        }
+        .top-header {
+            z-index: 5000 !important;
+        }
         /* Ensure full-visible, non-zoomed images across banners & game cards */
         .banner-slider .slides-wrapper .slide canvas,
         .banner-slider .slides-wrapper .slide img,
@@ -17,11 +54,13 @@
             max-height: 100%;
             object-fit: contain !important;
             transform: none !important;
+            pointer-events: none;
         }
         .telebirr-img {
             max-width: 100%;
             max-height: 70px;
             object-fit: contain !important;
+            pointer-events: none;
         }
         /* Playable game modal / arena styling */
         .game-modal-overlay {
@@ -31,11 +70,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 9999;
             padding: 16px;
         }
         .game-modal-overlay.hidden {
-            display: none;
+            display: none !important;
+        }
+        .modal-overlay.hidden {
+            display: none !important;
         }
         .game-arena-card {
             width: 100%;
@@ -75,7 +116,6 @@
             background: #142850;
             color: #ffffff;
             font-weight: 700;
-            cursor: pointer;
         }
         .stake-chip.active {
             background: #059669;
@@ -762,6 +802,126 @@
                 }
             }
 
+            // Ensure fallback tab switching, auth modal, and deposit modal always respond
+            if (typeof window.switchTab !== "function") {
+                window.switchTab = function (tabName) {
+                    document.querySelectorAll(".page-view").forEach((v) => v.classList.remove("active"));
+                    document.querySelectorAll(".bottom-nav .nav-item").forEach((n) => n.classList.remove("active"));
+                    const targetView = document.getElementById("view-" + tabName);
+                    const targetNav = document.getElementById("nav-" + tabName);
+                    if (targetView) targetView.classList.add("active");
+                    if (targetNav) targetNav.classList.add("active");
+                };
+            }
+
+            if (typeof window.openAuthModal !== "function") {
+                window.openAuthModal = function (mode) {
+                    const modal = document.getElementById("authModal");
+                    if (modal) modal.classList.remove("hidden");
+                    window.switchAuthMode(mode || "register");
+                };
+            }
+
+            if (typeof window.closeAuthModal !== "function") {
+                window.closeAuthModal = function () {
+                    const modal = document.getElementById("authModal");
+                    if (modal) modal.classList.add("hidden");
+                };
+            }
+
+            if (typeof window.switchAuthMode !== "function") {
+                window.switchAuthMode = function (mode) {
+                    const regForm = document.getElementById("registerForm");
+                    const logForm = document.getElementById("loginForm");
+                    if (mode === "login") {
+                        if (regForm) regForm.classList.add("hidden");
+                        if (logForm) logForm.classList.remove("hidden");
+                    } else {
+                        if (logForm) logForm.classList.add("hidden");
+                        if (regForm) regForm.classList.remove("hidden");
+                    }
+                };
+            }
+
+            if (typeof window.handleProfileNav !== "function") {
+                window.handleProfileNav = function () {
+                    const user = getActiveUser();
+                    if (user) {
+                        window.switchTab("profile");
+                    } else {
+                        window.openAuthModal("login");
+                    }
+                };
+            }
+
+            if (typeof window.openDepositModal !== "function") {
+                window.openDepositModal = function (tab) {
+                    const modal = document.getElementById("depositModal");
+                    if (modal) modal.classList.remove("hidden");
+                    const s1 = document.getElementById("depositStep1");
+                    const s2 = document.getElementById("depositStep2");
+                    const s3 = document.getElementById("pendingConfirmationStep");
+                    if (s1) s1.classList.remove("hidden");
+                    if (s2) s2.classList.add("hidden");
+                    if (s3) s3.classList.add("hidden");
+                    window.setDwTab(tab || "deposit");
+                };
+            }
+
+            if (typeof window.closeDepositModal !== "function") {
+                window.closeDepositModal = function () {
+                    const modal = document.getElementById("depositModal");
+                    if (modal) modal.classList.add("hidden");
+                };
+            }
+
+            if (typeof window.setDwTab !== "function") {
+                window.setDwTab = function (tab) {
+                    const depBtn = document.getElementById("tabDepositBtn");
+                    const wBtn = document.getElementById("tabWithdrawBtn");
+                    const depPanel = document.getElementById("depositPanel");
+                    const wPanel = document.getElementById("withdrawPanel");
+                    const titleEl = document.getElementById("depModalTitle");
+                    if (tab === "withdraw") {
+                        if (depBtn) depBtn.classList.remove("active");
+                        if (wBtn) wBtn.classList.add("active");
+                        if (depPanel) depPanel.classList.add("hidden");
+                        if (wPanel) wPanel.classList.remove("hidden");
+                        if (titleEl) titleEl.textContent = "Withdraw";
+                    } else {
+                        if (wBtn) wBtn.classList.remove("active");
+                        if (depBtn) depBtn.classList.add("active");
+                        if (wPanel) wPanel.classList.add("hidden");
+                        if (depPanel) depPanel.classList.remove("hidden");
+                        if (titleEl) titleEl.textContent = "Deposit";
+                    }
+                };
+            }
+
+            if (typeof window.selectAmount !== "function") {
+                window.selectAmount = function (amt, btn) {
+                    document.querySelectorAll(".preset-amounts-grid .amt-btn").forEach((b) => b.classList.remove("active"));
+                    if (btn) btn.classList.add("active");
+                    const inp = document.getElementById("depositAmountInput");
+                    if (inp) inp.value = amt;
+                };
+            }
+
+            if (typeof window.proceedToTransfer !== "function") {
+                window.proceedToTransfer = function () {
+                    const amtInput = document.getElementById("depositAmountInput");
+                    const amt = Math.max(500, Number(amtInput && amtInput.value || 500));
+                    const cAmt = document.getElementById("confirmAmountDisplay");
+                    const wAmt = document.getElementById("warnAmountDisplay");
+                    if (cAmt) cAmt.textContent = amt;
+                    if (wAmt) wAmt.textContent = amt;
+                    const s1 = document.getElementById("depositStep1");
+                    const s2 = document.getElementById("depositStep2");
+                    if (s1) s1.classList.add("hidden");
+                    if (s2) s2.classList.remove("hidden");
+                };
+            }
+
             window.handleRegister = function (event) {
                 if (event) event.preventDefault();
                 const nameEl = document.getElementById("regName");
@@ -805,12 +965,7 @@
                 setSessionPhone(phone);
                 syncUI();
 
-                if (typeof window.closeAuthModal === "function") {
-                    window.closeAuthModal();
-                } else {
-                    const modal = document.getElementById("authModal");
-                    if (modal) modal.classList.add("hidden");
-                }
+                window.closeAuthModal();
                 notify("እንኳን ደህና መጡ! 50 ብር (50 ETB) የሪጅስተር ቦነስ ተሰጥቶታል::");
             };
 
@@ -840,12 +995,7 @@
                 setSessionPhone(phone);
                 syncUI();
 
-                if (typeof window.closeAuthModal === "function") {
-                    window.closeAuthModal();
-                } else {
-                    const modal = document.getElementById("authModal");
-                    if (modal) modal.classList.add("hidden");
-                }
+                window.closeAuthModal();
 
                 const unplayed = user.playedGames.length === 0 && Number(user.balance) >= 5;
                 if (unplayed) {
@@ -858,16 +1008,14 @@
             window.logoutUser = function () {
                 setSessionPhone("");
                 syncUI();
-                if (typeof window.switchTab === "function") {
-                    window.switchTab("games");
-                }
+                window.switchTab("games");
                 notify("ከአካውንትዎ ወጥተዋል:: እንደገና ሲገቡ ባላንስዎ ይጠበቃል::");
             };
 
             window.submitWithdraw = function () {
                 const user = getActiveUser();
                 if (!user) {
-                    if (typeof window.openAuthModal === "function") window.openAuthModal("login");
+                    window.openAuthModal("login");
                     return;
                 }
 
@@ -914,7 +1062,6 @@
                 const cleaned = (rawText || "").trim();
                 if (!cleaned) return null;
 
-                // Match explicit Telebirr / bank transaction reference or full SMS containing amount & reference
                 const refMatch = cleaned.match(/ ([A-Z]{2,}[A-Z0-9]{5,}|FT\d{6,}|TXN[-_A-Z0-9]{5,}) /i);
                 const hasTelebirrWord = /(telebirr|ቴሌብር|transaction|ማጣቀሻ|ደርሰዋል|birr|ብር)/i.test(cleaned);
                 const hasNumber = /\d{6,}/.test(cleaned);
@@ -994,9 +1141,7 @@
                 const user = getActiveUser();
                 if (!user) {
                     notify("መጀመሪያ ይመዝገቡ (50 ETB ቦነስ ያገኛሉ) ወይም Login ይበሉ::");
-                    if (typeof window.openAuthModal === "function") {
-                        window.openAuthModal("register");
-                    }
+                    window.openAuthModal("register");
                     return;
                 }
                 if (Number(user.balance || 0) < currentGameStake) {
@@ -1034,7 +1179,7 @@
             window.runGameRound = function () {
                 const user = getActiveUser();
                 if (!user) {
-                    if (typeof window.openAuthModal === "function") window.openAuthModal("login");
+                    window.openAuthModal("login");
                     return;
                 }
 
@@ -1072,22 +1217,37 @@
                 }
             };
 
-            function attachGameCardListeners() {
+            function attachDirectClickHandlers() {
                 const grids = document.querySelectorAll("#activeGamesGrid, #comingSoonGrid, #quickGamesBar");
                 grids.forEach((container) => {
                     container.addEventListener("click", function (e) {
-                        const card = e.target.closest(".game-card, .quick-game-item, [data-game-name]");
-                        if (!card) return;
-                        const gName = card.getAttribute("data-game-name") || (card.querySelector("h4, .game-title, span")?.textContent || "Featured Game").trim();
+                        const card = e.target.closest(".game-card, .quick-game-item, [data-game-name]") || e.target.closest("div, button, a");
+                        if (!card || card === container) return;
+                        const gName = card.getAttribute("data-game-name") || (card.querySelector("h4, .game-title, span")?.textContent || card.textContent || "Featured Game").trim().slice(0, 40);
                         const gProv = card.getAttribute("data-provider") || "EDIL BIT";
                         window.openPlayableGame(gName, gProv);
-                    }, true);
+                    }, false);
                 });
+
+                // Ensure any button with onclick works reliably on both click and pointerup
+                document.addEventListener("click", function (e) {
+                    const targetBtn = e.target.closest("button, [role='button'], .nav-item, .wallet-box, .dot, .amt-btn, .stake-chip");
+                    if (!targetBtn) return;
+                    if (targetBtn.id === "tabDepositBtn" || targetBtn.textContent.trim() === "Deposit") {
+                        window.openDepositModal("deposit");
+                    } else if (targetBtn.id === "tabWithdrawBtn" || targetBtn.textContent.trim() === "Withdraw") {
+                        if (document.getElementById("depositModal")?.classList.contains("hidden")) {
+                            window.openDepositModal("withdraw");
+                        } else {
+                            window.setDwTab("withdraw");
+                        }
+                    }
+                }, false);
             }
 
             document.addEventListener("DOMContentLoaded", function () {
                 syncUI();
-                attachGameCardListeners();
+                attachDirectClickHandlers();
                 const observer = new MutationObserver(() => syncUI());
                 observer.observe(document.body, { childList: true, subtree: true });
             });
