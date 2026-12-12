@@ -315,7 +315,7 @@
                     <span class="step-txt">50 ETB ቦነስ</span>
                 </div>
                 <h2 class="auth-title">Create an account</h2>
-                <p class="auth-subtitle">ሲመዘገቡ 50 ብር ቦነስ ያገኛሉ፤ በቀጥታ ወደ ጌም ይገባሉ።</p>
+                <p class="auth-subtitle">ሲመዘገቡ 50 ብር ቦነስ ያገኛሉ፤ ሁሉንም ጌሞች በቀጥታ መጫወት ይችላሉ።</p>
 
                 <div class="input-group">
                     <label>ሙሉ ስም</label>
@@ -527,6 +527,41 @@
         </div>
     </div>
 
+    <!-- BUILT-IN UNIVERSAL GAME PLAYER OVERLAY (ENSURES ALL GAMES PLAY WITH 50 ETB BONUS) -->
+    <div class="modal-overlay hidden" id="universalGamePlayerModal" style="z-index: 9999;">
+        <div class="bottom-sheet" style="max-width: 520px; width: 96%; border-radius: 18px; padding: 16px;">
+            <div class="modal-header-row" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h2 id="universalGameTitle" style="margin:0; font-size:18px;">EDIL BIT GAME</h2>
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <span style="background:#0d47a1; color:#fff; padding:5px 12px; border-radius:20px; font-weight:800; font-size:13px;">
+                        <i class="fa-solid fa-wallet"></i> <span id="universalGameBal">50.00</span> ETB
+                    </span>
+                    <button type="button" class="close-circle-btn" onclick="closeUniversalGamePlayer()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <div id="universalGameStage" style="background:linear-gradient(145deg,#061538,#0d47a1); border:2px solid #2979ff; border-radius:14px; padding:18px; text-align:center; color:#fff; margin-bottom:12px;">
+                <div id="universalGameMultiplier" style="font-family:'Orbitron',sans-serif; font-size:36px; font-weight:900; color:#00e5ff; margin:8px 0;">1.00x</div>
+                <p id="universalGameStatus" style="margin:4px 0 0; font-size:13px; color:#bbdefb;">Place your bet using your 50 ETB bonus & play!</p>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-bottom:10px; align-items:center;">
+                <div style="flex:1;">
+                    <label style="font-size:12px; display:block; margin-bottom:4px;">Bet Amount (ETB)</label>
+                    <input type="number" id="universalBetInput" value="10" min="1" max="5000" style="width:100%; padding:10px; border-radius:10px; border:1px solid #2979ff; font-weight:700;">
+                </div>
+                <div style="display:flex; gap:6px; align-self:flex-end;">
+                    <button type="button" class="amt-btn" onclick="document.getElementById('universalBetInput').value=5">5</button>
+                    <button type="button" class="amt-btn" onclick="document.getElementById('universalBetInput').value=10">10</button>
+                    <button type="button" class="amt-btn" onclick="document.getElementById('universalBetInput').value=25">25</button>
+                    <button type="button" class="amt-btn" onclick="document.getElementById('universalBetInput').value=50">50</button>
+                </div>
+            </div>
+
+            <button type="button" id="universalPlayRoundBtn" class="primary-emerald-btn" onclick="playUniversalGameRound()">PLAY ROUND</button>
+        </div>
+    </div>
+
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="toast hidden"></div>
 
@@ -566,6 +601,21 @@
                 }
             }
 
+            function persistActiveUserBalance(newBalance) {
+                const bal = Math.max(0, Number(newBalance || 0));
+                const user = getCurrentUser();
+                if (user) {
+                    user.balance = bal;
+                    user.gameBalance = bal;
+                    localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(user));
+                    const users = getUsers().map(u => (u.phone === user.phone ? Object.assign({}, u, { balance: bal, gameBalance: bal }) : u));
+                    saveUsers(users);
+                    syncScriptJsSession(user);
+                    updateUserUI(user);
+                }
+                return bal;
+            }
+
             // Ensure the user's 50 ETB bonus (or updated balance) is stored in every balance & game-balance key
             function applyGameBalanceEverywhere(balanceAmount) {
                 const bal = Number(balanceAmount ?? BONUS_AMOUNT);
@@ -582,12 +632,12 @@
                 sessionStorage.setItem('balance', String(bal));
                 sessionStorage.setItem('gameBalance', String(bal));
 
-                // Update any visible balance elements inside game modals or headers
                 const balSelectors = [
                     '#headerBalance',
                     '#profileBalance',
                     '#gameBalance',
                     '#playerBalance',
+                    '#universalGameBal',
                     '.game-balance',
                     '.player-balance',
                     '[data-balance]'
@@ -596,11 +646,39 @@
                     document.querySelectorAll(sel).forEach(el => {
                         if (el.id === 'headerBalance') {
                             el.textContent = bal.toFixed(0);
-                        } else if (el.id === 'profileBalance') {
+                        } else if (el.id === 'profileBalance' || el.id === 'universalGameBal') {
                             el.textContent = bal.toFixed(2);
                         } else if (/0\.00|^0$|^0\.0$/i.test((el.textContent || '').trim())) {
                             el.textContent = bal.toFixed(2);
                         }
+                    });
+                });
+            }
+
+            // Unlock all games in DOM & script.js arrays so user can play all of them with their 50 ETB bonus
+            function unlockAllGamesForBonusPlay() {
+                if (Array.isArray(window.gamesData)) {
+                    window.gamesData.forEach(g => {
+                        g.locked = false;
+                        g.comingSoon = false;
+                        g.active = true;
+                        g.status = 'active';
+                    });
+                }
+                if (Array.isArray(window.allGames)) {
+                    window.allGames.forEach(g => {
+                        g.locked = false;
+                        g.comingSoon = false;
+                        g.active = true;
+                    });
+                }
+
+                document.querySelectorAll('#activeGamesGrid > *, #comingSoonGrid > *, #quickGamesBar > *, .game-card, .coming-soon').forEach(card => {
+                    card.classList.remove('locked', 'coming-soon', 'disabled');
+                    card.style.pointerEvents = 'auto';
+                    card.style.opacity = '1';
+                    card.querySelectorAll('.lock-overlay, .coming-soon-badge, .lock-icon').forEach(badge => {
+                        badge.style.display = 'none';
                     });
                 });
             }
@@ -638,6 +716,7 @@
                     localStorage.setItem('edilbit_logged_in', 'true');
 
                     applyGameBalanceEverywhere(bal);
+                    unlockAllGamesForBonusPlay();
                 } else {
                     window.isLoggedIn = false;
                     window.currentUser = null;
@@ -718,6 +797,7 @@
                     const navGames = document.getElementById('nav-games');
                     if (navGames) navGames.classList.add('active');
                 }
+                unlockAllGamesForBonusPlay();
             }
 
             function updateUserUI(user) {
@@ -741,6 +821,7 @@
                     if (navProfileText) navProfileText.textContent = 'Profile';
                     if (navProfileIcon) navProfileIcon.className = 'fa-solid fa-user';
                     applyGameBalanceEverywhere(bal);
+                    unlockAllGamesForBonusPlay();
                 } else {
                     if (loggedOutHeader) loggedOutHeader.classList.remove('hidden');
                     if (loggedInHeader) loggedInHeader.classList.add('hidden');
@@ -751,7 +832,7 @@
 
             window.showToast = function (msg, ...rest) {
                 const text = String(msg || '');
-                if (getCurrentUser() && /ይመዝገቡ|ይግቡ|login|register/i.test(text) && !/እንኳን ደስ|ተሳካ|Deposit|Withdraw|Failed/i.test(text)) {
+                if (getCurrentUser() && /ይመዝገቡ|ይግቡ|login|register|coming soon|locked/i.test(text) && !/እንኳን ደስ|ተሳካ|Deposit|Withdraw|Failed/i.test(text)) {
                     return;
                 }
                 if (typeof origShowToast === 'function') {
@@ -798,7 +879,83 @@
                 observer.observe(authModalEl, { attributes: true, attributeFilter: ['class'] });
             }
 
-            // Build game URL with the user's 50 ETB balance & bonus query params so the game starts with 50 ETB
+            // Universal built-in playable modal controls so EVERY game in Featured & All Games is playable with 50 ETB bonus
+            window.openUniversalGamePlayer = function (gameTitle) {
+                const user = getCurrentUser();
+                if (!user) return;
+                const bal = Number(user.balance ?? BONUS_AMOUNT);
+                const modal = document.getElementById('universalGamePlayerModal');
+                const titleEl = document.getElementById('universalGameTitle');
+                const balEl = document.getElementById('universalGameBal');
+                const multEl = document.getElementById('universalGameMultiplier');
+                const statusEl = document.getElementById('universalGameStatus');
+
+                if (titleEl) titleEl.textContent = gameTitle || 'EDIL BIT GAME';
+                if (balEl) balEl.textContent = bal.toFixed(2);
+                if (multEl) multEl.textContent = '1.00x';
+                if (statusEl) statusEl.textContent = 'Available Balance: ' + bal.toFixed(2) + ' ETB — Place bet & play!';
+                if (modal) modal.classList.remove('hidden');
+            };
+
+            window.closeUniversalGamePlayer = function () {
+                const modal = document.getElementById('universalGamePlayerModal');
+                if (modal) modal.classList.add('hidden');
+            };
+
+            window.playUniversalGameRound = function () {
+                const user = getCurrentUser();
+                if (!user) return;
+
+                let bal = Number(user.balance ?? BONUS_AMOUNT);
+                const betInput = document.getElementById('universalBetInput');
+                const bet = Number(betInput ? betInput.value : 10);
+
+                if (!bet || bet <= 0) {
+                    notifyUser('እባክዎ ትክክለኛ የውርርድ መጠን ያስገቡ።');
+                    return;
+                }
+                if (bet > bal) {
+                    notifyUser('በቂ ሂሳብ የለዎትም (Insufficient balance)።');
+                    return;
+                }
+
+                // Deduct bet
+                bal = Number((bal - bet).toFixed(2));
+                persistActiveUserBalance(bal);
+
+                const multEl = document.getElementById('universalGameMultiplier');
+                const statusEl = document.getElementById('universalGameStatus');
+                const btn = document.getElementById('universalPlayRoundBtn');
+                if (btn) btn.disabled = true;
+
+                let currentMult = 1.00;
+                const targetCrash = Number((1.10 + Math.random() * 2.40).toFixed(2));
+                const won = Math.random() < 0.52;
+
+                const timer = setInterval(() => {
+                    currentMult = Number((currentMult + 0.12).toFixed(2));
+                    if (multEl) multEl.textContent = currentMult.toFixed(2) + 'x';
+
+                    if (currentMult >= targetCrash) {
+                        clearInterval(timer);
+                        if (btn) btn.disabled = false;
+                        if (won) {
+                            const winAmount = Number((bet * targetCrash).toFixed(2));
+                            bal = Number((bal + winAmount).toFixed(2));
+                            persistActiveUserBalance(bal);
+                            if (multEl) multEl.style.color = '#00e676';
+                            if (statusEl) statusEl.textContent = 'YOU WON +' + winAmount.toFixed(2) + ' ETB! Balance: ' + bal.toFixed(2) + ' ETB';
+                        } else {
+                            if (multEl) multEl.style.color = '#ff5252';
+                            if (statusEl) statusEl.textContent = 'Crashed at ' + targetCrash.toFixed(2) + 'x. Balance: ' + bal.toFixed(2) + ' ETB';
+                        }
+                        setTimeout(() => {
+                            if (multEl) multEl.style.color = '#00e5ff';
+                        }, 900);
+                    }
+                }, 80);
+            };
+
             function buildGameUrlWithBalance(baseUrl, bal) {
                 const amount = Number(bal ?? BONUS_AMOUNT);
                 try {
@@ -858,20 +1015,9 @@
                     return true;
                 }
 
-                if (gameName) {
-                    const slug = gameName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-                    let targetPath = 'games/' + slug + '/index.html';
-                    if (Array.isArray(window.gamesData)) {
-                        const found = window.gamesData.find(g => (g.name || g.title || '').toLowerCase() === gameName.toLowerCase());
-                        if (found && (found.url || found.folder || found.path)) {
-                            targetPath = found.url || found.folder || found.path;
-                        }
-                    }
-                    window.location.href = buildGameUrlWithBalance(targetPath, bal);
-                    return true;
-                }
-
-                return false;
+                // Open the universal playable game screen immediately with the 50 ETB balance
+                window.openUniversalGamePlayer(gameName || 'EDIL BIT GAME');
+                return true;
             }
 
             ['openGame', 'playGame', 'launchGame', 'startGame', 'selectGame'].forEach(fnName => {
@@ -1017,7 +1163,7 @@
                 }
 
                 openGamesFolderDirectly();
-                notifyUser('እንኳን ደስ አሎት! 50 ብር ቦነስ ወደ አካውንትዎና ወደ ጌም ገብቷል፤ በ50 ብሩ መጫወት ይችላሉ።');
+                notifyUser('እንኳን ደስ አሎት! 50 ብር ቦነስ ወደ አካውንትዎና ወደ ጌም ገብቷል፤ ሁሉንም ጌሞች መጫወት ይችላሉ።');
                 return false;
             };
 
@@ -1171,6 +1317,7 @@
                 setCurrentUser(existingSession);
                 updateUserUI(existingSession);
             }
+            setTimeout(unlockAllGamesForBonusPlay, 200);
         })();
     </script>
 </body>
