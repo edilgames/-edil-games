@@ -538,7 +538,6 @@
             const STORAGE_SESSION_KEY = 'edilbit_current_user_v1';
             const STORAGE_USED_TX_KEY = 'edilbit_used_tx_ids_v1';
 
-            // Capture original script.js functions before wrapping
             const origShowToast = window.showToast;
             const origOpenAuthModal = window.openAuthModal;
             const origLogoutUser = window.logoutUser;
@@ -553,7 +552,6 @@
 
             function saveUsers(users) {
                 localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
-                // Keep script.js registered users list synced if used
                 try {
                     localStorage.setItem('edilbit_users', JSON.stringify(users));
                     localStorage.setItem('users', JSON.stringify(users));
@@ -568,12 +566,55 @@
                 }
             }
 
+            // Ensure the user's 50 ETB bonus (or updated balance) is stored in every balance & game-balance key
+            function applyGameBalanceEverywhere(balanceAmount) {
+                const bal = Number(balanceAmount ?? BONUS_AMOUNT);
+                window.userBalance = bal;
+                window.gameBalance = bal;
+                window.balance = bal;
+                window.bonusBalance = bal;
+
+                localStorage.setItem('balance', String(bal));
+                localStorage.setItem('gameBalance', String(bal));
+                localStorage.setItem('userBalance', String(bal));
+                localStorage.setItem('edilbit_balance', String(bal));
+                localStorage.setItem('edilbit_game_balance', String(bal));
+                sessionStorage.setItem('balance', String(bal));
+                sessionStorage.setItem('gameBalance', String(bal));
+
+                // Update any visible balance elements inside game modals or headers
+                const balSelectors = [
+                    '#headerBalance',
+                    '#profileBalance',
+                    '#gameBalance',
+                    '#playerBalance',
+                    '.game-balance',
+                    '.player-balance',
+                    '[data-balance]'
+                ];
+                balSelectors.forEach(sel => {
+                    document.querySelectorAll(sel).forEach(el => {
+                        if (el.id === 'headerBalance') {
+                            el.textContent = bal.toFixed(0);
+                        } else if (el.id === 'profileBalance') {
+                            el.textContent = bal.toFixed(2);
+                        } else if (/0\.00|^0$|^0\.0$/i.test((el.textContent || '').trim())) {
+                            el.textContent = bal.toFixed(2);
+                        }
+                    });
+                });
+            }
+
             function syncScriptJsSession(user) {
                 if (user) {
+                    const bal = Number(user.balance ?? BONUS_AMOUNT);
                     const syncedUser = Object.assign({}, user, {
                         username: user.name,
                         fullName: user.name,
                         phoneNumber: user.phone,
+                        balance: bal,
+                        gameBalance: bal,
+                        bonus: bal,
                         isLoggedIn: true,
                         verified: true
                     });
@@ -581,7 +622,6 @@
                     window.currentUser = syncedUser;
                     window.loggedInUser = syncedUser;
                     window.activeUser = syncedUser;
-                    window.userBalance = Number(user.balance || 0);
 
                     const keys = [
                         STORAGE_SESSION_KEY,
@@ -596,12 +636,13 @@
                     localStorage.setItem('isLoggedIn', 'true');
                     localStorage.setItem('loggedIn', 'true');
                     localStorage.setItem('edilbit_logged_in', 'true');
+
+                    applyGameBalanceEverywhere(bal);
                 } else {
                     window.isLoggedIn = false;
                     window.currentUser = null;
                     window.loggedInUser = null;
                     window.activeUser = null;
-                    window.userBalance = 0;
 
                     const keys = [
                         STORAGE_SESSION_KEY,
@@ -613,9 +654,17 @@
                         'user',
                         'isLoggedIn',
                         'loggedIn',
-                        'edilbit_logged_in'
+                        'edilbit_logged_in',
+                        'balance',
+                        'gameBalance',
+                        'userBalance',
+                        'edilbit_balance',
+                        'edilbit_game_balance'
                     ];
-                    keys.forEach(k => localStorage.removeItem(k));
+                    keys.forEach(k => {
+                        localStorage.removeItem(k);
+                        sessionStorage.removeItem(k);
+                    });
                 }
             }
 
@@ -682,15 +731,16 @@
                 const navProfileIcon = document.getElementById('navProfileIcon');
 
                 if (user) {
-                    const bal = Number(user.balance || 0);
+                    const bal = Number(user.balance ?? BONUS_AMOUNT);
                     if (loggedOutHeader) loggedOutHeader.classList.add('hidden');
                     if (loggedInHeader) loggedInHeader.classList.remove('hidden');
-                    if (headerBalance) headerBalance.textContent = bal.toFixed(2);
+                    if (headerBalance) headerBalance.textContent = bal.toFixed(0);
                     if (profileUserName) profileUserName.textContent = user.name || 'User';
                     if (profileUserPhone) profileUserPhone.textContent = user.phone || '';
                     if (profileBalance) profileBalance.textContent = bal.toFixed(2);
                     if (navProfileText) navProfileText.textContent = 'Profile';
                     if (navProfileIcon) navProfileIcon.className = 'fa-solid fa-user';
+                    applyGameBalanceEverywhere(bal);
                 } else {
                     if (loggedOutHeader) loggedOutHeader.classList.remove('hidden');
                     if (loggedInHeader) loggedInHeader.classList.add('hidden');
@@ -699,7 +749,6 @@
                 }
             }
 
-            // Block any false "please register or login" toast from script.js when user is already registered/logged in
             window.showToast = function (msg, ...rest) {
                 const text = String(msg || '');
                 if (getCurrentUser() && /ይመዝገቡ|ይግቡ|login|register/i.test(text) && !/እንኳን ደስ|ተሳካ|Deposit|Withdraw|Failed/i.test(text)) {
@@ -716,7 +765,6 @@
                 window.showToast(msg);
             }
 
-            // Ensure profile nav opens Profile view when logged in
             window.handleProfileNav = function () {
                 if (getCurrentUser()) {
                     if (typeof switchTab === 'function') {
@@ -727,7 +775,6 @@
                 }
             };
 
-            // Prevent auth modal from ever opening while user is authenticated
             window.openAuthModal = function (mode) {
                 if (getCurrentUser()) {
                     openGamesFolderDirectly();
@@ -751,14 +798,28 @@
                 observer.observe(authModalEl, { attributes: true, attributeFilter: ['class'] });
             }
 
-            // Resolve game folder/URL from clicked card or game object so game always opens directly for logged-in users
+            // Build game URL with the user's 50 ETB balance & bonus query params so the game starts with 50 ETB
+            function buildGameUrlWithBalance(baseUrl, bal) {
+                const amount = Number(bal ?? BONUS_AMOUNT);
+                try {
+                    const urlObj = new URL(baseUrl, window.location.href);
+                    urlObj.searchParams.set('balance', String(amount));
+                    urlObj.searchParams.set('bonus', String(amount));
+                    urlObj.searchParams.set('etb', String(amount));
+                    return urlObj.toString();
+                } catch (e) {
+                    const sep = baseUrl.indexOf('?') === -1 ? '?' : '&';
+                    return `${baseUrl}${sep}balance=${encodeURIComponent(amount)}&bonus=${encodeURIComponent(amount)}`;
+                }
+            }
+
             function launchGameDirectly(gameTarget) {
                 const user = getCurrentUser();
                 if (!user) return false;
 
+                const bal = Number(user.balance ?? BONUS_AMOUNT);
                 syncScriptJsSession(user);
 
-                // Extract game title / slug / url from element or object
                 let gameName = '';
                 let explicitUrl = '';
                 if (typeof gameTarget === 'string') {
@@ -780,42 +841,45 @@
                 gameName = String(gameName).trim().split('\n')[0].trim();
 
                 if (explicitUrl && explicitUrl !== '#') {
-                    window.location.href = explicitUrl;
+                    window.location.href = buildGameUrlWithBalance(explicitUrl, bal);
                     return true;
                 }
 
-                // Check if script.js has an existing game modal/iframe launcher we can trigger cleanly
                 const existingGameModal = document.getElementById('gamePlayModal') || document.getElementById('gameModal') || document.getElementById('gameFrameModal');
                 if (existingGameModal) {
                     existingGameModal.classList.remove('hidden');
                     const titleEl = existingGameModal.querySelector('h2, h3, .modal-title, #gameModalTitle');
                     if (titleEl && gameName) titleEl.textContent = gameName;
+                    applyGameBalanceEverywhere(bal);
+                    const iframeEl = existingGameModal.querySelector('iframe');
+                    if (iframeEl && iframeEl.src) {
+                        iframeEl.src = buildGameUrlWithBalance(iframeEl.src, bal);
+                    }
                     return true;
                 }
 
-                // Navigate to game folder path if available in games list or slug
                 if (gameName) {
                     const slug = gameName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                    let targetPath = 'games/' + slug + '/index.html';
                     if (Array.isArray(window.gamesData)) {
                         const found = window.gamesData.find(g => (g.name || g.title || '').toLowerCase() === gameName.toLowerCase());
                         if (found && (found.url || found.folder || found.path)) {
-                            window.location.href = found.url || found.folder || found.path;
-                            return true;
+                            targetPath = found.url || found.folder || found.path;
                         }
                     }
-                    window.location.href = 'games/' + slug + '/index.html';
+                    window.location.href = buildGameUrlWithBalance(targetPath, bal);
                     return true;
                 }
 
                 return false;
             }
 
-            // Wrap common game-launching function names in script.js so they never fail auth check when logged in
             ['openGame', 'playGame', 'launchGame', 'startGame', 'selectGame'].forEach(fnName => {
                 const origFn = window[fnName];
                 window[fnName] = function (...args) {
                     const user = getCurrentUser();
                     if (user) {
+                        const bal = Number(user.balance ?? BONUS_AMOUNT);
                         syncScriptJsSession(user);
                         if (typeof origFn === 'function') {
                             try {
@@ -823,8 +887,9 @@
                             } catch (e) {}
                         }
                         if (authModalEl) authModalEl.classList.add('hidden');
-                        // If script.js still blocked opening (no modal shown and no navigation started), launch directly
+                        applyGameBalanceEverywhere(bal);
                         setTimeout(() => {
+                            applyGameBalanceEverywhere(bal);
                             const gameModal = document.getElementById('gamePlayModal') || document.getElementById('gameModal') || document.getElementById('gameFrameModal');
                             const modalOpened = gameModal && !gameModal.classList.contains('hidden');
                             if (!modalOpened) {
@@ -839,18 +904,20 @@
                 };
             });
 
-            // Capture clicks on game cards: if logged in, prevent any login block and open the game directly
             document.addEventListener('click', function (e) {
                 const activeUser = getCurrentUser();
                 if (!activeUser) return;
 
+                const bal = Number(activeUser.balance ?? BONUS_AMOUNT);
                 syncScriptJsSession(activeUser);
 
                 const gameCard = e.target.closest('#activeGamesGrid > *, #comingSoonGrid > *, #quickGamesBar > *, .game-card, .quick-game-item, [data-game]');
                 if (gameCard) {
                     if (authModalEl) authModalEl.classList.add('hidden');
+                    applyGameBalanceEverywhere(bal);
                     setTimeout(() => {
                         if (authModalEl) authModalEl.classList.add('hidden');
+                        applyGameBalanceEverywhere(bal);
                         const gameModal = document.getElementById('gamePlayModal') || document.getElementById('gameModal') || document.getElementById('gameFrameModal');
                         const modalOpened = gameModal && !gameModal.classList.contains('hidden');
                         if (!modalOpened) {
@@ -860,7 +927,6 @@
                 }
             }, true);
 
-            // Logout handler
             window.logoutUser = function () {
                 setCurrentUser(null);
                 updateUserUI(null);
@@ -875,7 +941,6 @@
                 notifyUser('Logged out.');
             };
 
-            // Restrict phone inputs to digits only while typing
             ['regPhone', 'loginPhone', 'withdrawPhoneInput'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) {
@@ -885,7 +950,6 @@
                 }
             });
 
-            // Registration handler: 50 ETB bonus, unique phone, full 10-digit phone, 8-char password, immediate playable state
             window.handleRegister = function (event) {
                 if (event) event.preventDefault();
 
@@ -931,6 +995,7 @@
                     phone: phone,
                     password: pass,
                     balance: BONUS_AMOUNT,
+                    gameBalance: BONUS_AMOUNT,
                     bonusBalance: BONUS_AMOUNT,
                     hasDeposited: false,
                     createdAt: new Date().toISOString()
@@ -952,7 +1017,7 @@
                 }
 
                 openGamesFolderDirectly();
-                notifyUser('እንኳን ደስ አሎት! 50 ብር ቦነስ ወደ አካውንትዎ ገብቷል፤ አሁን መጫወት ይችላሉ።');
+                notifyUser('እንኳን ደስ አሎት! 50 ብር ቦነስ ወደ አካውንትዎና ወደ ጌም ገብቷል፤ በ50 ብሩ መጫወት ይችላሉ።');
                 return false;
             };
 
@@ -979,6 +1044,10 @@
                     return false;
                 }
 
+                if (typeof matched.balance !== 'number') {
+                    matched.balance = BONUS_AMOUNT;
+                }
+
                 setCurrentUser(matched);
                 updateUserUI(matched);
 
@@ -993,7 +1062,6 @@
                 return false;
             };
 
-            // Withdraw handler: shows required English message if user has registration bonus and hasn't deposited
             window.submitWithdraw = function () {
                 const user = getCurrentUser();
                 const amountVal = Number(document.getElementById('withdrawAmountInput')?.value || 0);
@@ -1043,7 +1111,6 @@
                 document.getElementById('pendingSubtext').textContent = 'Your withdrawal request has been received.';
             };
 
-            // Deposit confirmation: single-use Transaction ID / SMS; second use fails
             window.confirmFinalDeposit = function () {
                 const rawRef = (document.getElementById('transactionRefInput')?.value || '').trim();
                 const txKey = normalizeTransactionKey(rawRef);
@@ -1096,9 +1163,11 @@
                 }
             };
 
-            // Initialize UI state on page load
             const existingSession = getCurrentUser();
             if (existingSession) {
+                if (typeof existingSession.balance !== 'number') {
+                    existingSession.balance = BONUS_AMOUNT;
+                }
                 setCurrentUser(existingSession);
                 updateUserUI(existingSession);
             }
