@@ -538,6 +538,11 @@
             const STORAGE_SESSION_KEY = 'edilbit_current_user_v1';
             const STORAGE_USED_TX_KEY = 'edilbit_used_tx_ids_v1';
 
+            // Capture original script.js functions before wrapping
+            const origShowToast = window.showToast;
+            const origOpenAuthModal = window.openAuthModal;
+            const origLogoutUser = window.logoutUser;
+
             function getUsers() {
                 try {
                     return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || [];
@@ -548,6 +553,11 @@
 
             function saveUsers(users) {
                 localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+                // Keep script.js registered users list synced if used
+                try {
+                    localStorage.setItem('edilbit_users', JSON.stringify(users));
+                    localStorage.setItem('users', JSON.stringify(users));
+                } catch (e) {}
             }
 
             function getCurrentUser() {
@@ -558,27 +568,59 @@
                 }
             }
 
-            function setCurrentUser(user) {
+            function syncScriptJsSession(user) {
                 if (user) {
-                    localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(user));
-                    // Sync common global session keys that external script.js might inspect
+                    const syncedUser = Object.assign({}, user, {
+                        username: user.name,
+                        fullName: user.name,
+                        phoneNumber: user.phone,
+                        isLoggedIn: true,
+                        verified: true
+                    });
                     window.isLoggedIn = true;
-                    window.currentUser = user;
-                    window.loggedInUser = user;
+                    window.currentUser = syncedUser;
+                    window.loggedInUser = syncedUser;
+                    window.activeUser = syncedUser;
+                    window.userBalance = Number(user.balance || 0);
+
+                    const keys = [
+                        STORAGE_SESSION_KEY,
+                        'edilbit_user',
+                        'edilbit_current_user',
+                        'edilbitUser',
+                        'currentUser',
+                        'loggedInUser',
+                        'user'
+                    ];
+                    keys.forEach(k => localStorage.setItem(k, JSON.stringify(syncedUser)));
                     localStorage.setItem('isLoggedIn', 'true');
                     localStorage.setItem('loggedIn', 'true');
-                    localStorage.setItem('currentUser', JSON.stringify(user));
-                    localStorage.setItem('user', JSON.stringify(user));
+                    localStorage.setItem('edilbit_logged_in', 'true');
                 } else {
-                    localStorage.removeItem(STORAGE_SESSION_KEY);
                     window.isLoggedIn = false;
                     window.currentUser = null;
                     window.loggedInUser = null;
-                    localStorage.removeItem('isLoggedIn');
-                    localStorage.removeItem('loggedIn');
-                    localStorage.removeItem('currentUser');
-                    localStorage.removeItem('user');
+                    window.activeUser = null;
+                    window.userBalance = 0;
+
+                    const keys = [
+                        STORAGE_SESSION_KEY,
+                        'edilbit_user',
+                        'edilbit_current_user',
+                        'edilbitUser',
+                        'currentUser',
+                        'loggedInUser',
+                        'user',
+                        'isLoggedIn',
+                        'loggedIn',
+                        'edilbit_logged_in'
+                    ];
+                    keys.forEach(k => localStorage.removeItem(k));
                 }
+            }
+
+            function setCurrentUser(user) {
+                syncScriptJsSession(user);
             }
 
             function getUsedTransactions() {
@@ -657,25 +699,35 @@
                 }
             }
 
-            function notifyUser(msg) {
-                if (typeof showToast === 'function') {
-                    showToast(msg);
+            // Block any false "please register or login" toast from script.js when user is already registered/logged in
+            window.showToast = function (msg, ...rest) {
+                const text = String(msg || '');
+                if (getCurrentUser() && /ይመዝገቡ|ይግቡ|login|register/i.test(text) && !/እንኳን ደስ|ተሳካ|Deposit|Withdraw|Failed/i.test(text)) {
+                    return;
+                }
+                if (typeof origShowToast === 'function') {
+                    return origShowToast(msg, ...rest);
                 } else {
-                    alert(msg);
+                    alert(text);
                 }
+            };
+
+            function notifyUser(msg) {
+                window.showToast(msg);
             }
 
-            // Once registered or logged in (until logout), never prompt for Login when clicking games
-            function preventLoginPromptWhenAuthenticated() {
-                const authModal = document.getElementById('authModal');
-                const activeUser = getCurrentUser();
-                if (activeUser && authModal && !authModal.classList.contains('hidden')) {
-                    authModal.classList.add('hidden');
+            // Ensure profile nav opens Profile view when logged in
+            window.handleProfileNav = function () {
+                if (getCurrentUser()) {
+                    if (typeof switchTab === 'function') {
+                        switchTab('profile');
+                    }
+                } else {
+                    window.openAuthModal('login');
                 }
-            }
+            };
 
-            // Intercept game clicks / launch calls when user is already registered & logged in
-            const origOpenAuthModal = window.openAuthModal;
+            // Prevent auth modal from ever opening while user is authenticated
             window.openAuthModal = function (mode) {
                 if (getCurrentUser()) {
                     openGamesFolderDirectly();
@@ -689,7 +741,6 @@
                 }
             };
 
-            // Watch for any script.js attempt to show authModal while user is logged in
             const authModalEl = document.getElementById('authModal');
             if (authModalEl && typeof MutationObserver !== 'undefined') {
                 const observer = new MutationObserver(() => {
@@ -700,29 +751,128 @@
                 observer.observe(authModalEl, { attributes: true, attributeFilter: ['class'] });
             }
 
-            // Capture clicks inside game grids so logged-in users proceed directly without login prompts
+            // Resolve game folder/URL from clicked card or game object so game always opens directly for logged-in users
+            function launchGameDirectly(gameTarget) {
+                const user = getCurrentUser();
+                if (!user) return false;
+
+                syncScriptJsSession(user);
+
+                // Extract game title / slug / url from element or object
+                let gameName = '';
+                let explicitUrl = '';
+                if (typeof gameTarget === 'string') {
+                    gameName = gameTarget;
+                } else if (gameTarget && typeof gameTarget === 'object') {
+                    if (gameTarget.nodeType === 1) {
+                        explicitUrl = gameTarget.getAttribute('data-url') || gameTarget.getAttribute('data-href') || gameTarget.getAttribute('href') || '';
+                        gameName = gameTarget.getAttribute('data-game') ||
+                                   gameTarget.getAttribute('data-name') ||
+                                   gameTarget.getAttribute('data-title') ||
+                                   (gameTarget.querySelector('h4, h3, .game-title, .game-name, span')?.textContent || '') ||
+                                   gameTarget.textContent || '';
+                    } else {
+                        explicitUrl = gameTarget.url || gameTarget.link || gameTarget.path || '';
+                        gameName = gameTarget.name || gameTarget.title || gameTarget.id || '';
+                    }
+                }
+
+                gameName = String(gameName).trim().split('\n')[0].trim();
+
+                if (explicitUrl && explicitUrl !== '#') {
+                    window.location.href = explicitUrl;
+                    return true;
+                }
+
+                // Check if script.js has an existing game modal/iframe launcher we can trigger cleanly
+                const existingGameModal = document.getElementById('gamePlayModal') || document.getElementById('gameModal') || document.getElementById('gameFrameModal');
+                if (existingGameModal) {
+                    existingGameModal.classList.remove('hidden');
+                    const titleEl = existingGameModal.querySelector('h2, h3, .modal-title, #gameModalTitle');
+                    if (titleEl && gameName) titleEl.textContent = gameName;
+                    return true;
+                }
+
+                // Navigate to game folder path if available in games list or slug
+                if (gameName) {
+                    const slug = gameName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                    if (Array.isArray(window.gamesData)) {
+                        const found = window.gamesData.find(g => (g.name || g.title || '').toLowerCase() === gameName.toLowerCase());
+                        if (found && (found.url || found.folder || found.path)) {
+                            window.location.href = found.url || found.folder || found.path;
+                            return true;
+                        }
+                    }
+                    window.location.href = 'games/' + slug + '/index.html';
+                    return true;
+                }
+
+                return false;
+            }
+
+            // Wrap common game-launching function names in script.js so they never fail auth check when logged in
+            ['openGame', 'playGame', 'launchGame', 'startGame', 'selectGame'].forEach(fnName => {
+                const origFn = window[fnName];
+                window[fnName] = function (...args) {
+                    const user = getCurrentUser();
+                    if (user) {
+                        syncScriptJsSession(user);
+                        if (typeof origFn === 'function') {
+                            try {
+                                origFn.apply(this, args);
+                            } catch (e) {}
+                        }
+                        if (authModalEl) authModalEl.classList.add('hidden');
+                        // If script.js still blocked opening (no modal shown and no navigation started), launch directly
+                        setTimeout(() => {
+                            const gameModal = document.getElementById('gamePlayModal') || document.getElementById('gameModal') || document.getElementById('gameFrameModal');
+                            const modalOpened = gameModal && !gameModal.classList.contains('hidden');
+                            if (!modalOpened) {
+                                launchGameDirectly(args[0]);
+                            }
+                        }, 60);
+                        return;
+                    }
+                    if (typeof origFn === 'function') {
+                        return origFn.apply(this, args);
+                    }
+                };
+            });
+
+            // Capture clicks on game cards: if logged in, prevent any login block and open the game directly
             document.addEventListener('click', function (e) {
                 const activeUser = getCurrentUser();
                 if (!activeUser) return;
 
-                const gameCard = e.target.closest('#activeGamesGrid > *, #comingSoonGrid > *, #quickGamesBar > *, .game-card, [data-game]');
+                syncScriptJsSession(activeUser);
+
+                const gameCard = e.target.closest('#activeGamesGrid > *, #comingSoonGrid > *, #quickGamesBar > *, .game-card, .quick-game-item, [data-game]');
                 if (gameCard) {
-                    preventLoginPromptWhenAuthenticated();
-                    setTimeout(preventLoginPromptWhenAuthenticated, 0);
-                    setTimeout(preventLoginPromptWhenAuthenticated, 50);
+                    if (authModalEl) authModalEl.classList.add('hidden');
+                    setTimeout(() => {
+                        if (authModalEl) authModalEl.classList.add('hidden');
+                        const gameModal = document.getElementById('gamePlayModal') || document.getElementById('gameModal') || document.getElementById('gameFrameModal');
+                        const modalOpened = gameModal && !gameModal.classList.contains('hidden');
+                        if (!modalOpened) {
+                            launchGameDirectly(gameCard);
+                        }
+                    }, 80);
                 }
             }, true);
 
-            // Wrap logoutUser if defined in script.js so logging out clears session cleanly
-            const origLogoutUser = window.logoutUser;
+            // Logout handler
             window.logoutUser = function () {
                 setCurrentUser(null);
                 updateUserUI(null);
                 if (typeof origLogoutUser === 'function') {
-                    origLogoutUser();
-                } else {
-                    notifyUser('Logged out.');
+                    try {
+                        origLogoutUser();
+                    } catch (e) {}
                 }
+                if (typeof switchTab === 'function') {
+                    switchTab('games');
+                }
+                notifyUser('Logged out.');
             };
 
             // Restrict phone inputs to digits only while typing
@@ -735,7 +885,7 @@
                 }
             });
 
-            // Registration handler: 50 ETB bonus, unique phone, full 10-digit phone, 8-char alphanumeric/any password, direct open to Games folder
+            // Registration handler: 50 ETB bonus, unique phone, full 10-digit phone, 8-char password, immediate playable state
             window.handleRegister = function (event) {
                 if (event) event.preventDefault();
 
@@ -802,7 +952,7 @@
                 }
 
                 openGamesFolderDirectly();
-                notifyUser('እንኳን ደስ አሉ! የ50 ብር ቦነስ ተሰጥቶዎታል፤ ወደ ጌም ተከፍቷል።');
+                notifyUser('እንኳን ደስ አሎት! 50 ብር ቦነስ ወደ አካውንትዎ ገብቷል፤ አሁን መጫወት ይችላሉ።');
                 return false;
             };
 
