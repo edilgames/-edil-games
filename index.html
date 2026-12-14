@@ -432,6 +432,10 @@
 
                     <!-- WITHDRAW PANEL -->
                     <div id="withdrawPanel" class="tx-step-stack hidden">
+                        <div id="withdrawDepositNotice" class="warning-box">
+                            Please deposit first before withdrawing.
+                        </div>
+
                         <div class="form-group">
                             <label class="field-label" for="withdrawAmountInput">የሚወጣ መጠን (ብር)</label>
                             <div class="amount-input-box">
@@ -537,10 +541,12 @@
             const STORAGE_USERS_KEY = 'edilbit_users_v1';
             const STORAGE_SESSION_KEY = 'edilbit_current_user_v1';
             const STORAGE_USED_TX_KEY = 'edilbit_used_tx_ids_v1';
+            const DEPOSIT_REQUIRED_MSG = 'Please deposit first before withdrawing.';
 
             const origShowToast = window.showToast;
             const origOpenAuthModal = window.openAuthModal;
             const origLogoutUser = window.logoutUser;
+            const origSetDwTab = window.setDwTab;
 
             function getUsers() {
                 try {
@@ -566,7 +572,6 @@
                 }
             }
 
-            // Ensure the user's 50 ETB bonus (or updated balance) is stored in every balance & game-balance key
             function applyGameBalanceEverywhere(balanceAmount) {
                 const bal = Number(balanceAmount ?? BONUS_AMOUNT);
                 window.userBalance = bal;
@@ -582,7 +587,6 @@
                 sessionStorage.setItem('balance', String(bal));
                 sessionStorage.setItem('gameBalance', String(bal));
 
-                // Update any visible balance elements inside game modals or headers
                 const balSelectors = [
                     '#headerBalance',
                     '#profileBalance',
@@ -720,6 +724,17 @@
                 }
             }
 
+            function updateWithdrawNotice(user) {
+                const notice = document.getElementById('withdrawDepositNotice');
+                if (!notice) return;
+                if (!user || !user.hasDeposited) {
+                    notice.textContent = DEPOSIT_REQUIRED_MSG;
+                    notice.classList.remove('hidden');
+                } else {
+                    notice.classList.add('hidden');
+                }
+            }
+
             function updateUserUI(user) {
                 const loggedOutHeader = document.getElementById('loggedOutHeader');
                 const loggedInHeader = document.getElementById('loggedInHeader');
@@ -747,6 +762,7 @@
                     if (navProfileText) navProfileText.textContent = 'Login';
                     if (navProfileIcon) navProfileIcon.className = 'fa-solid fa-right-to-bracket';
                 }
+                updateWithdrawNotice(user);
             }
 
             window.showToast = function (msg, ...rest) {
@@ -798,7 +814,6 @@
                 observer.observe(authModalEl, { attributes: true, attributeFilter: ['class'] });
             }
 
-            // Build game URL with the user's 50 ETB balance & bonus query params so the game starts with 50 ETB
             function buildGameUrlWithBalance(baseUrl, bal) {
                 const amount = Number(bal ?? BONUS_AMOUNT);
                 try {
@@ -926,6 +941,16 @@
                     }, 80);
                 }
             }, true);
+
+            if (typeof origSetDwTab === 'function') {
+                window.setDwTab = function (tab, ...rest) {
+                    const res = origSetDwTab.apply(this, [tab, ...rest]);
+                    if (tab === 'withdraw') {
+                        updateWithdrawNotice(getCurrentUser());
+                    }
+                    return res;
+                };
+            }
 
             window.logoutUser = function () {
                 setCurrentUser(null);
@@ -1073,7 +1098,8 @@
                 }
 
                 if (!user.hasDeposited) {
-                    notifyUser('Please deposit first before withdrawing your registration bonus.');
+                    updateWithdrawNotice(user);
+                    notifyUser(DEPOSIT_REQUIRED_MSG);
                     return;
                 }
 
@@ -1175,3 +1201,6 @@
     </script>
 </body>
 </html>
+```[cite: 1]
+
+ጨዋታውን ስትነካ አሁንም የማይከፈት ከሆነ፣ የጨዋታ ፋይሎቹ የት ፎልደር ወይም modal ውስጥ እንደተቀመጡ (ወይም `script.js` ውስጥ ያለውን የጨዋታ መክፈቻ ኮድ) ብታካፍለኝ በትክክል አገናኝልሃለሁ።
