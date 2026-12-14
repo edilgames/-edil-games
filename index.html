@@ -72,8 +72,8 @@
     <!-- MAIN CONTENT CONTAINER -->
     <main class="main-container">
 
-        <!-- ==================== GAMES VIEW (HOME / GAMES FOLDER) ==================== -->
-        <section id="view-games" class="page-view active" data-folder="games">
+        <!-- ==================== GAMES VIEW (HOME) ==================== -->
+        <section id="view-games" class="page-view active">
             <div class="banner-slider">
                 <div class="slides-wrapper" id="bannerSlides">
                     <div class="slide"><canvas id="bannerCanvas0" width="800" height="310"></canvas></div>
@@ -114,9 +114,9 @@
             <div class="games-grid" id="activeGamesGrid"></div>
 
             <div class="section-header" style="margin-top: 26px;">
-                <h3>ALL GAMES</h3>
+                <h3>UPCOMING GAMES</h3>
                 <div class="section-controls">
-                    <span class="badge-count" id="extraGamesCountBadge">24 GAMES</span>
+                    <span class="badge-soon">30 COMING SOON</span>
                 </div>
             </div>
 
@@ -194,8 +194,26 @@
                 </div>
 
                 <div id="promoInputArea" class="promo-input-box hidden">
-                    <input type="text" id="promoCodeField" placeholder="Enter promo code">
+                    <input type="text" id="promoCodeField" placeholder="Enter promo code (e.g. EDIL25)">
                     <button type="button" onclick="redeemPromoCode()">Apply</button>
+                </div>
+
+                <div class="reg-bonus-card" onclick="openAuthModal('register')">
+                    <div class="reg-bonus-banner">
+                        <span class="reg-pill">REGISTRATION BONUS</span>
+                        <h2>NEW HERE?</h2>
+                        <p class="enjoy-txt">ENJOY</p>
+                        <div class="etb-glow">25 ETB</div>
+                        <p class="on-us-txt">ON US!</p>
+                        <small>Your ዕድል ቢት adventure starts here.</small>
+                    </div>
+                    <div class="reg-bonus-footer">
+                        <div>
+                            <h4>Registration Bonus</h4>
+                            <p>New Here? Enjoy 25 ETB on us!</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
                 </div>
             </div>
         </section>
@@ -292,8 +310,12 @@
             </div>
 
             <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="step-row">
+                    <div class="step-bar"><div class="step-fill"></div></div>
+                    <span class="step-txt">ደረጃ 1 ከ 2</span>
+                </div>
                 <h2 class="auth-title">Create an account</h2>
-                <p class="auth-subtitle">አካውንት ይፍጠሩ፤ በቀጥታ ወደ ጌም ይገባሉ።</p>
+                <p class="auth-subtitle">ቁጥርዎን ለማረጋገጥ በቴሌግራም ኮድ እንልክልዎታለን::</p>
 
                 <div class="input-group">
                     <label>ሙሉ ስም</label>
@@ -306,24 +328,23 @@
                 <div class="input-group">
                     <label>ስልክ ቁጥር</label>
                     <div class="input-field">
-                        <input type="tel" id="regPhone" placeholder="09XXXXXXXX" inputmode="numeric" maxlength="10" pattern="09[0-9]{8}" required>
+                        <input type="tel" id="regPhone" placeholder="09XXXXXXXX" pattern="[0-9]{10}" required>
                         <i class="fa-solid fa-phone"></i>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል (8 ቁምፊ - ፊደል ወይም ቁጥር)</label>
+                    <label>የይለፍ ቃል</label>
                     <div class="input-field">
-                        <input type="password" id="regPass" placeholder="8 characters (letters or numbers)" minlength="8" maxlength="8" required>
+                        <input type="password" id="regPass" placeholder="ቢያንስ 4 ፊደላት" minlength="4" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('regPass')"></i>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል ያረጋግጡ (8 ቁምፊ)</label>
+                    <label>የይለፍ ቃል ያረጋግጡ</label>
                     <div class="input-field">
-                        <input type="password" id="regPassConfirm" placeholder="Re-enter 8-character password" minlength="8" maxlength="8" required>
-                        <i class="fa-regular fa-eye" onclick="togglePass('regPassConfirm')"></i>
+                        <input type="password" id="regPassConfirm" placeholder="የይለፍ ቃልዎን ይድገሙ" minlength="4" required>
                     </div>
                 </div>
 
@@ -339,15 +360,15 @@
                 <div class="input-group">
                     <label>ስልክ ቁጥር</label>
                     <div class="input-field">
-                        <input type="tel" id="loginPhone" placeholder="09XXXXXXXX" inputmode="numeric" maxlength="10" required>
+                        <input type="tel" id="loginPhone" placeholder="09XXXXXXXX" required>
                         <i class="fa-solid fa-phone"></i>
                     </div>
                 </div>
 
                 <div class="input-group">
-                    <label>የይለፍ ቃል (8 ቁምፊ)</label>
+                    <label>የይለፍ ቃል</label>
                     <div class="input-field">
-                        <input type="password" id="loginPass" placeholder="8-character password" minlength="8" maxlength="8" required>
+                        <input type="password" id="loginPass" placeholder="የይለፍ ቃል ያስገቡ" required>
                         <i class="fa-regular fa-eye" onclick="togglePass('loginPass')"></i>
                     </div>
                 </div>
@@ -410,22 +431,18 @@
 
                     <!-- WITHDRAW PANEL -->
                     <div id="withdrawPanel" class="tx-step-stack hidden">
-                        <div id="withdrawDepositNotice" class="warning-box">
-                            Please deposit at least 500 ETB before withdrawing.
-                        </div>
-
                         <div class="form-group">
-                            <label class="field-label" for="withdrawAmountInput">የሚወጣ መጠን (ብር)</label>
+                            <label class="field-label" for="withdrawAmountInput">የሚወጣ መጠን (ብር) - Minimum 500 ETB</label>
                             <div class="amount-input-box">
                                 <span class="etb-prefix">ETB</span>
-                                <input type="number" id="withdrawAmountInput" placeholder="50.00" min="50">
+                                <input type="number" id="withdrawAmountInput" placeholder="500.00" min="500">
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label class="field-label" for="withdrawPhoneInput">የእርስዎ Telebirr ስልክ ቁጥር</label>
                             <div class="input-field">
-                                <input type="tel" id="withdrawPhoneInput" placeholder="09XXXXXXXX" maxlength="10">
+                                <input type="tel" id="withdrawPhoneInput" placeholder="09XXXXXXXX">
                             </div>
                         </div>
 
@@ -467,23 +484,23 @@
                         <textarea id="transactionRefInput" class="sms-textarea" rows="5" placeholder="የግብይት ማጣቀሻውን ወይም ሙሉ መልእክቱን ይለጥፉ"></textarea>
                     </div>
 
-                    <p class="helper-note">ማጣቀሻውን ብቻ ወይም ሙሉ ማረጋገጫ ጽሑፉን ይለጥፉ:: እያንዳንዱ Transaction ID / SMS አንዴ ብቻ ነው የሚሰራው::</p>
+                    <p class="helper-note">ማጣቀሻውን ብቻ ወይም ሙሉ ማረጋገጫ ጽሑፉን ይለጥፉ:: ለማረጋገጫ የሚላከው የተገኘው ማጣቀሻ ብቻ ነው::</p>
 
                     <button type="button" class="primary-emerald-btn confirm-deposit-btn" onclick="confirmFinalDeposit()">ገንዘብ ማስገባትን ያረጋግጡ</button>
                 </div>
             </div>
 
-            <!-- STEP 3: PENDING / STATUS CONFIRMATION -->
+            <!-- STEP 3: PENDING AGENT CONFIRMATION -->
             <div id="pendingConfirmationStep" class="hidden">
                 <div class="tx-step-stack">
                     <div class="modal-header-row">
-                        <h2 id="statusHeaderTitle">Transaction Pending</h2>
+                        <h2>Transaction Pending</h2>
                         <button type="button" class="close-circle-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
                     </div>
 
                     <div class="pending-box">
                         <div class="spinner-ring">
-                            <i class="fa-solid fa-hourglass-half" id="statusIcon"></i>
+                            <i class="fa-solid fa-hourglass-half"></i>
                         </div>
                         <h3 id="pendingTitle">Please wait until the agent confirms your transaction.</h3>
                         <p id="pendingSubtext">Your request has been received and is waiting for agent verification. Your balance will be updated once confirmed.</p>
@@ -498,7 +515,7 @@
                             </div>
                             <div>
                                 <span>Status:</span>
-                                <strong class="status-pending-badge" id="pendingStatusBadge">Waiting Agent Confirm</strong>
+                                <strong class="status-pending-badge">Waiting Agent Confirm</strong>
                             </div>
                         </div>
                         <button type="button" class="primary-emerald-btn" onclick="closeDepositModal()">OK</button>
@@ -513,694 +530,6 @@
     <div id="toast" class="toast hidden"></div>
 
     <script src="script.js"></script>
-    <script>
-        (function () {
-            const INITIAL_BALANCE = 0;
-            const MIN_DEPOSIT_AMOUNT = 500;
-            const STORAGE_USERS_KEY = 'edilbit_users_v1';
-            const STORAGE_SESSION_KEY = 'edilbit_current_user_v1';
-            const STORAGE_USED_TX_KEY = 'edilbit_used_tx_ids_v1';
-            const DEPOSIT_REQUIRED_MSG = 'Please deposit first before withdrawing.';
-
-            const origShowToast = window.showToast;
-            const origOpenAuthModal = window.openAuthModal;
-            const origLogoutUser = window.logoutUser;
-            const origSetDwTab = window.setDwTab;
-            const origProceedToTransfer = window.proceedToTransfer;
-
-            function getUsers() {
-                try {
-                    return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || [];
-                } catch (e) {
-                    return [];
-                }
-            }
-
-            function saveUsers(users) {
-                localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
-                try {
-                    localStorage.setItem('edilbit_users', JSON.stringify(users));
-                    localStorage.setItem('users', JSON.stringify(users));
-                } catch (e) {}
-            }
-
-            function getCurrentUser() {
-                try {
-                    return JSON.parse(localStorage.getItem(STORAGE_SESSION_KEY)) || null;
-                } catch (e) {
-                    return null;
-                }
-            }
-
-            function applyGameBalanceEverywhere(balanceAmount) {
-                const bal = Number(balanceAmount ?? INITIAL_BALANCE);
-                window.userBalance = bal;
-                window.gameBalance = bal;
-                window.balance = bal;
-                window.bonusBalance = 0;
-
-                localStorage.setItem('balance', String(bal));
-                localStorage.setItem('gameBalance', String(bal));
-                localStorage.setItem('userBalance', String(bal));
-                localStorage.setItem('edilbit_balance', String(bal));
-                localStorage.setItem('edilbit_game_balance', String(bal));
-                sessionStorage.setItem('balance', String(bal));
-                sessionStorage.setItem('gameBalance', String(bal));
-
-                const balSelectors = [
-                    '#headerBalance',
-                    '#profileBalance',
-                    '#gameBalance',
-                    '#playerBalance',
-                    '.game-balance',
-                    '.player-balance',
-                    '[data-balance]'
-                ];
-                balSelectors.forEach(sel => {
-                    document.querySelectorAll(sel).forEach(el => {
-                        if (el.id === 'headerBalance') {
-                            el.textContent = bal.toFixed(0);
-                        } else if (el.id === 'profileBalance') {
-                            el.textContent = bal.toFixed(2);
-                        } else if (/0\.00|^0$|^0\.0$/i.test((el.textContent || '').trim())) {
-                            el.textContent = bal.toFixed(2);
-                        }
-                    });
-                });
-            }
-
-            function syncScriptJsSession(user) {
-                if (user) {
-                    const bal = Number(user.balance ?? INITIAL_BALANCE);
-                    const syncedUser = Object.assign({}, user, {
-                        username: user.name,
-                        fullName: user.name,
-                        phoneNumber: user.phone,
-                        balance: bal,
-                        gameBalance: bal,
-                        bonus: 0,
-                        isLoggedIn: true,
-                        verified: true
-                    });
-                    window.isLoggedIn = true;
-                    window.currentUser = syncedUser;
-                    window.loggedInUser = syncedUser;
-                    window.activeUser = syncedUser;
-
-                    const keys = [
-                        STORAGE_SESSION_KEY,
-                        'edilbit_user',
-                        'edilbit_current_user',
-                        'edilbitUser',
-                        'currentUser',
-                        'loggedInUser',
-                        'user'
-                    ];
-                    keys.forEach(k => localStorage.setItem(k, JSON.stringify(syncedUser)));
-                    localStorage.setItem('isLoggedIn', 'true');
-                    localStorage.setItem('loggedIn', 'true');
-                    localStorage.setItem('edilbit_logged_in', 'true');
-
-                    applyGameBalanceEverywhere(bal);
-                } else {
-                    window.isLoggedIn = false;
-                    window.currentUser = null;
-                    window.loggedInUser = null;
-                    window.activeUser = null;
-
-                    const keys = [
-                        STORAGE_SESSION_KEY,
-                        'edilbit_user',
-                        'edilbit_current_user',
-                        'edilbitUser',
-                        'currentUser',
-                        'loggedInUser',
-                        'user',
-                        'isLoggedIn',
-                        'loggedIn',
-                        'edilbit_logged_in',
-                        'balance',
-                        'gameBalance',
-                        'userBalance',
-                        'edilbit_balance',
-                        'edilbit_game_balance'
-                    ];
-                    keys.forEach(k => {
-                        localStorage.removeItem(k);
-                        sessionStorage.removeItem(k);
-                    });
-                }
-            }
-
-            function setCurrentUser(user) {
-                syncScriptJsSession(user);
-            }
-
-            function getUsedTransactions() {
-                try {
-                    return JSON.parse(localStorage.getItem(STORAGE_USED_TX_KEY)) || [];
-                } catch (e) {
-                    return [];
-                }
-            }
-
-            function markTransactionUsed(txKey) {
-                const used = getUsedTransactions();
-                if (!used.includes(txKey)) {
-                    used.push(txKey);
-                    localStorage.setItem(STORAGE_USED_TX_KEY, JSON.stringify(used));
-                }
-            }
-
-            function normalizeTransactionKey(rawInput) {
-                const cleaned = (rawInput || '').trim().replace(/\s+/g, ' ');
-                if (!cleaned) return '';
-
-                const refMatch = cleaned.match(/(?:tx(?:n)?\s*(?:id|no|num)?[:\s#-]*|ref(?:erence)?[:\s#-]*|id[:\s#-]*)\s*([A-Za-z0-9_-]{5,30})/i);
-                if (refMatch && refMatch[1]) {
-                    return 'TX:' + refMatch[1].toUpperCase();
-                }
-
-                if (/^[A-Za-z0-9_-]{5,30}$/.test(cleaned)) {
-                    return 'TX:' + cleaned.toUpperCase();
-                }
-
-                return 'MSG:' + cleaned.toUpperCase();
-            }
-
-            function openGamesFolderDirectly() {
-                const gamesSection = document.getElementById('view-games');
-                if (gamesSection) {
-                    gamesSection.setAttribute('data-folder-open', 'true');
-                }
-                if (typeof switchTab === 'function') {
-                    switchTab('games');
-                } else {
-                    document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
-                    if (gamesSection) gamesSection.classList.add('active');
-                    document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
-                    const navGames = document.getElementById('nav-games');
-                    if (navGames) navGames.classList.add('active');
-                }
-            }
-
-            function updateWithdrawNotice(user) {
-                const notice = document.getElementById('withdrawDepositNotice');
-                if (!notice) return;
-                if (!user || !user.hasDeposited) {
-                    notice.textContent = DEPOSIT_REQUIRED_MSG;
-                    notice.classList.remove('hidden');
-                } else {
-                    notice.classList.add('hidden');
-                }
-            }
-
-            function updateUserUI(user) {
-                const loggedOutHeader = document.getElementById('loggedOutHeader');
-                const loggedInHeader = document.getElementById('loggedInHeader');
-                const headerBalance = document.getElementById('headerBalance');
-                const profileUserName = document.getElementById('profileUserName');
-                const profileUserPhone = document.getElementById('profileUserPhone');
-                const profileBalance = document.getElementById('profileBalance');
-                const navProfileText = document.getElementById('navProfileText');
-                const navProfileIcon = document.getElementById('navProfileIcon');
-
-                if (user) {
-                    const bal = Number(user.balance ?? INITIAL_BALANCE);
-                    if (loggedOutHeader) loggedOutHeader.classList.add('hidden');
-                    if (loggedInHeader) loggedInHeader.classList.remove('hidden');
-                    if (headerBalance) headerBalance.textContent = bal.toFixed(0);
-                    if (profileUserName) profileUserName.textContent = user.name || 'User';
-                    if (profileUserPhone) profileUserPhone.textContent = user.phone || '';
-                    if (profileBalance) profileBalance.textContent = bal.toFixed(2);
-                    if (navProfileText) navProfileText.textContent = 'Profile';
-                    if (navProfileIcon) navProfileIcon.className = 'fa-solid fa-user';
-                    applyGameBalanceEverywhere(bal);
-                } else {
-                    if (loggedOutHeader) loggedOutHeader.classList.remove('hidden');
-                    if (loggedInHeader) loggedInHeader.classList.add('hidden');
-                    if (navProfileText) navProfileText.textContent = 'Login';
-                    if (navProfileIcon) navProfileIcon.className = 'fa-solid fa-right-to-bracket';
-                }
-                updateWithdrawNotice(user);
-            }
-
-            window.showToast = function (msg, ...rest) {
-                const text = String(msg || '');
-                if (getCurrentUser() && /ይመዝገቡ|ይግቡ|login|register/i.test(text) && !/ተሳካ|Deposit|Withdraw|Failed/i.test(text)) {
-                    return;
-                }
-                if (typeof origShowToast === 'function') {
-                    return origShowToast(msg, ...rest);
-                } else {
-                    alert(text);
-                }
-            };
-
-            function notifyUser(msg) {
-                window.showToast(msg);
-            }
-
-            window.handleProfileNav = function () {
-                if (getCurrentUser()) {
-                    if (typeof switchTab === 'function') {
-                        switchTab('profile');
-                    }
-                } else {
-                    window.openAuthModal('login');
-                }
-            };
-
-            window.openAuthModal = function (mode) {
-                if (getCurrentUser()) {
-                    openGamesFolderDirectly();
-                    return;
-                }
-                if (typeof origOpenAuthModal === 'function') {
-                    origOpenAuthModal(mode);
-                } else {
-                    const authModal = document.getElementById('authModal');
-                    if (authModal) authModal.classList.remove('hidden');
-                }
-            };
-
-            const authModalEl = document.getElementById('authModal');
-            if (authModalEl && typeof MutationObserver !== 'undefined') {
-                const observer = new MutationObserver(() => {
-                    if (getCurrentUser() && !authModalEl.classList.contains('hidden')) {
-                        authModalEl.classList.add('hidden');
-                    }
-                });
-                observer.observe(authModalEl, { attributes: true, attributeFilter: ['class'] });
-            }
-
-            function buildGameUrlWithBalance(baseUrl, bal) {
-                const amount = Number(bal ?? INITIAL_BALANCE);
-                try {
-                    const urlObj = new URL(baseUrl, window.location.href);
-                    urlObj.searchParams.set('balance', String(amount));
-                    urlObj.searchParams.set('etb', String(amount));
-                    return urlObj.toString();
-                } catch (e) {
-                    const sep = baseUrl.indexOf('?') === -1 ? '?' : '&';
-                    return `${baseUrl}${sep}balance=${encodeURIComponent(amount)}`;
-                }
-            }
-
-            function launchGameDirectly(gameTarget) {
-                const user = getCurrentUser();
-                if (!user) return false;
-
-                const bal = Number(user.balance ?? INITIAL_BALANCE);
-                syncScriptJsSession(user);
-
-                let gameName = '';
-                let explicitUrl = '';
-                if (typeof gameTarget === 'string') {
-                    gameName = gameTarget;
-                } else if (gameTarget && typeof gameTarget === 'object') {
-                    if (gameTarget.nodeType === 1) {
-                        explicitUrl = gameTarget.getAttribute('data-url') || gameTarget.getAttribute('data-href') || gameTarget.getAttribute('href') || '';
-                        gameName = gameTarget.getAttribute('data-game') ||
-                                   gameTarget.getAttribute('data-name') ||
-                                   gameTarget.getAttribute('data-title') ||
-                                   (gameTarget.querySelector('h4, h3, .game-title, .game-name, span')?.textContent || '') ||
-                                   gameTarget.textContent || '';
-                    } else {
-                        explicitUrl = gameTarget.url || gameTarget.link || gameTarget.path || '';
-                        gameName = gameTarget.name || gameTarget.title || gameTarget.id || '';
-                    }
-                }
-
-                gameName = String(gameName).trim().split('\n')[0].trim();
-
-                if (explicitUrl && explicitUrl !== '#') {
-                    window.location.href = buildGameUrlWithBalance(explicitUrl, bal);
-                    return true;
-                }
-
-                const existingGameModal = document.getElementById('gamePlayModal') || document.getElementById('gameModal') || document.getElementById('gameFrameModal');
-                if (existingGameModal) {
-                    existingGameModal.classList.remove('hidden');
-                    const titleEl = existingGameModal.querySelector('h2, h3, .modal-title, #gameModalTitle');
-                    if (titleEl && gameName) titleEl.textContent = gameName;
-                    applyGameBalanceEverywhere(bal);
-                    const iframeEl = existingGameModal.querySelector('iframe');
-                    if (iframeEl && iframeEl.src) {
-                        iframeEl.src = buildGameUrlWithBalance(iframeEl.src, bal);
-                    }
-                    return true;
-                }
-
-                if (gameName) {
-                    const slug = gameName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-                    let targetPath = 'games/' + slug + '/index.html';
-                    if (Array.isArray(window.gamesData)) {
-                        const found = window.gamesData.find(g => (g.name || g.title || '').toLowerCase() === gameName.toLowerCase());
-                        if (found && (found.url || found.folder || found.path)) {
-                            targetPath = found.url || found.folder || found.path;
-                        }
-                    }
-                    window.location.href = buildGameUrlWithBalance(targetPath, bal);
-                    return true;
-                }
-
-                return false;
-            }
-
-            ['openGame', 'playGame', 'launchGame', 'startGame', 'selectGame'].forEach(fnName => {
-                const origFn = window[fnName];
-                window[fnName] = function (...args) {
-                    const user = getCurrentUser();
-                    if (user) {
-                        const bal = Number(user.balance ?? INITIAL_BALANCE);
-                        syncScriptJsSession(user);
-                        if (typeof origFn === 'function') {
-                            try {
-                                origFn.apply(this, args);
-                            } catch (e) {}
-                        }
-                        if (authModalEl) authModalEl.classList.add('hidden');
-                        applyGameBalanceEverywhere(bal);
-                        setTimeout(() => {
-                            applyGameBalanceEverywhere(bal);
-                            const gameModal = document.getElementById('gamePlayModal') || document.getElementById('gameModal') || document.getElementById('gameFrameModal');
-                            const modalOpened = gameModal && !gameModal.classList.contains('hidden');
-                            if (!modalOpened) {
-                                launchGameDirectly(args[0]);
-                            }
-                        }, 60);
-                        return;
-                    }
-                    if (typeof origFn === 'function') {
-                        return origFn.apply(this, args);
-                    }
-                };
-            });
-
-            document.addEventListener('click', function (e) {
-                const activeUser = getCurrentUser();
-                if (!activeUser) return;
-
-                const bal = Number(activeUser.balance ?? INITIAL_BALANCE);
-                syncScriptJsSession(activeUser);
-
-                const gameCard = e.target.closest('#activeGamesGrid > *, #comingSoonGrid > *, #quickGamesBar > *, .game-card, .quick-game-item, [data-game]');
-                if (gameCard) {
-                    if (authModalEl) authModalEl.classList.add('hidden');
-                    applyGameBalanceEverywhere(bal);
-                    setTimeout(() => {
-                        if (authModalEl) authModalEl.classList.add('hidden');
-                        applyGameBalanceEverywhere(bal);
-                        const gameModal = document.getElementById('gamePlayModal') || document.getElementById('gameModal') || document.getElementById('gameFrameModal');
-                        const modalOpened = gameModal && !gameModal.classList.contains('hidden');
-                        if (!modalOpened) {
-                            launchGameDirectly(gameCard);
-                        }
-                    }, 80);
-                }
-            }, true);
-
-            if (typeof origSetDwTab === 'function') {
-                window.setDwTab = function (tab, ...rest) {
-                    const res = origSetDwTab.apply(this, [tab, ...rest]);
-                    if (tab === 'withdraw') {
-                        updateWithdrawNotice(getCurrentUser());
-                    }
-                    return res;
-                };
-            }
-
-            window.proceedToTransfer = function (...args) {
-                const amtInput = document.getElementById('depositAmountInput');
-                const amt = Number(amtInput?.value || 0);
-                if (!amt || amt < MIN_DEPOSIT_AMOUNT) {
-                    notifyUser('Minimum deposit amount is 500 ETB.');
-                    return;
-                }
-                if (typeof origProceedToTransfer === 'function') {
-                    return origProceedToTransfer.apply(this, args);
-                }
-                const disp1 = document.getElementById('confirmAmountDisplay');
-                const disp2 = document.getElementById('warnAmountDisplay');
-                if (disp1) disp1.textContent = amt;
-                if (disp2) disp2.textContent = amt;
-                document.getElementById('depositStep1')?.classList.add('hidden');
-                document.getElementById('depositStep2')?.classList.remove('hidden');
-            };
-
-            window.logoutUser = function () {
-                setCurrentUser(null);
-                updateUserUI(null);
-                if (typeof origLogoutUser === 'function') {
-                    try {
-                        origLogoutUser();
-                    } catch (e) {}
-                }
-                if (typeof switchTab === 'function') {
-                    switchTab('games');
-                }
-                notifyUser('Logged out.');
-            };
-
-            ['regPhone', 'loginPhone', 'withdrawPhoneInput'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.addEventListener('input', function () {
-                        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
-                    });
-                }
-            });
-
-            window.handleRegister = function (event) {
-                if (event) event.preventDefault();
-
-                const nameEl = document.getElementById('regName');
-                const phoneEl = document.getElementById('regPhone');
-                const passEl = document.getElementById('regPass');
-                const passConfirmEl = document.getElementById('regPassConfirm');
-
-                const name = (nameEl ? nameEl.value : '').trim();
-                const phone = (phoneEl ? phoneEl.value : '').trim();
-                const pass = passEl ? passEl.value : '';
-                const passConfirm = passConfirmEl ? passConfirmEl.value : '';
-
-                if (!name) {
-                    notifyUser('እባክዎ ሙሉ ስምዎን ያስገቡ።');
-                    return false;
-                }
-
-                if (!/^09[0-9]{8}$/.test(phone)) {
-                    notifyUser('ስልክ ቁጥር ሙሉ (10 አሃዝ፣ 09...) መሆን አለበት።');
-                    return false;
-                }
-
-                if (pass.length !== 8) {
-                    notifyUser('የይለፍ ቃል (Password) በትክክል 8 ቁምፊ (ፊደልም ቁጥርም) መሆን አለበት።');
-                    return false;
-                }
-
-                if (pass !== passConfirm) {
-                    notifyUser('የይለፍ ቃል አልተመሳሰለም (Password mismatch)። እባክዎ በትክክል ያስገቡ።');
-                    return false;
-                }
-
-                const users = getUsers();
-                const alreadyRegistered = users.some(u => u.phone === phone);
-                if (alreadyRegistered) {
-                    notifyUser('ይህ ስልክ ቁጥር ቀድሞ ተመዝግቧል። ድጋሚ መመዝገብ አይቻልም፤ እባክዎ Login ይበሉ።');
-                    return false;
-                }
-
-                const newUser = {
-                    name: name,
-                    phone: phone,
-                    password: pass,
-                    balance: INITIAL_BALANCE,
-                    gameBalance: INITIAL_BALANCE,
-                    bonusBalance: 0,
-                    hasDeposited: false,
-                    createdAt: new Date().toISOString()
-                };
-
-                users.push(newUser);
-                saveUsers(users);
-                setCurrentUser(newUser);
-                updateUserUI(newUser);
-
-                if (typeof closeAuthModal === 'function') {
-                    closeAuthModal();
-                } else if (authModalEl) {
-                    authModalEl.classList.add('hidden');
-                }
-
-                if (event && event.target && typeof event.target.reset === 'function') {
-                    event.target.reset();
-                }
-
-                openGamesFolderDirectly();
-                notifyUser('ምዝገባው ተሳክቷል፤ በቀጥታ ወደ ጌም ገብተዋል።');
-                return false;
-            };
-
-            window.handleLogin = function (event) {
-                if (event) event.preventDefault();
-
-                const phone = (document.getElementById('loginPhone')?.value || '').trim();
-                const pass = document.getElementById('loginPass')?.value || '';
-
-                if (!/^09[0-9]{8}$/.test(phone)) {
-                    notifyUser('እባክዎ ሙሉ 10 አሃዝ ስልክ ቁጥር ያስገቡ።');
-                    return false;
-                }
-
-                if (pass.length !== 8) {
-                    notifyUser('የይለፍ ቃል 8 ቁምፊ መሆን አለበት።');
-                    return false;
-                }
-
-                const users = getUsers();
-                const matched = users.find(u => u.phone === phone && u.password === pass);
-                if (!matched) {
-                    notifyUser('ስልክ ቁጥር ወይም የይለፍ ቃል ትክክል አይደለም።');
-                    return false;
-                }
-
-                if (typeof matched.balance !== 'number') {
-                    matched.balance = INITIAL_BALANCE;
-                }
-
-                setCurrentUser(matched);
-                updateUserUI(matched);
-
-                if (typeof closeAuthModal === 'function') {
-                    closeAuthModal();
-                } else if (authModalEl) {
-                    authModalEl.classList.add('hidden');
-                }
-
-                openGamesFolderDirectly();
-                notifyUser('በተሳካ ሁኔታ ገብተዋል።');
-                return false;
-            };
-
-            window.submitWithdraw = function () {
-                const user = getCurrentUser();
-                const amountVal = Number(document.getElementById('withdrawAmountInput')?.value || 0);
-                const phoneVal = (document.getElementById('withdrawPhoneInput')?.value || '').trim();
-
-                if (!user) {
-                    notifyUser('Please login first.');
-                    return;
-                }
-
-                if (!user.hasDeposited) {
-                    updateWithdrawNotice(user);
-                    notifyUser(DEPOSIT_REQUIRED_MSG);
-                    return;
-                }
-
-                if (!amountVal || amountVal <= 0) {
-                    notifyUser('Please enter a valid withdrawal amount.');
-                    return;
-                }
-
-                if (!/^09[0-9]{8}$/.test(phoneVal)) {
-                    notifyUser('Please enter a valid 10-digit Telebirr phone number.');
-                    return;
-                }
-
-                if (amountVal > Number(user.balance || 0)) {
-                    notifyUser('Insufficient balance for this withdrawal.');
-                    return;
-                }
-
-                user.balance = Number(user.balance || 0) - amountVal;
-                setCurrentUser(user);
-
-                const users = getUsers().map(u => (u.phone === user.phone ? user : u));
-                saveUsers(users);
-                updateUserUI(user);
-
-                document.getElementById('depositStep1')?.classList.add('hidden');
-                document.getElementById('depositStep2')?.classList.add('hidden');
-                document.getElementById('pendingConfirmationStep')?.classList.remove('hidden');
-
-                document.getElementById('statusHeaderTitle').textContent = 'Withdraw Submitted';
-                document.getElementById('pendingTypeVal').textContent = 'Withdraw';
-                document.getElementById('pendingAmountVal').textContent = amountVal + ' ETB';
-                document.getElementById('pendingStatusBadge').textContent = 'Waiting Agent Confirm';
-                document.getElementById('pendingTitle').textContent = 'Please wait until the agent confirms your transaction.';
-                document.getElementById('pendingSubtext').textContent = 'Your withdrawal request has been received.';
-            };
-
-            window.confirmFinalDeposit = function () {
-                const rawRef = (document.getElementById('transactionRefInput')?.value || '').trim();
-                const txKey = normalizeTransactionKey(rawRef);
-
-                if (!txKey || txKey.length < 7) {
-                    notifyUser('እባክዎ ትክክለኛ Transaction ID ወይም ሜሴጅ ያስገቡ።');
-                    return;
-                }
-
-                const amountVal = Number(document.getElementById('depositAmountInput')?.value || MIN_DEPOSIT_AMOUNT);
-                if (!amountVal || amountVal < MIN_DEPOSIT_AMOUNT) {
-                    notifyUser('Minimum deposit amount is 500 ETB.');
-                    return;
-                }
-
-                const usedList = getUsedTransactions();
-
-                document.getElementById('depositStep1')?.classList.add('hidden');
-                document.getElementById('depositStep2')?.classList.add('hidden');
-                document.getElementById('pendingConfirmationStep')?.classList.remove('hidden');
-
-                if (usedList.includes(txKey)) {
-                    document.getElementById('statusHeaderTitle').textContent = 'Transaction Failed';
-                    document.getElementById('pendingTypeVal').textContent = 'Deposit';
-                    document.getElementById('pendingAmountVal').textContent = amountVal + ' ETB';
-                    document.getElementById('pendingStatusBadge').textContent = 'Failed (Already Used)';
-                    document.getElementById('pendingTitle').textContent = 'Failed: This Transaction ID / SMS has already been used.';
-                    document.getElementById('pendingSubtext').textContent = 'Each Transaction ID or SMS can only be used once. Duplicate submissions fail.';
-                    notifyUser('Failed: Transaction ID / SMS ቀድሞ ጥቅም ላይ ውሏል (አንዴ ብቻ ነው የሚሰራው)።');
-                    return;
-                }
-
-                markTransactionUsed(txKey);
-
-                let user = getCurrentUser();
-                if (user) {
-                    user.balance = Number(user.balance || 0) + amountVal;
-                    user.hasDeposited = true;
-                    setCurrentUser(user);
-
-                    const users = getUsers().map(u => (u.phone === user.phone ? user : u));
-                    saveUsers(users);
-                    updateUserUI(user);
-                }
-
-                document.getElementById('statusHeaderTitle').textContent = 'Transaction Pending';
-                document.getElementById('pendingTypeVal').textContent = 'Deposit';
-                document.getElementById('pendingAmountVal').textContent = amountVal + ' ETB';
-                document.getElementById('pendingStatusBadge').textContent = 'Waiting Agent Confirm';
-                document.getElementById('pendingTitle').textContent = 'Please wait until the agent confirms your transaction.';
-                document.getElementById('pendingSubtext').textContent = 'Your Transaction ID has been recorded for single-use verification.';
-
-                if (document.getElementById('transactionRefInput')) {
-                    document.getElementById('transactionRefInput').value = '';
-                }
-            };
-
-            const existingSession = getCurrentUser();
-            if (existingSession) {
-                if (typeof existingSession.balance !== 'number') {
-                    existingSession.balance = INITIAL_BALANCE;
-                }
-                setCurrentUser(existingSession);
-                updateUserUI(existingSession);
-            }
-        })();
-    </script>
 </body>
 </html>
-```[cite: 1]
+```[cite: 1, 2]
