@@ -194,26 +194,8 @@
                 </div>
 
                 <div id="promoInputArea" class="promo-input-box hidden">
-                    <input type="text" id="promoCodeField" placeholder="Enter promo code (e.g. EDIL50)">
+                    <input type="text" id="promoCodeField" placeholder="Enter promo code">
                     <button type="button" onclick="redeemPromoCode()">Apply</button>
-                </div>
-
-                <div class="reg-bonus-card" onclick="openAuthModal('register')">
-                    <div class="reg-bonus-banner">
-                        <span class="reg-pill">REGISTRATION BONUS</span>
-                        <h2>NEW HERE?</h2>
-                        <p class="enjoy-txt">ENJOY</p>
-                        <div class="etb-glow">50 ETB</div>
-                        <p class="on-us-txt">ON US!</p>
-                        <small>Your ዕድል ቢት adventure starts here.</small>
-                    </div>
-                    <div class="reg-bonus-footer">
-                        <div>
-                            <h4>Registration Bonus</h4>
-                            <p>New Here? Enjoy 50 ETB on us!</p>
-                        </div>
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </div>
                 </div>
             </div>
         </section>
@@ -310,12 +292,8 @@
             </div>
 
             <form id="registerForm" onsubmit="handleRegister(event)">
-                <div class="step-row">
-                    <div class="step-bar"><div class="step-fill"></div></div>
-                    <span class="step-txt">50 ETB ቦነስ</span>
-                </div>
                 <h2 class="auth-title">Create an account</h2>
-                <p class="auth-subtitle">ሲመዘገቡ 50 ብር ቦነስ ያገኛሉ፤ በቀጥታ ወደ ጌም ይገባሉ።</p>
+                <p class="auth-subtitle">አካውንት ይፍጠሩ፤ በቀጥታ ወደ ጌም ይገባሉ።</p>
 
                 <div class="input-group">
                     <label>ሙሉ ስም</label>
@@ -349,7 +327,7 @@
                     </div>
                 </div>
 
-                <button type="submit" class="primary-emerald-btn">Register (50 ETB Bonus)</button>
+                <button type="submit" class="primary-emerald-btn">Register</button>
 
                 <p class="auth-switch">አካውንት አለዎት? <span onclick="switchAuthMode('login')">Login</span></p>
             </form>
@@ -412,17 +390,17 @@
                     <!-- DEPOSIT PANEL (AMOUNT + PRESETS + NEXT BUTTON ONLY) -->
                     <div id="depositPanel" class="tx-step-stack">
                         <div class="form-group">
-                            <label class="field-label" for="depositAmountInput">መጠን (ብር) - Minimum 300 ETB</label>
+                            <label class="field-label" for="depositAmountInput">መጠን (ብር) - Minimum 500 ETB</label>
                             <div class="amount-input-box">
                                 <span class="etb-prefix">ETB</span>
-                                <input type="number" id="depositAmountInput" placeholder="300.00" min="300" value="300">
+                                <input type="number" id="depositAmountInput" placeholder="500.00" min="500" value="500">
                             </div>
                         </div>
 
                         <div class="preset-amounts-grid">
-                            <button type="button" class="amt-btn active" onclick="selectAmount(300, this)">300</button>
-                            <button type="button" class="amt-btn" onclick="selectAmount(500, this)">500</button>
+                            <button type="button" class="amt-btn active" onclick="selectAmount(500, this)">500</button>
                             <button type="button" class="amt-btn" onclick="selectAmount(1000, this)">1,000</button>
+                            <button type="button" class="amt-btn" onclick="selectAmount(1500, this)">1,500</button>
                             <button type="button" class="amt-btn" onclick="selectAmount(2000, this)">2,000</button>
                             <button type="button" class="amt-btn" onclick="selectAmount(3000, this)">3,000</button>
                         </div>
@@ -433,14 +411,14 @@
                     <!-- WITHDRAW PANEL -->
                     <div id="withdrawPanel" class="tx-step-stack hidden">
                         <div id="withdrawDepositNotice" class="warning-box">
-                            Please deposit at least 300 ETB before withdrawing.
+                            Please deposit at least 500 ETB before withdrawing.
                         </div>
 
                         <div class="form-group">
-                            <label class="field-label" for="withdrawAmountInput">የሚወጣ መጠን (ብር) - Minimum 300 ETB</label>
+                            <label class="field-label" for="withdrawAmountInput">የሚወጣ መጠን (ብር)</label>
                             <div class="amount-input-box">
                                 <span class="etb-prefix">ETB</span>
-                                <input type="number" id="withdrawAmountInput" placeholder="300.00" min="300" value="300">
+                                <input type="number" id="withdrawAmountInput" placeholder="50.00" min="50">
                             </div>
                         </div>
 
@@ -465,7 +443,7 @@
                     </div>
 
                     <div class="transfer-amount-banner">
-                        <span id="confirmAmountDisplay">300</span>
+                        <span id="confirmAmountDisplay">500</span>
                         <small>ETB</small>
                     </div>
 
@@ -481,7 +459,7 @@
                     </div>
 
                     <div class="warning-box">
-                        አስፈላጊ: በትክክል <span id="warnAmountDisplay">300</span> ብር ማስተላለፍዎን ያረጋግጡ:: የማይመሳሰሉ መጠኖች ሊረጋገጡ አይችሉም::
+                        አስፈላጊ: በትክክል <span id="warnAmountDisplay">500</span> ብር ማስተላለፍዎን ያረጋግጡ:: የማይመሳሰሉ መጠኖች ሊረጋገጡ አይችሉም::
                     </div>
 
                     <div class="form-group">
@@ -516,7 +494,7 @@
                             </div>
                             <div>
                                 <span>Amount:</span>
-                                <strong id="pendingAmountVal">300 ETB</strong>
+                                <strong id="pendingAmountVal">500 ETB</strong>
                             </div>
                             <div>
                                 <span>Status:</span>
@@ -537,14 +515,12 @@
     <script src="script.js"></script>
     <script>
         (function () {
-            const BONUS_AMOUNT = 50;
-            const MIN_DEPOSIT_AMOUNT = 300;
-            const MIN_WITHDRAW_AMOUNT = 300;
+            const INITIAL_BALANCE = 0;
+            const MIN_DEPOSIT_AMOUNT = 500;
             const STORAGE_USERS_KEY = 'edilbit_users_v1';
             const STORAGE_SESSION_KEY = 'edilbit_current_user_v1';
             const STORAGE_USED_TX_KEY = 'edilbit_used_tx_ids_v1';
-            const DEPOSIT_REQUIRED_MSG = 'Please deposit at least 300 ETB before withdrawing.';
-            const MIN_WITHDRAW_MSG = 'Minimum withdrawal amount is 300 ETB.';
+            const DEPOSIT_REQUIRED_MSG = 'Please deposit first before withdrawing.';
 
             const origShowToast = window.showToast;
             const origOpenAuthModal = window.openAuthModal;
@@ -577,11 +553,11 @@
             }
 
             function applyGameBalanceEverywhere(balanceAmount) {
-                const bal = Number(balanceAmount ?? BONUS_AMOUNT);
+                const bal = Number(balanceAmount ?? INITIAL_BALANCE);
                 window.userBalance = bal;
                 window.gameBalance = bal;
                 window.balance = bal;
-                window.bonusBalance = bal;
+                window.bonusBalance = 0;
 
                 localStorage.setItem('balance', String(bal));
                 localStorage.setItem('gameBalance', String(bal));
@@ -615,14 +591,14 @@
 
             function syncScriptJsSession(user) {
                 if (user) {
-                    const bal = Number(user.balance ?? BONUS_AMOUNT);
+                    const bal = Number(user.balance ?? INITIAL_BALANCE);
                     const syncedUser = Object.assign({}, user, {
                         username: user.name,
                         fullName: user.name,
                         phoneNumber: user.phone,
                         balance: bal,
                         gameBalance: bal,
-                        bonus: bal,
+                        bonus: 0,
                         isLoggedIn: true,
                         verified: true
                     });
@@ -731,8 +707,7 @@
             function updateWithdrawNotice(user) {
                 const notice = document.getElementById('withdrawDepositNotice');
                 if (!notice) return;
-                const depositedAmt = Number(user?.depositedAmount || 0);
-                if (!user || !user.hasDeposited || depositedAmt < MIN_DEPOSIT_AMOUNT) {
+                if (!user || !user.hasDeposited) {
                     notice.textContent = DEPOSIT_REQUIRED_MSG;
                     notice.classList.remove('hidden');
                 } else {
@@ -751,7 +726,7 @@
                 const navProfileIcon = document.getElementById('navProfileIcon');
 
                 if (user) {
-                    const bal = Number(user.balance ?? BONUS_AMOUNT);
+                    const bal = Number(user.balance ?? INITIAL_BALANCE);
                     if (loggedOutHeader) loggedOutHeader.classList.add('hidden');
                     if (loggedInHeader) loggedInHeader.classList.remove('hidden');
                     if (headerBalance) headerBalance.textContent = bal.toFixed(0);
@@ -772,7 +747,7 @@
 
             window.showToast = function (msg, ...rest) {
                 const text = String(msg || '');
-                if (getCurrentUser() && /ይመዝገቡ|ይግቡ|login|register/i.test(text) && !/እንኳን ደስ|ተሳካ|Deposit|Withdraw|Failed/i.test(text)) {
+                if (getCurrentUser() && /ይመዝገቡ|ይግቡ|login|register/i.test(text) && !/ተሳካ|Deposit|Withdraw|Failed/i.test(text)) {
                     return;
                 }
                 if (typeof origShowToast === 'function') {
@@ -820,16 +795,15 @@
             }
 
             function buildGameUrlWithBalance(baseUrl, bal) {
-                const amount = Number(bal ?? BONUS_AMOUNT);
+                const amount = Number(bal ?? INITIAL_BALANCE);
                 try {
                     const urlObj = new URL(baseUrl, window.location.href);
                     urlObj.searchParams.set('balance', String(amount));
-                    urlObj.searchParams.set('bonus', String(amount));
                     urlObj.searchParams.set('etb', String(amount));
                     return urlObj.toString();
                 } catch (e) {
                     const sep = baseUrl.indexOf('?') === -1 ? '?' : '&';
-                    return `${baseUrl}${sep}balance=${encodeURIComponent(amount)}&bonus=${encodeURIComponent(amount)}`;
+                    return `${baseUrl}${sep}balance=${encodeURIComponent(amount)}`;
                 }
             }
 
@@ -837,7 +811,7 @@
                 const user = getCurrentUser();
                 if (!user) return false;
 
-                const bal = Number(user.balance ?? BONUS_AMOUNT);
+                const bal = Number(user.balance ?? INITIAL_BALANCE);
                 syncScriptJsSession(user);
 
                 let gameName = '';
@@ -899,7 +873,7 @@
                 window[fnName] = function (...args) {
                     const user = getCurrentUser();
                     if (user) {
-                        const bal = Number(user.balance ?? BONUS_AMOUNT);
+                        const bal = Number(user.balance ?? INITIAL_BALANCE);
                         syncScriptJsSession(user);
                         if (typeof origFn === 'function') {
                             try {
@@ -928,7 +902,7 @@
                 const activeUser = getCurrentUser();
                 if (!activeUser) return;
 
-                const bal = Number(activeUser.balance ?? BONUS_AMOUNT);
+                const bal = Number(activeUser.balance ?? INITIAL_BALANCE);
                 syncScriptJsSession(activeUser);
 
                 const gameCard = e.target.closest('#activeGamesGrid > *, #comingSoonGrid > *, #quickGamesBar > *, .game-card, .quick-game-item, [data-game]');
@@ -961,7 +935,7 @@
                 const amtInput = document.getElementById('depositAmountInput');
                 const amt = Number(amtInput?.value || 0);
                 if (!amt || amt < MIN_DEPOSIT_AMOUNT) {
-                    notifyUser('Minimum deposit amount is 300 ETB.');
+                    notifyUser('Minimum deposit amount is 500 ETB.');
                     return;
                 }
                 if (typeof origProceedToTransfer === 'function') {
@@ -1042,11 +1016,10 @@
                     name: name,
                     phone: phone,
                     password: pass,
-                    balance: BONUS_AMOUNT,
-                    gameBalance: BONUS_AMOUNT,
-                    bonusBalance: BONUS_AMOUNT,
+                    balance: INITIAL_BALANCE,
+                    gameBalance: INITIAL_BALANCE,
+                    bonusBalance: 0,
                     hasDeposited: false,
-                    depositedAmount: 0,
                     createdAt: new Date().toISOString()
                 };
 
@@ -1066,7 +1039,7 @@
                 }
 
                 openGamesFolderDirectly();
-                notifyUser('እንኳን ደስ አሎት! 50 ብር ቦነስ ወደ አካውንትዎና ወደ ጌም ገብቷል፤ በ50 ብሩ መጫወት ይችላሉ።');
+                notifyUser('ምዝገባው ተሳክቷል፤ በቀጥታ ወደ ጌም ገብተዋል።');
                 return false;
             };
 
@@ -1094,7 +1067,7 @@
                 }
 
                 if (typeof matched.balance !== 'number') {
-                    matched.balance = BONUS_AMOUNT;
+                    matched.balance = INITIAL_BALANCE;
                 }
 
                 setCurrentUser(matched);
@@ -1121,15 +1094,14 @@
                     return;
                 }
 
-                const depositedAmt = Number(user.depositedAmount || 0);
-                if (!user.hasDeposited || depositedAmt < MIN_DEPOSIT_AMOUNT) {
+                if (!user.hasDeposited) {
                     updateWithdrawNotice(user);
                     notifyUser(DEPOSIT_REQUIRED_MSG);
                     return;
                 }
 
-                if (!amountVal || amountVal < MIN_WITHDRAW_AMOUNT) {
-                    notifyUser(MIN_WITHDRAW_MSG);
+                if (!amountVal || amountVal <= 0) {
+                    notifyUser('Please enter a valid withdrawal amount.');
                     return;
                 }
 
@@ -1173,7 +1145,7 @@
 
                 const amountVal = Number(document.getElementById('depositAmountInput')?.value || MIN_DEPOSIT_AMOUNT);
                 if (!amountVal || amountVal < MIN_DEPOSIT_AMOUNT) {
-                    notifyUser('Minimum deposit amount is 300 ETB.');
+                    notifyUser('Minimum deposit amount is 500 ETB.');
                     return;
                 }
 
@@ -1199,10 +1171,7 @@
                 let user = getCurrentUser();
                 if (user) {
                     user.balance = Number(user.balance || 0) + amountVal;
-                    user.depositedAmount = Number(user.depositedAmount || 0) + amountVal;
-                    if (user.depositedAmount >= MIN_DEPOSIT_AMOUNT) {
-                        user.hasDeposited = true;
-                    }
+                    user.hasDeposited = true;
                     setCurrentUser(user);
 
                     const users = getUsers().map(u => (u.phone === user.phone ? user : u));
@@ -1225,10 +1194,7 @@
             const existingSession = getCurrentUser();
             if (existingSession) {
                 if (typeof existingSession.balance !== 'number') {
-                    existingSession.balance = BONUS_AMOUNT;
-                }
-                if (existingSession.hasDeposited && typeof existingSession.depositedAmount !== 'number') {
-                    existingSession.depositedAmount = MIN_DEPOSIT_AMOUNT;
+                    existingSession.balance = INITIAL_BALANCE;
                 }
                 setCurrentUser(existingSession);
                 updateUserUI(existingSession);
